@@ -1,0 +1,8 @@
+---
+import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
+import { work } from "../../data/work";
+---
+<PortfolioLayout title="Selected work — Naren Srini" description="Public experience summaries covering agentic systems, evaluation, observability and research-to-production engineering.">
+  <section class="page-opening"><h1>Selected work</h1><p>A view into my engineering practice. These are public experience summaries, not disclosures of internal systems or standalone research publications.</p></section>
+  {work.map(item=><a class="work-row" href={`/work/${item.slug}/`}><div><h3>{item.title}</h3><p class="work-subtitle">{item.subtitle}</p></div><p>{item.description}</p><div class="work-meta">{item.focus}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5"/></svg></div></a>)}
+</PortfolioLayout>

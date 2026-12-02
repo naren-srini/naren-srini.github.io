@@ -1,0 +1,56 @@
+---
+import "@fontsource-variable/archivo";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
+import "katex/dist/katex.css";
+import "../styles/portfolio.css";
+interface Props { title?: string; description?: string; searchable?: boolean; }
+const { title = "Naren Srini — Research → Systems", description = "Agentic systems, evaluation and research-to-production engineering by Naren Srini.", searchable = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, "https://naren-srini.github.io/");
+const active = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      (() => {
+        let preference = "system";
+        try { const stored = localStorage.getItem("naren-portfolio-theme"); if (stored === "light" || stored === "dark") preference = stored; } catch {}
+        document.documentElement.dataset.theme = preference === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : preference;
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://naren-srini.github.io/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: "Narayanan Srinivasan", alternateName: "Naren Srini", url: "https://naren-srini.github.io/", jobTitle: "Senior AI Research Engineer", sameAs: ["https://github.com/naren-srini", "https://www.linkedin.com/in/snarayanan-dev/"] })} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap" data-pagefind-ignore>
+      <a class="wordmark" href="/" aria-label="Naren Srini"><svg viewBox="0 0 30 30" width="28" height="28" aria-hidden="true"><path d="M5 25V5l20 20V5" fill="none" stroke="currentColor" stroke-width="3" /></svg><span>Naren Srini</span></a>
+      <nav aria-label="Main navigation">
+        <a href="/work/" aria-current={active.startsWith("/work") ? "page" : undefined}>Work</a>
+        <a href="/about/" aria-current={active.startsWith("/about") ? "page" : undefined}>About</a>
+        <a href="/search/" aria-current={active.startsWith("/search") ? "page" : undefined}>Search</a>
+      </nav>
+      <div class="theme-field"><label for="theme-choice">Appearance</label><select id="theme-choice" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+    </header>
+    <main id="main" class="wrap" data-pagefind-body={searchable ? true : undefined} data-pagefind-ignore={!searchable ? true : undefined}><slot /></main>
+    <script>import "../scripts/portfolio-theme";</script>
+    <footer class="site-footer wrap" data-pagefind-ignore>
+      <div><a class="footer-name" href="/">Naren Srini</a><p>Research → Systems</p></div>
+      <p class="footer-statement">A body of work, not a list of tools.</p>
+      <div class="footer-links"><a href="https://github.com/naren-srini">GitHub</a><a href="https://www.linkedin.com/in/snarayanan-dev/">LinkedIn</a></div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+import { work } from "../data/work";
+interface Hit { url: string; title: string; }
+interface SearchIndex { search: (query: string) => Promise<{ results: Array<{ data: () => Promise<{ url: string; meta: { title?: string } }> }> }> }
+const form = document.querySelector<HTMLFormElement>("#work-search");
+const input = document.querySelector<HTMLInputElement>("#search-query");
+const results = document.querySelector<HTMLUListElement>("#search-results");
+const status = document.querySelector("#search-status");
+let request = 0;
+let indexPromise: Promise<SearchIndex> | undefined;
+function fallback(query: string): Hit[] {
+  return work.filter(item => `${item.title} ${item.subtitle} ${item.description}`.toLowerCase().includes(query.toLowerCase())).map(item => ({ title: item.title, url: `/work/${item.slug}/` }));
+}
+async function find(query: string): Promise<{ hits: Hit[]; fullText: boolean }> {
+  if (import.meta.env.DEV) return { hits: fallback(query), fullText: false };
+  try {
+    const moduleURL = "/pagefind/pagefind.js";
+    indexPromise ??= import(/* @vite-ignore */ moduleURL);
+    const index = await indexPromise;
+    const response = await index.search(query);
+    const data = await Promise.all(response.results.slice(0, 10).map(result => result.data()));
+    return { hits: data.map(item => ({ title: item.meta.title ?? "Public work", url: item.url })), fullText: true };
+  } catch { return { hits: fallback(query), fullText: false }; }
+}
+form?.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!input || !results || !status) return;
+  const id = ++request;
+  const query = input.value.trim();
+  results.replaceChildren();
+  if (!query) { status.textContent = "Enter a topic to begin."; return; }
+  status.textContent = "Searching…";
+  const { hits, fullText } = await find(query);
+  if (id !== request) return;
+  for (const hit of hits) {
+    const url = new URL(hit.url, window.location.origin);
+    if (url.origin !== window.location.origin) continue;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = url.pathname + url.search + url.hash;
+    a.textContent = hit.title;
+    li.append(a);
+    results.append(li);
+  }
+  const count = results.children.length;
+  status.textContent = count ? `${count} ${count === 1 ? "result" : "results"}.${fullText ? "" : " Showing title and summary matches."}` : "No matches. Try another term or browse selected work.";
+});

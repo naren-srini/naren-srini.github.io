@@ -1,0 +1,27 @@
+---
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import { work } from "../data/work";
+---
+<PortfolioLayout>
+  <section class="home-opening">
+    <h1 class="home-title">From exploratory AI<br />to <span>dependable systems.</span></h1>
+    <div class="opening-context"><p>I work at the intersection of agentic systems, evaluation and applied AI—turning research possibilities into engineering decisions.</p><p class="role-line">Senior AI Research Engineer<br />Manulife · Applied AI Research<br />Greater Toronto Area, Canada</p></div>
+    <a class="arrow-link" href="/work/">Explore selected work <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </section>
+  <div class="figure-layout">
+    <figure class="research-plate">
+      <div class="plate-heading"><span>Research → Systems</span><span>Architecture / reliability / delivery</span></div>
+      <svg class="practice-map" viewBox="0 0 720 190" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Areas of engineering practice</title><desc id="map-desc">Agentic systems, evaluation and observability, and research-to-production engineering are connected areas of Naren's publicly described work.</desc><path class="wire" d="M140 95H580M140 95V155H580V95"/><circle class="node active" cx="140" cy="95" r="55"/><circle class="node" cx="360" cy="95" r="55"/><circle class="node" cx="580" cy="95" r="55"/><text class="inverse" x="140" y="102" text-anchor="middle">Agents</text><text x="360" y="102" text-anchor="middle">Evaluate</text><text x="580" y="102" text-anchor="middle">Deliver</text></svg>
+      <div class="focus-controls" aria-label="Explore engineering focus">
+        <button type="button" data-focus="0" aria-label="Agentic systems" aria-pressed="true">Architecture</button>
+        <button type="button" data-focus="1" aria-label="Evaluation and observability" aria-pressed="false">Reliability</button>
+        <button type="button" data-focus="2" aria-label="Research to production" aria-pressed="false">Delivery</button>
+      </div>
+      <figcaption class="plate-note">A map of engineering practice—not a product architecture. The summaries below draw only on publicly described work.</figcaption>
+    </figure>
+    <aside class="figure-aside"><div aria-live="polite" aria-atomic="true"><h2 id="focus-title">{work[0].title}</h2><p id="focus-description">{work[0].description}</p><a class="summary-link" id="focus-link" href="/work/agentic-systems/">Read this summary</a></div></aside>
+  </div>
+  <section class="section" id="selected-work"><div class="section-heading"><h2>Selected work</h2><p>Public experience summaries. The emphasis is on engineering practice, not unsupported impact claims.</p></div>{work.map(item=><a class="work-row" href={`/work/${item.slug}/`}><div><h3>{item.title}</h3><p class="work-subtitle">{item.subtitle}</p></div><p>{item.description}</p><div class="work-meta">{item.context}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5"/></svg></div></a>)}</section>
+  <section class="positioning"><h2>The model is one part.<br />The system is the work.</h2><div><p>My public work spans agent architecture, model engineering, evaluation infrastructure and collaboration across research, product and engineering.</p><p>I’m interested in the decisions that connect these disciplines: what to automate, how to measure it, and how to make it reliable enough to use.</p><a class="arrow-link" href="/about/">About my practice <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></a></div></section>
+  <script>import "../scripts/practice-focus";</script>
+</PortfolioLayout>

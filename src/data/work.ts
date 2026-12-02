@@ -1,0 +1,5 @@
+export const work = [
+  { slug: "agentic-systems", title: "Agentic systems", subtitle: "Reasoning, tools, memory & guardrails", description: "Engineering agentic applications that connect model capabilities to real enterprise workflows.", context: "Manulife · Applied AI Research", focus: "Architecture", source: "https://www.linkedin.com/in/snarayanan-dev/" },
+  { slug: "evaluation-observability", title: "Evaluation & observability", subtitle: "Grounding, traces & reliability", description: "Making multi-turn AI behavior measurable through evaluation pipelines, traces and systematic error analysis.", context: "Manulife · AI Engineering", focus: "Reliability", source: "https://www.linkedin.com/in/snarayanan-dev/details/experience/" },
+  { slug: "research-to-production", title: "Research to production", subtitle: "Prototypes, optimization & operations", description: "Translating exploratory AI into robust services, with model optimization and operational foundations considered together.", context: "Manulife · Applied AI Research", focus: "Delivery", source: "https://www.linkedin.com/in/snarayanan-dev/details/experience/" },
+] as const;
