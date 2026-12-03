@@ -19,11 +19,15 @@ If your default registry needs corporate credentials, for this personal project 
 pnpm install --registry=https://registry.npmjs.org
 ```
 
-This does not change global registry configuration. Keep pnpm-lock.yaml. Search uses lightweight title/summary matching in development; the production build generates the Pagefind full-text index.
+This does not change global registry configuration. Keep pnpm-lock.yaml. Search uses local profile matching in development and as a network-failure fallback; the production build generates the Pagefind full-text index for all published profile sections.
 
 ## Content
 
-- `src/content/work/`: high-level public experience summaries in Markdown.
+- `src/content/work/`: detailed public work narratives with role-specific outcomes and source links.
+- `src/data/experience.json`: complete 13-role career history, including original metric context and overlapping positions.
+- `src/data/portfolio-archive.json`: publications, projects, volunteering and displayed recommendations; preserves source wording and submission status.
+- `src/data/profile.json`: supplied biography, education, top skills, languages, causes, credentials, courses and recognition.
+- `/research/`, `/experience/`, `/projects/`, `/community/`, `/credentials/`: dedicated content archives, with native disclosures for longer source material.
 - `src/data/work.ts`: curated homepage/index metadata; keep titles and slugs aligned with the Markdown work collection.
 - `src/pages/about.astro`: public biography and context.
 - `src/content/posts/`: reserved for original technical writing. No generated articles have been published; add routes when writing is supplied.
@@ -33,7 +37,7 @@ This does not change global registry configuration. Keep pnpm-lock.yaml. Search 
 - `src/scripts/practice-focus.ts`: keyboard-accessible focus figure; not an internal product architecture.
 - `src/scripts/portfolio-search.ts`: static full-text search and fallback.
 
-Markdown/MDX, code highlighting and KaTeX are configured. The math renderer test is local-only and does not publish an illustrative article.
+Markdown/MDX, code highlighting and KaTeX are configured. The renderer test is local-only; the supplied Responsible AI abstract uses build-time KaTeX for its reported values without publishing an invented demo article.
 
 ## Testing
 
@@ -42,6 +46,7 @@ Browser tests use Python Playwright with a fresh Chrome context, not the user's 
 ```sh
 /Users/srinnar/.hermes/tools/frontend-playwright/bin/python tests/test_portfolio.py
 PORTFOLIO_URL=http://127.0.0.1:4322 /Users/srinnar/.hermes/tools/frontend-playwright/bin/python tests/test_portfolio.py
+PORTFOLIO_URL=http://127.0.0.1:4322 /Users/srinnar/.hermes/tools/frontend-playwright/bin/python tests/test_profile_content.py
 node --test tests/markdown.test.mjs
 ```
 
@@ -51,7 +56,7 @@ The suite checks current identity, real work routes and public sources, theme pr
 
 Original commit: 3705689c5925f2fb1813dc52380b7b0a2e42b80d. Original source is retained on local `archive/pre-ai-rebuild` and under `archive/legacy-site/`; archive files are excluded from Astro checks and the static output. Upstream template pages/content/layouts are retained under `archive/upstream-template/`, also not published.
 
-Only high-level information already public on LinkedIn is used. No internal traces, diagrams, customer data, performance percentages or generated technical articles. Source and asset provenance: `CONTENT_PROVENANCE.md`.
+The user supplied the full LinkedIn biography, roles, projects, publications and recommendations and approved existing figures with context and source links. No internal traces, proprietary diagrams, customer data or generated technical articles are included. The Off recommendation and private credential identifiers are omitted. Source and asset provenance: `CONTENT_PROVENANCE.md`.
 
 ## Deployment — approval required
 

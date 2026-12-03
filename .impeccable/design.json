@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-02T23:19:56.602287Z",
+  "generatedAt": "2026-12-03T15:20:18.489554Z",
   "title": "Design System: Naren Srini",
   "extensions": {
     "colorMeta": {
@@ -344,6 +344,54 @@
       "description": "Built plate fill, border and responsive padding; illustration labels are not reproduced as normative type.",
       "html": "<figure class=\"ds-research-plate\"><svg class=\"ds-plate-geometry\" viewBox=\"0 0 720 190\" role=\"img\" aria-label=\"Connected engineering practice nodes\"><path class=\"ds-wire\" d=\"M140 95H580M140 95V155H580V95\"/><circle class=\"ds-node ds-node-active\" cx=\"140\" cy=\"95\" r=\"55\"/><circle class=\"ds-node\" cx=\"360\" cy=\"95\" r=\"55\"/><circle class=\"ds-node\" cx=\"580\" cy=\"95\" r=\"55\"/></svg></figure>",
       "css": ".ds-research-plate{margin:0;background:var(--plate);color:var(--ink);border:1px solid var(--rule);padding:28px;min-height:315px;display:flex;flex-direction:column;justify-content:space-between}.ds-plate-geometry{width:100%;height:auto;min-height:140px;margin-block:10px}.ds-wire{stroke:var(--rule);stroke-width:1.5;fill:none}.ds-node{fill:var(--ground);stroke:var(--ink);stroke-width:1.2;transition:fill 180ms ease-out}.ds-node-active{fill:var(--accent);stroke:var(--accent)}@media(max-width:900px){.ds-research-plate{padding:20px}}@media(max-width:620px){.ds-research-plate{min-height:245px;padding:17px}.ds-node{r:82px}}@media(prefers-reduced-motion:reduce){.ds-node{transition:none!important}}"
+    },
+    {
+      "name": "Archive career reading rail",
+      "kind": "custom",
+      "refersTo": "archive-career-row",
+      "description": "Career context and grouped dates stay attached to the prose; project and volunteering rails use their documented variant dimensions.",
+      "html": "<article class=\"ds-career-row\"><div class=\"ds-career-context\"><p>Organization</p><p>Role dates</p><p>Location</p><p>Employment type</p></div><div class=\"ds-career-body\"><p>Role summary and contributions</p></div></article>",
+      "css": ".ds-career-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:50px;border-top:1px solid var(--rule);padding-block:36px 44px;scroll-margin-top:24px;color:var(--ink);font:400 16px/1.7 var(--body)}.ds-career-context{font-size:13px;color:var(--muted)}.ds-career-context p{margin:0 0 9px}.ds-career-context p:first-child{font-size:18px;font-weight:650;color:var(--ink);margin-bottom:20px}.ds-career-body{min-width:0;max-width:76ch}@media(max-width:760px){.ds-career-row{grid-template-columns:1fr;gap:14px;padding-block:26px 34px}.ds-career-context{display:flex;flex-wrap:wrap;gap:4px 18px}.ds-career-context p{margin:0}.ds-career-context p:first-child{flex-basis:100%;margin-bottom:8px}}"
+    },
+    {
+      "name": "Native archive disclosure",
+      "kind": "custom",
+      "refersTo": "archive-disclosure",
+      "description": "Native multi-open progressive disclosure; content needs no application scripting.",
+      "html": "<details class=\"ds-archive-details\"><summary>Role details and contributions</summary><div class=\"ds-detail-body\"><p>Full source-preserved contribution details.</p></div></details>",
+      "css": ".ds-archive-details{margin-top:20px;color:var(--ink);font-family:var(--body)}.ds-archive-details summary{cursor:pointer;padding-block:12px;font-size:14px;line-height:1.7;text-decoration:underline;text-underline-offset:4px}.ds-archive-details summary::marker{color:var(--accent)}.ds-archive-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.ds-detail-body{padding-block:14px 0;font-size:16px;line-height:1.85}.ds-detail-body p{margin:0 0 20px}@media(max-width:760px){.ds-detail-body{font-size:15px}}"
+    },
+    {
+      "name": "Publication status metadata",
+      "kind": "custom",
+      "refersTo": "publication-status",
+      "description": "Explicit submission or published status remains adjacent to venue and date; accent is not the only signal.",
+      "html": "<p class=\"ds-publication-meta\"><span class=\"ds-publication-status\">Submission</span><span>Venue</span><span>Submission date</span></p>",
+      "css": ".ds-publication-meta{display:flex;flex-wrap:wrap;gap:9px 22px;color:var(--muted);font:400 13px/1.7 var(--body);margin-top:20px}.ds-publication-status{color:var(--accent);font-weight:650}"
+    },
+    {
+      "name": "Attributed quotation row",
+      "kind": "custom",
+      "refersTo": "quotation-row",
+      "description": "Context, date and relationship accompany the original quotation and its external source.",
+      "html": "<article class=\"ds-quotation-row\"><div class=\"ds-quotation-author\"><p><strong>Colleague name</strong></p><p>Professional context</p><p>Recommendation date</p><p>Working relationship</p></div><div><blockquote><p>Original recommendation wording.</p></blockquote><a href=\"https://www.linkedin.com/in/snarayanan-dev/\">View LinkedIn source</a></div></article>",
+      "css": ".ds-quotation-row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:50px;border-bottom:1px solid var(--rule);padding-block:32px;color:var(--ink);font:400 16px/1.7 var(--body)}.ds-quotation-author p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px}.ds-quotation-row blockquote{margin:0;max-width:72ch;font-size:16px;line-height:1.85}.ds-quotation-row blockquote p{margin:0 0 22px}.ds-quotation-row a{font-size:13px;color:inherit;text-underline-offset:.25em}.ds-quotation-row a:hover{color:var(--accent)}.ds-quotation-row a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}@media(max-width:760px){.ds-quotation-row{grid-template-columns:1fr;gap:20px}.ds-quotation-author p{margin-top:6px}}"
+    },
+    {
+      "name": "Credential expiry metadata",
+      "kind": "custom",
+      "refersTo": "credential-expired",
+      "description": "Issue date and explicit expired status retain different meanings; only public credential links belong here.",
+      "html": "<div class=\"ds-credential-validity\"><p>Issued · issue date</p><p class=\"ds-credential-expired\">Expired · expiry date</p></div>",
+      "css": ".ds-credential-validity{color:var(--muted);font:400 14px/1.7 var(--body)}.ds-credential-validity p{margin-top:9px}.ds-credential-expired{color:var(--accent)}"
+    },
+    {
+      "name": "Secondary archive navigation",
+      "kind": "nav",
+      "refersTo": "section-navigation",
+      "description": "Wrapping in-page section index; the separate footer index uses the same text-link material without enclosing rules.",
+      "html": "<nav class=\"ds-section-nav\" aria-label=\"Community sections\"><a href=\"#volunteering\">Volunteering &amp; leadership</a><a href=\"#recommendations\">Colleagues &amp; collaborators</a></nav>",
+      "css": ".ds-section-nav{display:flex;flex-wrap:wrap;gap:9px 22px;border-block:1px solid var(--rule);padding-block:20px;font:400 13px/1.7 var(--body);color:var(--ink)}.ds-section-nav a{color:inherit;text-underline-offset:.25em}.ds-section-nav a:hover{color:var(--accent)}.ds-section-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}@media(max-width:760px){.ds-section-nav{gap:12px 18px}}"
     }
   ],
   "narrative": {

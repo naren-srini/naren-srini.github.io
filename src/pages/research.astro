@@ -1,0 +1,16 @@
+---
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import InlineMath from "../components/InlineMath.astro";
+import archive from "../data/portfolio-archive.json";
+---
+<PortfolioLayout title="Research & publications — Naren Srini" description="Responsible AI policy decisioning and guardrail calibration research, alongside earlier published work on hybrid renewable-energy microgrids.">
+  <section class="page-opening"><h1 data-pagefind-meta="title">Research & publications</h1><p>From renewable-energy control systems to calibrated Responsible AI decisions. Questions grounded in systems that have to work.</p></section>
+  <p class="source-note">Titles, abstracts, dates and status are reproduced from my <a href="https://www.linkedin.com/in/snarayanan-dev/">LinkedIn profile</a> and supplied research details. The AAAI 2027 item is a submission; acceptance has not been claimed. Results retain the evaluation scope described in the abstract.</p>
+  <div class="publication-list">{archive.publications.map((item, index) => <article data-publication id={item.id} class="publication-entry">
+    <h2>{item.title}</h2><p class="publication-meta"><span class="publication-status">{item.status}</span><span>{item.venue}</span><span>{item.date}</span></p>
+    <p class="entry-intro">{item.summary}</p>
+    <details class="entry-details" open={index === 0}><summary>Read full abstract</summary><div class="detail-body">{item.paragraphs.map(p => <p><InlineMath text={p} /></p>)}</div></details>
+    {item.authors.length > 0 && <p class="source-note">Other authors listed: {item.authors.map((author, i) => <>{i > 0 ? ", " : ""}<a href={author.url}>{author.name}</a></>)}</p>}
+    <div class="entry-links">{item.url ? <a href={item.url}>Read publication</a> : <span class="muted">No public paper link supplied.</span>}<a href={item.source}>LinkedIn publication listing</a></div>
+  </article>)}</div>
+</PortfolioLayout>

@@ -1,4 +1,15 @@
 import { work } from "../data/work";
+import profile from "../data/profile.json";
+import archive from "../data/portfolio-archive.json";
+import experience from "../data/experience.json";
+const extraPages = [
+  { title: "Research & publications", url: "/research/", text: JSON.stringify(archive.publications) },
+  { title: "Project archive", url: "/projects/", text: JSON.stringify(archive.projects) },
+  { title: "Community & recommendations", url: "/community/", text: JSON.stringify([archive.volunteering, archive.recommendations]) },
+  { title: "Experience", url: "/experience/", text: JSON.stringify(experience) },
+  { title: "My practice", url: "/about/", text: JSON.stringify([profile.about, profile.focus, profile.background, profile.education, profile.topSkills, profile.languages, profile.causes]) },
+  { title: "Learning & credentials", url: "/credentials/", text: JSON.stringify([profile.certifications, profile.courses, profile.awards]) },
+];
 interface Hit { url: string; title: string; }
 interface SearchIndex { search: (query: string) => Promise<{ results: Array<{ data: () => Promise<{ url: string; meta: { title?: string } }> }> }> }
 const form = document.querySelector<HTMLFormElement>("#work-search");
@@ -8,7 +19,11 @@ const status = document.querySelector("#search-status");
 let request = 0;
 let indexPromise: Promise<SearchIndex> | undefined;
 function fallback(query: string): Hit[] {
-  return work.filter(item => `${item.title} ${item.subtitle} ${item.description}`.toLowerCase().includes(query.toLowerCase())).map(item => ({ title: item.title, url: `/work/${item.slug}/` }));
+  const term = query.toLowerCase();
+  return [
+    ...work.filter(item => `${item.title} ${item.subtitle} ${item.description}`.toLowerCase().includes(term)).map(item => ({ title: item.title, url: `/work/${item.slug}/` })),
+    ...extraPages.filter(item => `${item.title} ${item.text}`.toLowerCase().includes(term)).map(({ title, url }) => ({ title, url })),
+  ];
 }
 async function find(query: string): Promise<{ hits: Hit[]; fullText: boolean }> {
   if (import.meta.env.DEV) return { hits: fallback(query), fullText: false };
@@ -19,7 +34,7 @@ async function find(query: string): Promise<{ hits: Hit[]; fullText: boolean }> 
     const response = await index.search(query);
     const data = await Promise.all(response.results.slice(0, 10).map(result => result.data()));
     return { hits: data.map(item => ({ title: item.meta.title ?? "Public work", url: item.url })), fullText: true };
-  } catch { return { hits: fallback(query), fullText: false }; }
+  } catch { indexPromise = undefined; return { hits: fallback(query), fullText: false }; }
 }
 form?.addEventListener("submit", async event => {
   event.preventDefault();
@@ -42,5 +57,5 @@ form?.addEventListener("submit", async event => {
     results.append(li);
   }
   const count = results.children.length;
-  status.textContent = count ? `${count} ${count === 1 ? "result" : "results"}.${fullText ? "" : " Showing title and summary matches."}` : "No matches. Try another term or browse selected work.";
+  status.textContent = count ? `${count} ${count === 1 ? "result" : "results"}.${fullText ? "" : " Showing local profile matches."}` : "No matches. Try another term or browse selected work.";
 });

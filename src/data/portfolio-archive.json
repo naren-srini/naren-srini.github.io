@@ -1,0 +1,399 @@
+{
+  "publications": [
+    {
+      "id": "from-safety-signals-to-enterprise-actions-a-deployed-responsible-ai-policy-decision-layer-and-guardrail-calibration-method",
+      "title": "From Safety Signals to Enterprise Actions: A Deployed Responsible AI Policy-Decision Layer and Guardrail Calibration Method",
+      "venue": "AAAI 2027 Innovative Applications of AI",
+      "date": "Sep 18, 2026",
+      "status": "Submission",
+      "summary": "A deployed policy-decision layer turns AI safety signals into product-specific actions. Boundary-case calibration raised macro-F1 from 0.415 to 0.892, supported by evidence from two financial-services assistants.",
+      "paragraphs": [
+        "Abstract: AI service providers supply safety and security signals, but enterprise agentic applications must decide how those signals translate into actions consistent with each product's scope, escalation policy, and risk tolerance. We present a Responsible AI policy-decision layer deployed in two financial-services assistants. The layer separates detection from decisioning, evaluates safety signals against configurable severity thresholds, aggregates prior session violations, and maps them to four product-owned actions: Allow, Safety Escalation, Block, and Terminate Session. We calibrate Product A's policy using 297 cross-functionally labeled prompts concentrated near the Allow/Block boundary and a deterministic cyclic coordinate ascent search that evaluates 178 unique configurations. Compared with the deployed pre-tuning policy, the selected configuration improves macro-F1 from $0.4150$ to $0.8920$ and accuracy from $0.6498$ to $0.8923$. Five-fold cross-validation and paired testing support the stability of this improvement within the Product A boundary-prompt population. Comparisons with zero-shot Llama Guard~3 and HarmBench, together with Product B feedback, diagnostics, and load testing, provide complementary evidence about moderation behavior, scope refusals, cross-product diagnosis, and operational performance. These results show how a configurable decision layer and product-specific boundary cases can turn heterogeneous safety signals into calibrated, auditable enterprise actions."
+      ],
+      "authors": [
+        {
+          "name": "Shariyar Murtaza, Ph.D.",
+          "url": "https://ca.linkedin.com/in/shariyar-murtaza-ph-d-562722a?trk=public_profile_publication_contributor-image"
+        },
+        {
+          "name": "Eugene Wen",
+          "url": "https://ca.linkedin.com/in/eugene-wen-182ab75a?trk=public_profile_publication_contributor-image"
+        }
+      ],
+      "url": null,
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "hybrid-renewable-energy-based-micro-grid",
+      "title": "Hybrid Renewable Energy based Micro Grid",
+      "venue": "International Research Journal of Engineering and Technology (IRJET)",
+      "date": "Apr 1, 2018",
+      "status": "Published",
+      "summary": "Renewable-energy microgrid architecture integrating distributed generation, controllable power electronics, communication, and storage, with control-strategy analysis and hardware and simulation results.",
+      "paragraphs": [
+        "Abstract: During the past decade the use of fossil fuels have amplified the effects on the global warming, natural disasters have cause havoc to entire electric griddisconnecting them from the critical loads such as hospitals, military bases, etc. Micro grid system is a concept that integrates the Distributed Energy Resources (DER) to form an independent electric infrastructure. In general micro grid contains DER in various conventional forms such as diesel generators in particular.",
+        "Our design of micro grid incorporates renewable energy resources which delivers a cleaner energy generation. This presents the significance of the deployment of hybrid renewable energy based micro grid as a promising aspect in the future of power systems. With this intention the micro grid architecture is designed consisting of high penetration of distributed generators linked to the grid through controllable power electronic based devices, along with the inclusion of communication techniques, electrical energy storage systems.",
+        "This paper carries out coordinated analysis of micro grid control strategies, algorithms, and methods of utilization of Renewable Energy Resources (RES). Finally, the hardware and simulation results under various operations carried out on distributed energy generated state of charge of Distributed Energy Storage and basic power management functions.",
+        "Key Words: Micro grid, DER, Power management, Energy"
+      ],
+      "authors": [],
+      "url": "https://irjet.net/archives/V5/i4/IRJET-V5I4407.pdf",
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "hybrid-renewable-energy-controller-for-micro-grid-applications",
+      "title": "Hybrid Renewable Energy Controller for Micro Grid Applications",
+      "venue": "IJSRD - International Journal for Scientific Research & Development| Vol. 6, Issue 01, 2018; ISSN (Online): 2321-0613",
+      "date": "Mar 10, 2018",
+      "status": "Published",
+      "summary": "Analysis of microgrid control strategies, algorithms, and efficient use of distributed storage and photovoltaic generation, with simulations of generated energy, storage state of charge, and power management.",
+      "paragraphs": [
+        "This paper presents the significance of the deployment of micro grid as a promising aspect in the future of the power systems. During the past decade the use of fossil fuels have multiplied the effects on the global warming. Micro grid is a concept that integrates the Distributed Energy Resources (DER) to form an electric infrastructure that incorporates various renewable energy resources which delivers a cleaner energy generation. It usually consists of multiple distributed sources which are interfaced to the AC grid, such high penetration of distributed generators linked to the grid through controllable power electronic based devices, along with the inclusion of communication techniques, electrical energy storage systems. This enhances the scope of micro grids in electric infrastructure. This paper carries out coordinated analysis of micro grid control strategies, algorithms, and methods of efficient utilization of Renewable Energy Resources (RES) such as Distributed Energy Storage (DES), Photo-voltaic (PV) Generation and loads. Finally, the simulation results under various operations carried out on distributed energy generated, state of charge of Distributed Energy Storage, and basic power management functions."
+      ],
+      "authors": [],
+      "url": "http://ijsrd.com/Article.php?manuscript=IJSRDV6I10704",
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    }
+  ],
+  "projects": [
+    {
+      "id": "cyberphysical-security-iot-a-survey-of-the-internet-protocol-suite-for-internet-of-things-security",
+      "title": "Cyberphysical Security (IoT): A Survey of the Internet Protocol Suite for Internet of Things Security",
+      "dates": "Oct 2020 – Dec 2020",
+      "association": "University of Windsor",
+      "summary": "Detailed survey of Internet of Things Security (IoT Sec) primarily by analyzing the Internet Protocol Suite in the Cyberphysical systems.",
+      "paragraphs": [
+        "Detailed survey of Internet of Things Security (IoT Sec) primarily by analyzing the Internet Protocol Suite in the Cyberphysical systems.",
+        "Keywords—Internet of Things (IoT), Cyber Physical Systems (CPS), IETF, Network security, Software security, Security Standards, Wireless Security, Authentication and Communication Security, Access Control, Key Management, Threat modelling, Firmware, Cryptography, E.U. Agency for Network and Information Security (ENISA), Cryptographic Standards for IoT."
+      ],
+      "contributors": [],
+      "url": "https://github.com/naren-srini/naren9997/blob/main/Cyberphysical%20System%20Security%20105192312.pdf",
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "design-of-adaptive-channel-equalizer",
+      "title": "Design of Adaptive Channel Equalizer",
+      "dates": "Aug 2020 – Dec 2020",
+      "association": "University of Windsor",
+      "summary": "Design of an adaptive channel equalizer with training and blind modes to reduce inter-symbol interference, addressing multipath fading and Additive White Gaussian Noise (AWGN).",
+      "paragraphs": [
+        "The main aim of the project is to design an equalizer for the two modes one with training mode and another with blind mode. To design this, first we should have some knowledge about equalizer and their needs in communication.",
+        "Generally, Equalizer is a device that removes distortion incurred by signal when transmitted through channel [1]. When a signal is passed through multi-path fading scattering environment, the receiver receives a signal which are all constantly changing and delayed versions of the original signal. These symbols with delayed versions and overlapped version of original signal leads to Inter-symbol Interference.",
+        "In digital communication, Inter-symbol Interference is a serious problem as when the signals are distorted it will be difficult for the receiver to create original signal. The main purpose of the Equalizer is to reduce Inter-symbol Interference allowing fast recovery of the transmitted signals or symbols in communication and it also improves receiver’s performance. There are numerous signal delays before the process of equalization, this includes signal pre-processing activities such as Additive White Gaussian Noise (AWGN), the respective co-efficients are added into the system to tackle the noise before moving forward to suppressing the Inter-symbol Interference."
+      ],
+      "contributors": [],
+      "url": "https://github.com/naren-srini/naren9997/blob/main/Final%20Project%20Report%20105192312.pdf",
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "integration-of-5g-vanet-vehicular-ad-hoc-networks",
+      "title": "Integration of 5G VANET (Vehicular Ad-hoc Networks)",
+      "dates": "Aug 2020 – Dec 2020",
+      "association": "University of Windsor",
+      "summary": "Survey of integrating 5G with existing VANET standards for faster handovers, security, and safety, covering V2V, V2I, ProSe, mobile edge computing, network slicing, and traffic management.",
+      "paragraphs": [
+        "Network-based security is a becoming essential in the field of automobiles. In recent times, many automobile manufacturers are facing the huge pressure of converting ordinary vehicles into intelligent ones. Currently, Vehicular Ad Hoc Networks (VANET's) are the preferred choice for designing Intelligent Transport System (ITS). With a day to day advancements in the field of wireless communication have triggered interest in the development of VANET. In which, Vehicle-to-vehicle (V2V) and vehicle-to infrastructure (V2I) are the two features supported by VANET which uses wireless technologies like IEEE\n802.11p [1]. With the existing standards of VANET, it is difficult for the manufactures to exploit its full\npotential. For that purpose, researchers are opting for the 5G technology to be integrated with it. With this integration, there can be an improvement over faster handovers, security, and safety. This paper provides a brief overview of how 5G can be integrated with VANET and explains how it can be compatible with the existing VANET.",
+        "Keywords—Ad hoc networks, VANET, Intelligent Transportation System, 5G Networks, 5G Proximity Service (ProSe), Mobile Edge Computing (MEC), Network Slicing, Massive Machine Type Communication, 5G and IoT Gateways, Traffic Management, Vehicle to Cloud (V2C), Vehicle to Infrastructure (V2I), , Security Attacks in VANET, Applications of VANET,"
+      ],
+      "contributors": [],
+      "url": "https://github.com/naren-srini/naren9997/blob/main/FINAL%20Integration%20of%205G%20VANET-A%20Survey.pdf",
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "dynamic-wireless-charging-of-electric-vehicles-ev",
+      "title": "Dynamic Wireless Charging of Electric Vehicles (EV)",
+      "dates": "May 2020 – Sep 2020",
+      "association": "University of Windsor",
+      "summary": "Analyze and design wireless charging technology standards for Electric Vehicles {EV} dynamically on the move.",
+      "paragraphs": [
+        "Analyze and design wireless charging technology standards for Electric Vehicles {EV} dynamically on the move.",
+        "Project Brief:\nAdvancement in the battery technology and control systems has led to the rapid development of electric vehicles (EV). It has revolutionized the automotive industry by becoming a significant game-changer in the path towards reducing carbon emissions, and reliance on fossil fuels. In fact, electric vehicles with sophisticated electric power train offers impressive energy conversion rates when compared to conventional Internal Combustion (IC) engines. Offering a significant edge over IC engines, the electric vehicles have astonishing performance, high efficiency and provides an ideal platform for integrating future technologies.",
+        "Even though, numerous improvements in the battery system of the electric vehicles which has enabled the usage of electric vehicles in the recent years. At this stage, the major concern with electric vehicles is the 'Range Anxiety' that is created by limitations of the on-board battery pack. To address the issue, this project concentrates on power transfer to the electric vehicle while on the road by designing integrated wireless charging pads that are embedded inside the road network. Presenting the opportunity to conveniently charge the EV even when driving on these road network. This method not only increases the range, but also charges the battery pack when the vehicle is on the road. Greatly, reducing the charging time of the electric vehicles. Furthermore, accelerates the development of electric vehicle mobility solutions, fleet electrification and bi-directional charging leading to Vehicle to Grid (V2G) adoption."
+      ],
+      "contributors": [
+        "Abhishek Lakshminarayanan",
+        "Balaji Nallasura Venkatasubramani",
+        "Saravana Kumar KS"
+      ],
+      "url": null,
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "mitigating-harmful-algae-bloom-in-the-great-lakes",
+      "title": "Mitigating Harmful Algae Bloom in the Great Lakes",
+      "dates": "Sep 2019 – Dec 2019",
+      "association": "University of Windsor",
+      "summary": "Multi-stage Windsor-Essex proposal to mitigate harmful algae blooms through farm water management that prevents nutrient-rich runoff and custom pipe-based water aeration systems.",
+      "paragraphs": [
+        "The Great Lakes have contributed numerous resources to the areas surrounding it while sustaining a significant population of nearly 56 million in and around the shores. The Great Lakes such as Lake Erie, Lake Ontario, and Lake Michigan play a major role in the quality of life of the people living and businesses operating in this region. Considering Lake Erie, has a population of nearly 12 million around its watershed, offering countless opportunities to the communities living in the region.",
+        "Rapid industrialization around the lakeshores in recent years has impaired Lake Erie’s diverse ecosystem, contributing to the pollution in the form of Harmful Algae Bloom (HAB). Meanwhile, the pollutants entering Lake Erie in the form of run-off water, sewage, and industrial effluents have consistently increased, creating disastrous effects on the communities living in the region.",
+        "Our proposal encompass simple yet effective methods to control the effects of eutrophication in the Windsor-Essex region. Our project proposal is a multi-stage process to reduce the harmful effects of eutrophication in lakes.\nFirst, we prevent the sources (i.e., nutrient-rich water) that cause eutrophication from entering into the lakes or river streams by practising effective farm water management practices.\nSecondly, we introduce custom-built systems that aerate water via pipes. The water aeration system can be beneficial for stagnant water resources as aeration of water discourages the formation of harmful algae.",
+        "According to the current climate change situation, any insufficiency of water can cause serious irreparable damage to the environment such as drought, famine, disease, poverty, loss of flora and fauna. In the long run, it is important to understand the vulnerability of freshwater resources by protecting it. By adapting innovative engineering solutions to tackle the problem of eutrophication, we as engineers believe that the effects of climate change can be reduced significantly."
+      ],
+      "contributors": [
+        "Jasmeet Kaur Dhindsa",
+        "Rachit Verma",
+        "Hardi Patel"
+      ],
+      "url": null,
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "hybrid-renewable-energy-sources-based-controller-for-microgrid-applications",
+      "title": "Hybrid Renewable Energy Sources based Controller for Microgrid Applications",
+      "dates": "Jan 2018 – Mar 2018",
+      "association": "Forge Innovation & Ventures",
+      "summary": "Prototype hybrid renewable energy microgrid integrating distributed generation and storage, solar panels, DC-to-AC conversion, LabVIEW control simulation, and solar micro-inverter power electronics.",
+      "paragraphs": [
+        "Designed a prototype Hybrid Renewable Energy Microgrid. Microgrid prototype consists of a Distributed renewable energy source, Distributed Energy storage. This project was designed to formulate a better way to integrate renewable energy systems into the main energy system. Solar Panel is used to simulate to renewable characteristics, the Inverter circuit is used to convert DC energy into AC for Loads. This project serves as a prototype for the development of microgrid and identify the difficulties in integrating the microgrid into to power system.",
+        "Designing control strategies and architecture microgrid system with hybrid renewable energy systems that are cleaner and more efficient, reliable and responsive.",
+        "1. Simulation using LabVIEW for Control Architecture.\n2. Architecture using Solar Micro Inverter, and Power electronics interfaces."
+      ],
+      "contributors": [],
+      "url": null,
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "one-point-student-verification-by-mobile-application-for-aicte-government-of-india",
+      "title": "One Point Student Verification by Mobile Application for AICTE Government of India",
+      "dates": "Jan 2017 – Apr 2017",
+      "association": "Anna University",
+      "summary": "Portable verification and validation of AICTE student documents, connecting government and cloud servers to an Android application using MySQL and Java.",
+      "paragraphs": [
+        "Solution for the portable verification and validation of student documents from AICTE by connecting the data from government server to cloud server and delivering the necessary information to the user via Android. \nPlatform: MySQL, Android Operating System, Java."
+      ],
+      "contributors": [
+        "Sanjay Sakthivel",
+        "Vighnesh V.R"
+      ],
+      "url": null,
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "automatic-forest-fire-detection-system-using-labview",
+      "title": "Automatic Forest fire detection system using LabVIEW",
+      "dates": "Feb 2017 – Mar 2017",
+      "association": "Anna University",
+      "summary": "LabVIEW forest-fire detection and wireless alerting using flame sensors, a myRIO FGPA board with Wi-Fi, and laptop-based monitoring.",
+      "paragraphs": [
+        "Automatic forest fire detection and alarm system using LabVIEW. H/W used flame sensors, myRIO FGPA board with Wi-Fi, Laptop for monitoring. Independent monitoring system which alerts during forest fire scenarios wireless to the control center."
+      ],
+      "contributors": [
+        "Benedict Joy",
+        "Dhamodharan S"
+      ],
+      "url": null,
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "vehicle-safety-system-using-arduino-mini",
+      "title": "Vehicle Safety System using Arduino Mini",
+      "dates": "Dec 2016 – Jan 2017",
+      "association": "Anna University",
+      "summary": "Two-wheeler safety system using Arduino BLE Mini, accelerometer and gyroscope inputs, and a Bluetooth-connected Emergency First Responder application.",
+      "paragraphs": [
+        "A Two-wheeler vehicle safety system design using Arduino BLE Mini. Accelerometer and Gyroscope are used to sense the vehicle acceleration and gyro-position according to a relative position set by the algorithm. The Arduino Mini is programmed to sense these i/p values and operate according to the algorithm. Emergency First Responder application is designed to receive the information via Bluetooth."
+      ],
+      "contributors": [],
+      "url": null,
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "automatic-density-based-traffic-signal-system",
+      "title": "Automatic Density based Traffic Signal system",
+      "dates": "Mar 2016 – Apr 2016",
+      "association": "Anna University",
+      "summary": "Traffic-density detection and signal control using an ATmega8 micro-controller and IR sensors as an alternative to timer-based traffic signals.",
+      "paragraphs": [
+        "Detecting the traffic density automatically and operate the traffic light system more efficiently than the existing timer based solution. Project based on ATmega8 micro-controller, IR sensors."
+      ],
+      "contributors": [],
+      "url": null,
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    }
+  ],
+  "volunteering": [
+    {
+      "id": "ai4good-lab-technology-mentor",
+      "title": "Technology Mentor",
+      "organization": "AI4Good Lab",
+      "dates": "May 2025 - Jul 2025 · 3 mos",
+      "cause": "Education",
+      "paragraphs": [
+        "Mentored women and gender-diverse undergraduate students during an intensive AI prototyping sprint during the ninth cohort of the AI4Good Lab.",
+        "- Offered technical guidance and help team choose appropriate machine learning models, debug code, and optimize algorithms using tools like Python and PyTorch.",
+        "- Scope the capstone project while keeping project ideas realistic for a three-week development sprint while aligning them with AI-for-good principles.",
+        "- Provided industry insights to foster the next generation of diverse AI talent."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "github-beta-tester-ai-product",
+      "title": "Beta Tester - AI Product",
+      "organization": "GitHub",
+      "dates": "Jan 2021 - Dec 2021 · 1 yr",
+      "cause": "Science and Technology",
+      "paragraphs": [
+        "Volunteered as a AI beta tester for GitHub Copilot Code during its technical preview phase in 2021, gaining early access to this generative AI code completion tool in its nascent stages. This experience was inspiring and instrumental in placing me at the forefront of the Generative AI field, well ahead of broader advancements such as the launch of ChatGPT. My contributions included:",
+        "- Engaging in meaningful discussions and knowledge sharing with fellow beta testers, which facilitated the identification and formulation of new features.\n- Exploring and identifying innovative use cases for generative AI in code completion, enhancing the tool's applicability and effectiveness.\n- Participating in an exclusive, closed-source preview project, which provided a unique opportunity to understand and influence the development process of a cutting-edge AI technology.\n- Providing valuable feedback through Pull Requests and emails, contributing to the overall improvement and user experience of GitHub Copilot.",
+        "This opportunity fueled my passion for AI-driven development tools and significantly advanced my expertise in the field, allowing me to stay ahead of the curve in Generative AI technologies."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "city-of-toronto-digital-citizen-advisor",
+      "title": "Digital Citizen Advisor",
+      "organization": "City of Toronto",
+      "dates": "Feb 2021 - Jan 2022 · 1 yr",
+      "cause": "Science and Technology",
+      "paragraphs": [
+        "Volunteered with the City of Toronto to help develop new or changing digital services that are used by millions of residents. Mainly by participating in various activities such as surveys, focus groups, interactive online consultations, individual interviews."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "mozilla-common-voice-contributor",
+      "title": "Common Voice Contributor",
+      "organization": "Mozilla",
+      "dates": "Apr 2021 - Dec 2021 · 9 mos",
+      "cause": "Science and Technology",
+      "paragraphs": [
+        "A voice can be as unique as a fingerprint. That is the wonder and one of the greatest challenges of virtual assistants.",
+        "I contribute by donating my voice to help Mozilla build an open-source voice database that anyone can use to make innovative apps for devices and the web.",
+        "Reading in English and other Indian languages to help machines learn how real people speak. Check the work of other contributors to improve the quality.",
+        "The Common Voice Project seeks to be a part of the solution. It’s a platform where anyone can donate their voice to an open source data bank. Creators can use it make VR assistants sound robotic more natural and help smart machines learn how real people speak."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "rotaract-international-service-director",
+      "title": "International Service Director",
+      "organization": "Rotaract",
+      "dates": "Jul 2016 - Jul 2017 · 1 yr 1 mo",
+      "cause": "Civil Rights and Social Action",
+      "paragraphs": [
+        "At the Rotaract Club of Info (District 3201), Narayanan Srinivasan was responsible for the club's relations with other Rotaract clubs, organizing events that promote understanding of international culture and maintain friendly relations between them.",
+        "His functions also included improving members' knowledge about understanding international opportunities around the world, while providing assistance to the needs of communities and helping them live better lives."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    },
+    {
+      "id": "eee-students-association-president",
+      "title": "President",
+      "organization": "EEE Students Association",
+      "dates": "Jul 2017 - Jun 2018 · 1 yr",
+      "cause": "Science and Technology",
+      "paragraphs": [
+        "Narayanan was in charge of organizing workshops, seminars and guest lectures that enhance the visibility of student members. In addition, operated as a liaison between institutional management and students, he had the opportunity to work with industry professionals and acquire multiple skills."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "remi-ojo-jr-mba-mmai",
+      "name": "Remi Ojo Jr., MBA, MMAI",
+      "headline": "Analytics & AI Leader | Pharma · Fintech · Gaming | Team Canada Athlete | 2x Family Feud Canada",
+      "date": "June 17, 2024",
+      "relationship": "Remi Ojo was senior to Narayanan but didn’t manage Narayanan directly",
+      "paragraphs": [
+        "I had the pleasure of working with Naren at AVO, where we collaborated on several data science projects. Naren demonstrated exceptional proficiency in Python development, analytics, large language models (LLMs), and database management.",
+        "His expertise in Python was evident through the efficient and robust code he developed, which significantly contributed to our project’s success. He has a deep understanding of analytics and was instrumental in deriving meaningful insights from complex data sets. His work with large language models was particularly impressive, showcasing his ability to stay at the forefront of technological advancements in our field. Additionally, Naren made significant contributions to our work on Retrieval-Augmented Generation (RAG) and semantic search, enhancing our capabilities in natural language understanding and information retrieval.",
+        "Beyond his technical skills, Naren exhibited strong problem-solving abilities and a keen attention to detail. He was always willing to go the extra mile to ensure our projects were completed to the highest standard. His collaborative spirit and excellent communication skills made him a valuable team player who could seamlessly integrate with different teams and stakeholders.",
+        "I highly recommend Naren for any role that requires a combination of technical expertise and a collaborative mindset. He is a talented and dedicated professional who would be an asset to any organization."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/",
+      "url": "https://ca.linkedin.com/in/remiojojr?trk=public_profile_recommendations"
+    },
+    {
+      "id": "andrew-freeman",
+      "name": "Andrew Freeman",
+      "headline": "PhD Student at University of Alberta",
+      "date": "February 27, 2024",
+      "relationship": "Andrew worked with Narayanan on the same team",
+      "paragraphs": [
+        "It was a pleasure collaborating with Narayanan during our time at CBS. What struck me most about him was his genuine thirst for knowledge and his commitment to making a positive impact on the world through his work.",
+        "Narayanan's dedication to learning and his desire to contribute meaningfully to societal betterment are commendable. His enthusiasm for addressing challenges head-on is not only inspiring but also indicative of his strong drive and determination.",
+        "I was particularly impressed by Narayanan's proficiency in data science and analytics. His ability to derive actionable insights from complex datasets showcased both his expertise and his analytical prowess. Furthermore, his willingness to share knowledge and collaborate with others greatly contributed to our team's success.",
+        "Beyond his technical abilities, Narayanan's vibrant personality and genuine pride in his work make him a joy to work alongside. His positive attitude and strong work ethic undoubtedly make him a valuable addition to any team.",
+        "In summary, I have full confidence in Narayanan's capabilities and believe he would excel in any role he undertakes. His combination of passion, expertise, and collaborative spirit make him an outstanding candidate, and I wholeheartedly recommend him for any future endeavors."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/",
+      "url": "https://ca.linkedin.com/in/afreemanio?trk=public_profile_recommendations"
+    },
+    {
+      "id": "christoffer-cabello",
+      "name": "Christoffer Cabello",
+      "headline": "Full-stack Developer",
+      "date": "May 25, 2022",
+      "relationship": "Christoffer worked with Narayanan on the same team",
+      "paragraphs": [
+        "Narayanan has worked alongside me for many projects as a Software engineer, and the best word I can describe his work is diligent. He has a wealth of knowledge and nuanced experience to give to any team, being a self motivated and proactive team player. Throughout his work, he has been able to adapt and learn new concepts and be able to match others with professional excellence in many areas, while providing his own creative input.",
+        "It's been a pleasure to work with Narayanan, as he has proven, time and time again, to put the time and effort to excel at any task presented, and deeply cared for the success of any project he leads or undertakes with a team. Any team would be lucky to have Narayanan, and I wish him the best of luck in his endeavours."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/",
+      "url": null
+    },
+    {
+      "id": "tharun-muthuswamy-veluswamy-m-eng",
+      "name": "Tharun Muthuswamy Veluswamy, M.Eng",
+      "headline": "Manufacturing Engineer at Skyjack Inc.",
+      "date": "March 13, 2021",
+      "relationship": "Tharun worked with Narayanan on the same team",
+      "paragraphs": [
+        "I’ve done projects with Narayanan and found him truly motivated and passionate in completing his work. He does every job in a way to be perfect and a genuine team player who wishes to take up leadership and manage. He his always inspired by latest technologies and would learn everything in detail to acquire in-depth knowledge about latest softwares to keep him updated.",
+        "I’ve also seen him working hard to thrive excellence at his work. I would highly recommend him for any organization as he’s an quick learner as well as an excellent team player. I wish him good luck with his future endeavours."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/",
+      "url": null
+    },
+    {
+      "id": "abhi-govindan",
+      "name": "Abhi Govindan",
+      "headline": "Powertrain Design Release Engineer | Simultaneous Engineer | Driveline and axles | EV Battery Pack | Lean Specialist | Resident Engineer | Reliability Engineer",
+      "date": "July 5, 2020",
+      "relationship": "Abhi and Narayanan studied together",
+      "paragraphs": [
+        "In the time that I have known and worked with Narayanan, he has exhibited the highest level of committment to his profession. Naren is not only highly innovative and dedicated, but continuously gives back to the community through advocay and volunteerism. When I think of words to describe Naren --experienced, knowledgeable, and respected problem solver come to mind. Any individual or organization would benefit tremendously from his knowledge, work and dedication!"
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/",
+      "url": null
+    },
+    {
+      "id": "arnab-sarkar",
+      "name": "Arnab Sarkar",
+      "headline": "Head of Digital Marketing",
+      "date": "June 20, 2019",
+      "relationship": "Arnab managed Narayanan directly",
+      "paragraphs": [
+        "I would personally like to appreciate all the hard work and diligent effort that Narayanan have put in the projects. It was his persistent hard work and research that has given us fruitful results.  He has been an asset to the team. I wish Narayanan all the very best in his future endeavours."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/",
+      "url": null
+    },
+    {
+      "id": "nitin-revankar",
+      "name": "Nitin Revankar",
+      "headline": "Growth & Digital Transformation Strategist (15+ Years)| SEO-led Demand Generation | SaaS, Consulting & Business Growth",
+      "date": "May 28, 2019",
+      "relationship": "Nitin managed Narayanan directly",
+      "paragraphs": [
+        "Narayanan is a focused, calm and committed worker who would make a great addition to any team. When he joined our company as an intern he quickly established himself as an invaluable member of staff, helping to drive our client’s projects forward through coming up with creative and innovative ideas in meetings."
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/",
+      "url": null
+    },
+    {
+      "id": "madhav-joshi",
+      "name": "Madhav Joshi",
+      "headline": "Product @ ServiceNow | ET 30 Under 30 | Gold Medallist",
+      "date": "May 27, 2019",
+      "relationship": "Madhav managed Narayanan directly",
+      "paragraphs": [
+        "Narayanan and I have worked together for 6 months. His logical thought process and straightforward outlook are what impressed me at first. Eventually, he turned out to be one of the most productive assets to our team.\nNarayanan is a quick learner and a team player; but more than that, he has a knack of going above and beyond the call of duty. Having seen his scope of work evolve, in both technical and managerial capacities, in this brief duration is something I've learnt a great deal from myself. His overall fondness for knowledge and acute interest in events happening around the world lend him a perspective and wisdom I've rarely encountered in my professional journey. I'm certain his future organizations shall cherish his company as much as we'll miss it!"
+      ],
+      "source": "https://www.linkedin.com/in/snarayanan-dev/",
+      "url": null
+    }
+  ]
+}

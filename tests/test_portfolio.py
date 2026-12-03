@@ -119,7 +119,8 @@ class PortfolioTests(unittest.TestCase):
                 self.assertEqual(response.status, 200)
                 expect(self.page.get_by_role('heading', name=title, exact=True).first).to_be_visible()
                 expect(self.page.get_by_role('link', name='Public experience source', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/details/experience/')
-                self.assertNotRegex(self.page.locator('main').inner_text(), r'\d+\s*%')
+                expected = {'agentic-systems': '20%', 'evaluation-observability': '30%', 'research-to-production': '$2 million'}
+                self.assertIn(expected[slug], self.page.locator('main').inner_text())
         self.assertEqual(self.errors, [])
 
     def test_practice_figure_changes_focus_with_keyboard(self):

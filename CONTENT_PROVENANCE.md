@@ -4,9 +4,12 @@
 
 - User-approved display name: Naren Srini; full professional name: Narayanan Srinivasan.
 - Current role, engineering themes and recent public contribution context: https://www.linkedin.com/in/snarayanan-dev/ and https://www.linkedin.com/in/snarayanan-dev/details/experience/, reviewed through an authenticated read-only browser session. Credentials and unrelated account content are not stored here.
-- Public summaries paraphrase role descriptions, credit collaboration, and do not claim original research results, proprietary architectures or quantified impact.
-- Engineering education context: the user's previous portfolio at https://naren-srini.github.io/; no education dates have been newly inferred.
-- Technical articles/publication list: not supplied. User explicitly asked to wait for original writing.
+- Full biography, education, grades, language proficiency, top skills and causes were supplied directly by the user. Source data is structured in `src/data/profile.json`.
+- The user explicitly approved including LinkedIn figures with their original context and source links. Experience data preserves 13 roles and overlapping employment; role dates are displayed without stale auto-generated duration totals.
+- `src/data/portfolio-archive.json` preserves 3 publication entries, 10 projects, 6 volunteer roles and the 8 recommendations marked On in the user's paste. Quotes and project/publication descriptions are retained, not replaced with generated articles. The recommendation marked Off is excluded.
+- The AAAI 2027 entry remains Submission, without an acceptance claim or invented PDF. Its reported evaluation population and methodology accompany the results. Earlier publication URLs and available project reports come from the public profile.
+- The credentials page combines 10 authenticated and 10 public profile entries, deduplicated by title, retaining issued/expired dates without private credential IDs. Fifteen courses and one award come from the public profile.
+- No new standalone technical blog posts have been invented.
 
 ## Assets
 

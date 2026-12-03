@@ -120,6 +120,23 @@ components:
     backgroundColor: "{colors.plate}"
     textColor: "{colors.ink}"
     padding: "30px 0"
+  archive-career-row:
+    textColor: "{colors.ink}"
+    padding: "36px 0 44px"
+  archive-disclosure:
+    textColor: "{colors.ink}"
+    padding: "12px 0"
+    typography: "{typography.label}"
+  publication-status:
+    textColor: "{colors.accent}"
+  quotation-row:
+    textColor: "{colors.ink}"
+    padding: "32px 0"
+  credential-expired:
+    textColor: "{colors.accent}"
+  section-navigation:
+    textColor: "{colors.ink}"
+    padding: "20px 0"
   research-plate:
     backgroundColor: "{colors.plate}"
     textColor: "{colors.ink}"
@@ -199,6 +216,12 @@ Reading surfaces pair a 220px metadata rail with flexible prose and the `reading
 
 Header navigation uses a 28px gap, then 18px at 900px. At 620px the header wraps and navigation takes its own full-width row; the native appearance selector stays beside the wordmark. The appearance label is visually hidden at 900px, but the selector retains its accessible name. Opening context stacks at the same breakpoint so the role and employer retain phrase-level wrapping. The primary work link sits in the opening, ahead of the figure.
 
+Archive reading rails extend the existing reading layout, without replacing its dimensions: career entries pair a 240px context rail with flexible prose and a 50px gap; projects and volunteering pair a 220px rail with prose and a 60px gap. Entry prose is capped at 76ch. At 760px and below these rows stack, with the context remaining before the body and its date, organization, location and engagement metadata wrapping together. Career rows use 26px / 34px block padding at that breakpoint; project rails retain their 34px / 40px block padding. Dates stay attached to their own entry rather than becoming a detached timeline or computed tenure total.
+
+Quotation rows use a 260px attribution rail, a 50px gap and a 72ch quotation measure; at 760px and below they stack with a 20px gap. Credential rows use a 1.6fr / 1fr split and a 35px gap, collapsing to one column with a 12px gap at 620px. These are archive-pattern dimensions, not replacements for the incumbent reading rail.
+
+The expanded shared header moves navigation to its own full-width row at 1100px, keeping the appearance control with the identity above it; existing smaller-screen rules still apply. In-page indexes and the secondary footer index wrap naturally rather than using a hidden menu. The footer index is capped at 440px with 12px / 24px gaps.
+
 ## Elevation & Depth
 
 The build has no box shadows. Depth comes from the plate tone, thin boundaries, typographic hierarchy and empty space. Selected focus controls invert ink and ground; hover places a tonal surface behind a work row rather than lifting it.
@@ -238,6 +261,24 @@ An editorial list item, not a floating card. Full-row links carry the responsive
 A broad explanatory figure with plate fill, rule border and responsive padding. Its SVG uses rule-colored connectors, ground-filled / ink-outlined nodes and accent-filled active nodes with inverse text. The circle diameter comes from the illustration, not a reusable shape token. Focus controls progressively appear when their script initializes; core figure and source-summary links remain readable without that enhancement.
 
 The node fill transition is `180ms ease-out`; there is no hover movement or entry choreography. Smooth anchor scrolling is disabled for reduced motion, and the reduced-motion media query disables animations and transitions. At 620px and below, figure labels use 38px SVG-space lettering with 82-unit-radius nodes, preserving at least 12px rendered labels at tested narrow widths. Plate headings stack at 12px. These are diagram-specific adaptations, not new global typography roles.
+
+### Archive Reading Rails and Grouped Dates
+Rule-separated entries keep context beside the work, not inside floating cards. The career variant uses `archive-career-row` padding and a top rule; project and volunteering variants use 34px / 40px block padding and the same top-rule material. Context is muted, with the career organization emphasized in ink; dates belong to the same context group. On narrow screens the group precedes the title and summary. Source notes explain provenance and preserve overlapping dates without inventing duration totals.
+
+### Native Archive Disclosures
+Progressive disclosure uses semantic `details` / `summary`, not a scripted accordion. The summary uses `archive-disclosure` padding, underlined text with a 4px offset, a pointer cursor and an accent-colored native marker. It retains native keyboard toggling and the shared focus outline. The open body has 14px top padding and generous reading leading. Initial openness is editorial: the first three career entries, the first research abstract and the first eligible volunteering entry open initially; project details and recommendation continuations start closed. Multiple disclosures can remain open, and full content remains in the document without JavaScript.
+
+### Publication Status and Sources
+Publication entries use a top rule, 38px / 44px block padding, a title and a wrapping metadata line with 9px / 22px gaps. Status is explicit text in accent with weight 650, alongside venue and date, not a badge shape or a color-only signal. Submission and published work remain distinct; the AAAI item must not imply acceptance. Summaries precede native abstract disclosures. Public-paper and profile-source links follow; when a public paper link is absent, show the absence as text rather than inventing a destination. Shared source-link groups wrap with 16px / 30px gaps.
+
+### Attributed Quotations
+The `quotation-row` has a bottom rule and the responsive attribution rail described in Layout. Keep the author's name, professional context, date and working relationship together, adjacent to the semantic `blockquote`. Preserve original paragraph wording; longer quotations reveal their continuation through a native disclosure after the first paragraph. A visible source link follows the quote, outside the blockquote. Attribution is not a decorative quotation mark or an anonymous testimonial card.
+
+### Credential Validity
+Credential rows keep title and issuer beside issue date, textual status and any public credential link. A bottom rule and 26px block padding separate records. Expired status uses `credential-expired` accent text and includes the supplied expiry date; the literal status carries meaning without color. Issued and expired are distinct dates, and historical credentials are not silently presented as current. Public links do not expose private credential identifiers.
+
+### Secondary Archive Navigation
+In-page section indexes are labeled navigation landmarks using `section-navigation` padding, top and bottom rules and wrapping links with 9px / 22px gaps (12px / 18px at 760px). They target entry anchors or related archive pages. The separate footer landmark is labeled “More to explore” and provides Projects, Community and Learning & credentials paths. Both remain plain text links with existing underline, accent-hover and keyboard-focus behavior; neither introduces tabs, pills or a new navigation identity.
 
 ## Do's and Don'ts
 

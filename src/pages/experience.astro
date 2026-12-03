@@ -1,0 +1,15 @@
+---
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import experience from "../data/experience.json";
+---
+<PortfolioLayout title="Experience — Naren Srini" description="From smart-city infrastructure and industrial analytics to enterprise agentic AI: Naren Srini's complete professional experience.">
+  <section class="page-opening"><h1 data-pagefind-meta="title">Experience</h1><p>From real-time industrial systems to enterprise AI. The technical work, decisions and outcomes behind my career.</p></section>
+  <nav class="section-nav" aria-label="Experience index">{experience.map(role => <a href={`#${role.id}`}>{role.company} · {role.title}</a>)}</nav>
+  <p class="source-note">Roles and outcomes are drawn from my <a href="https://www.linkedin.com/in/snarayanan-dev/details/experience/">LinkedIn experience</a>. Figures retain their original role and measurement context; they are profile-reported outcomes, not independent benchmarks. Overlapping positions are listed as they appear on my profile.</p>
+  <div class="career-list">{experience.map((role, index) => <article id={role.id} data-role-id={role.id} class="career-entry">
+    <div class="career-context"><p>{role.company}</p><p>{role.dates.split(" · ")[0]}</p><p>{role.location}</p><p>{role.employmentType}</p></div>
+    <div class="career-body"><h2>{role.title}</h2><p class="entry-intro">{role.summary}</p>
+      <details class="entry-details" open={index < 3}><summary>Role details and contributions</summary><div class="detail-body">{role.paragraphs.map(p => <p>{p}</p>)}{role.bullets.length > 0 && <ul>{role.bullets.map(b => <li>{b}</li>)}</ul>}{role.skills.length > 0 && <div class="skill-list" aria-label={`Technologies used at ${role.company}`}>{role.skills.map(skill => <span>{skill}</span>)}</div>}</div></details>
+    </div>
+  </article>)}</div>
+</PortfolioLayout>

@@ -1,24 +1,32 @@
 ---
 title: Agentic systems
-description: Connecting reasoning, tools, memory and guardrails to real enterprise workflows.
+description: Multi-step reasoning, long-term memory and RAG for enterprise insurance workflows.
 discipline: Architecture
 source: https://www.linkedin.com/in/snarayanan-dev/details/experience/
 ---
-My publicly described work at Manulife Applied AI Research includes designing reasoning-centric agents with tools, memory, planning and guardrails. The engineering emphasis is on connecting model capabilities to useful workflows while considering reliability and Responsible AI.
+At Manulife, I design reasoning-centric agents that combine tools, memory, planning and guardrails. My work spans insurance products across Group Benefits, Individual Insurance and Life Insurance, in collaboration with teams in North America and Asia.
 
-## Publicly described work
+## Connecting agents to real workflows
 
-- Architecture for multi-step agentic applications and retrieval-augmented systems.
-- Integration of agents with enterprise workflows and data platforms.
-- Collaboration with research, product, engineering and business stakeholders.
-- Technical guidance on agent architecture, retrieval design and evaluation.
+In my AI Engineer role, I designed and deployed production-grade agentic AI systems using multi-step reasoning, long-term memory and retrieval-augmented generation (RAG). My LinkedIn experience reports a **20% improvement in automation accuracy** for this work.
 
-My public profile activity also describes contributing to the core architecture of the Manulife Advisor AI Assistant alongside a team. I present that as a collaborative engineering contribution, not an independently delivered product.
+I also built and integrated AI agents with enterprise CRM, financial planning tools, onboarding systems and data platforms, **reducing manual operational effort by over 10%**. These outcomes belong to the AI Engineer role at Manulife, September 2024–April 2026; they are not general benchmarks for agent frameworks.
 
-## Research meets engineering
+## From prototype to advisor-facing production
 
-The focus is the system around the model: how tools are connected, how behavior is evaluated, and how an application is made observable and reliable. My public experience connects these concerns rather than treating agent orchestration as a standalone capability.
+As part of Applied AI Research, I contributed to the core architecture of the **Manulife Advisor AI Assistant**, alongside a cross-functional team. The Assistant gives advisors 24/7 access to underwriting guidance through natural-language questions.
 
-## Source and scope
+The work reinforced a practical lesson: the language model is only one part of a production GenAI system. Answer quality, grounding in trusted domain knowledge, observability, reliability, risk management and Responsible AI all serve the real user need.
 
-This is a high-level summary of public experience. It does not disclose internal architecture, proprietary prompts, underwriting content or customer data. No performance figures or independent benchmark claims are included.
+[Read my launch reflection on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7517003354263179264/).
+
+## Architecture and engineering enablement
+
+- Provide technical guidance on agent architecture, evaluation frameworks and RAG design patterns.
+- Build shared utilities for orchestration, retrieval-quality testing and prompt evaluation.
+- Partner with product, engineering, actuarial and customer-experience teams to turn operational requirements into scalable solutions.
+- Use LangGraph and Microsoft Azure within a broader engineering stack.
+
+[View the full role descriptions and context](/experience/#manulife-ai-engineer).
+
+*Source: my LinkedIn experience and launch post. Figures are profile-reported outcomes; no proprietary prompts, internal diagrams or customer data are disclosed.*

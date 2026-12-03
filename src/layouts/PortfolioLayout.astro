@@ -4,6 +4,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/jetbrains-mono";
 import "katex/dist/katex.css";
 import "../styles/portfolio.css";
+import "../styles/profile.css";
 interface Props { title?: string; description?: string; searchable?: boolean; }
 const { title = "Naren Srini — Research → Systems", description = "Agentic systems, evaluation and research-to-production engineering by Naren Srini.", searchable = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, "https://naren-srini.github.io/");
@@ -40,6 +41,8 @@ const active = Astro.url.pathname;
       <a class="wordmark" href="/" aria-label="Naren Srini"><svg viewBox="0 0 30 30" width="28" height="28" aria-hidden="true"><path d="M5 25V5l20 20V5" fill="none" stroke="currentColor" stroke-width="3" /></svg><span>Naren Srini</span></a>
       <nav aria-label="Main navigation">
         <a href="/work/" aria-current={active.startsWith("/work") ? "page" : undefined}>Work</a>
+        <a href="/research/" aria-current={active.startsWith("/research") ? "page" : undefined}>Research</a>
+        <a href="/experience/" aria-current={active.startsWith("/experience") ? "page" : undefined}>Experience</a>
         <a href="/about/" aria-current={active.startsWith("/about") ? "page" : undefined}>About</a>
         <a href="/search/" aria-current={active.startsWith("/search") ? "page" : undefined}>Search</a>
       </nav>
@@ -49,7 +52,7 @@ const active = Astro.url.pathname;
     <script>import "../scripts/portfolio-theme";</script>
     <footer class="site-footer wrap" data-pagefind-ignore>
       <div><a class="footer-name" href="/">Naren Srini</a><p>Research → Systems</p></div>
-      <p class="footer-statement">A body of work, not a list of tools.</p>
+      <nav class="footer-index" aria-label="More to explore"><a href="/projects/">Projects</a><a href="/community/">Community</a><a href="/credentials/">Learning & credentials</a></nav>
       <div class="footer-links"><a href="https://github.com/naren-srini">GitHub</a><a href="https://www.linkedin.com/in/snarayanan-dev/">LinkedIn</a></div>
     </footer>
   </body>

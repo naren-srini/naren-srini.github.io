@@ -24,7 +24,7 @@ Markdown/MDX technical writing, math rendering, structured technical work, mobil
 Display name exactly Naren Srini. Bold editorial, professional, minimal; not a generic developer CV. System-aware light/dark. Technical work is primary, contact secondary.
 
 ## Evidence on Hand
-User's LinkedIn https://www.linkedin.com/in/snarayanan-dev/ and Experience section inspected in this conversation. User permits only high-level descriptions already public on LinkedIn for Manulife, without internal details or unverified metrics. Original repository and historical source retained on archive/pre-ai-rebuild. Older portfolio includes University of Windsor and Anna University education; dates not updated without verification. No approved internal diagrams, proprietary prompts, benchmark datasets, current resume, original technical article manuscripts or publication list supplied.
+User supplied full About, Education, top skills, languages and causes plus five LinkedIn exports covering Experience, Projects, Volunteering, Publications and Recommendations. Existing profile figures are explicitly approved when contextualized and source-linked. Include 13 roles, 3 publication entries (AAAI item remains Submission), 10 projects, 6 volunteer roles and 8 recommendations marked On; omit the recommendation marked Off and private credential identifiers. No internal unpublished material or invented technical articles. Standalone Skills list was not supplied; show the five named top skills and technologies explicitly listed in roles. Current resume, public email and personal imagery remain unprovided.
 
 ## Product Principles
 - Prioritize inspectable engineering reasoning over title lists or tool badges.
@@ -34,4 +34,4 @@ User's LinkedIn https://www.linkedin.com/in/snarayanan-dev/ and Experience secti
 - Preserve existing source/history and live site until explicit deployment approval.
 
 ## Open Decisions
-AstroPaper publishing foundation with custom monograph layouts; user skipped the follow-up stack choice, so the prior recommendation remains the disclosed default. Original writing is withheld by user choice. Current resume, public email, approved case-study artifacts, publication list and personal imagery are not yet supplied. Publication of the rebuild branch for GitHub review is authorized; merging into main and deployment are not.
+AstroPaper publishing foundation with custom monograph layouts. Full supplied professional content is approved for the expanded portfolio, including source-linked profile figures. User authorized pushing the tested content update to rebuild/ai-portfolio while leaving main and the live site unchanged. Current resume, public email, original standalone technical blog manuscripts and personal imagery remain unprovided.

@@ -1,7 +1,36 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import profile from "../data/profile.json";
+import experience from "../data/experience.json";
+const technologies = [...new Set(experience.flatMap(role => role.skills))];
 ---
-<PortfolioLayout title="My practice — Naren Srini" description="Naren Srini's research-to-production engineering practice: agentic systems, evaluation, observability and Responsible AI.">
-  <section class="page-opening"><h1>My practice</h1><p>I’m Naren Srini—Narayanan Srinivasan—a Senior AI Research Engineer working at the intersection of applied research and dependable AI systems.</p></section>
-  <div class="reading-layout"><aside class="reading-meta"><dl><div><dt>Based in</dt><dd>Greater Toronto Area, Canada</dd></div><div><dt>Current work</dt><dd>Manulife<br />Applied AI Research</dd></div></dl><a href="https://www.linkedin.com/in/snarayanan-dev/">Current professional profile</a></aside><article class="prose"><p>My publicly described work brings together agent architecture, model engineering, evaluation infrastructure and collaboration across research, product and engineering.</p><h2>Research is a starting point.</h2><p>I work on translating exploratory AI into robust services, with scalability, reliability, observability and Responsible AI considered as part of the engineering problem.</p><p>My public role descriptions include reasoning-centric agents with tools, memory and planning; model fine-tuning, distillation and optimization; and evaluation for multi-turn and multi-agent applications.</p><h2>Technical depth includes other people.</h2><p>Technical guidance, shared engineering utilities and stakeholder collaboration are part of my practice. I’m interested in the mechanisms that help teams make better decisions and connect technical possibilities with real needs.</p><h2>A broader engineering foundation.</h2><p>Earlier work spans data science, retrieval systems, analytics, time-series modeling, data pipelines and application infrastructure. My engineering education includes the University of Windsor and Anna University.</p><h2>About this site</h2><p>This edition begins with public experience summaries. Original technical writing and publication details will be added when material is ready; this site does not present generated articles as my research.</p><p>Employer work is described at a high level. Team contributions are credited, and internal artifacts, proprietary data and unverified performance claims are not published here.</p><a class="arrow-link" href="https://www.linkedin.com/in/snarayanan-dev/">Connect on LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5"/></svg></a></article></div>
+<PortfolioLayout title="My practice — Naren Srini" description="The systems-oriented background, research interests, education and technical skills of Naren Srini, Senior AI Research Engineer at Manulife Applied AI Research.">
+  <section class="page-opening">
+    <h1 data-pagefind-meta="title">My practice</h1>
+    <p>I’m {profile.fullName}. I build safe, scalable agentic systems and turn exploratory AI research into production-ready systems.</p>
+  </section>
+  <nav class="section-nav" aria-label="About sections"><a href="#story">My story</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#languages">Languages & causes</a><a href="/credentials/">Learning & credentials</a><a href="/community/">Community & recommendations</a></nav>
+  <div class="reading-layout" id="story">
+    <aside class="reading-meta"><dl><div><dt>Based in</dt><dd>{profile.location}</dd></div><div><dt>Current work</dt><dd>{profile.role}<br />{profile.organization}</dd></div><div><dt>Pronouns</dt><dd>{profile.pronouns}</dd></div></dl><a href={profile.source}>Current professional profile</a></aside>
+    <article class="prose">
+      {profile.about.map(p => <p>{p}</p>)}
+      <h2>What I work on</h2><ul>{profile.focus.map(p => <li>{p}</li>)}</ul>
+      <h2>A systems-oriented foundation</h2>{profile.background.map(p => <p>{p}</p>)}
+      <a class="arrow-link" href={profile.source}>Connect on LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </article>
+  </div>
+  <section class="section" id="education">
+    <div class="section-heading"><h2>Education</h2><p>Electrical, electronics and computer engineering—the foundation for my systems perspective.</p></div>
+    {profile.education.map(item => <article class="education-entry" data-education><div><h3>{item.institution}</h3><p class="muted">{item.dates}</p></div><div><p class="entry-intro">{item.degree}</p><p>Grade: {item.grade}</p><p>{item.description}</p>{item.activities.length > 0 && <p>Activities and societies: {item.activities.join(" · ")}</p>}</div></article>)}
+  </section>
+  <section class="section" id="skills">
+    <div class="section-heading"><h2>Technical practice</h2><p>Named skills and technologies from my profile and role descriptions—not inferred proficiency ratings.</p></div>
+    <h3 class="subsection-title">Top skills</h3><div class="skill-list top-skills">{profile.topSkills.map(skill => <span>{skill}</span>)}</div>
+    <details class="entry-details"><summary>Explore technologies across my career</summary><div class="skill-list">{technologies.map(skill => <span>{skill}</span>)}</div></details>
+    <p class="source-note"><a href="/experience/">See the work behind these skills</a>, including role-specific tools and outcomes.</p>
+  </section>
+  <section class="section" id="languages">
+    <div class="section-heading"><h2>Languages & causes</h2><p>{profile.causes.join(" · ")}</p></div>
+    <dl class="language-list">{profile.languages.map(item => <div data-language><dt>{item.name}</dt><dd>{item.proficiency}</dd></div>)}</dl>
+  </section>
 </PortfolioLayout>
