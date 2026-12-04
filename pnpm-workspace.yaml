@@ -6,7 +6,7 @@ allowBuilds:
 
 # Narrow remediation for the locked advisory versions; do not upgrade unrelated consumers.
 overrides:
-  cross-spawn@7.0.6: 7.1.0
+  cross-spawn@7.0.6: 7.1.1
   fflate@0.7.3: 0.7.5
   fast-xml-parser@5.12.0: 5.12.1
   postcss-selector-parser@6.0.10: 6.1.5

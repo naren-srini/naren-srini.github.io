@@ -46,7 +46,7 @@ test("Docker context excludes local secrets but retains Astro source", () => {
 test("generated lock removes affected resolutions and updates both KaTeX parents", () => {
   const lock = read("pnpm-lock.yaml");
   assert.equal((lock.match(/^---\s*$/gm) || []).length, 2, "Preserve pnpm's package-manager and project lock documents");
-  for (const key of ["cross-spawn@7.0.6", "fflate@0.7.3", "fast-xml-parser@5.12.0", "postcss-selector-parser@6.0.10", "katex@0.16.47"]) {
+  for (const key of ["cross-spawn@7.0.6", "cross-spawn@7.1.0", "fflate@0.7.3", "fast-xml-parser@5.12.0", "postcss-selector-parser@6.0.10", "katex@0.16.47"]) {
     assert.ok(!lock.split(/\r?\n/).includes(`  ${key}:`), `Affected resolution remains: ${key}`);
   }
   for (const key of ["rehype-katex@7.0.1", "micromark-extension-math@3.1.0"]) assert.match(dependencyBlock(lock, key), /^      katex: 0\.19\.1$/m);

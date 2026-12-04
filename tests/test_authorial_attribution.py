@@ -13,4 +13,14 @@ class AttributionPreservationTests(unittest.TestCase):
         self.assertIn('The Arduino Mini was programmed to read these input (i/p) values and respond according to the algorithm.',paragraph)
         self.assertIn('An Emergency First Responder application was designed to receive the information via Bluetooth.',paragraph)
 
+    def test_wireless_charging_design_stays_at_project_level(self):
+        data=json.loads((Path(__file__).resolve().parents[1]/'src/data/portfolio-archive.json').read_text())
+        project=next(p for p in data['projects'] if p['id']=='dynamic-wireless-charging-of-electric-vehicles-ev')
+        copy=' '.join([project['summary'],*project['paragraphs']])
+        self.assertNotIn('I analyzed wireless charging',copy)
+        self.assertNotIn('I focused on designing',copy)
+        self.assertIn('The project examined wireless charging technology standards',copy)
+        self.assertIn('The project focused on designing integrated wireless charging pads',copy)
+        self.assertEqual(project['contributors'],['Abhishek Lakshminarayanan','Balaji Nallasura Venkatasubramani','Saravana Kumar KS'])
+
 if __name__=='__main__':unittest.main()
