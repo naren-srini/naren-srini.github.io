@@ -1,8 +1,21 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { spawnSync } from "node:child_process";
 
 const workflow = new URL("../.github/workflows/portfolio.yml", import.meta.url);
+
+test("release command failures are not swallowed by log pipelines", () => {
+  const source = readFileSync(workflow, "utf8");
+  assert.match(source, /defaults:\s*\n\s+run:\s*\n\s+shell: bash/);
+  // Match GitHub's explicit-bash invocation, not the implicit bash -e default.
+  const explicit = spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", "-c", "false | true"]);
+  assert.ifError(explicit.error);
+  assert.equal(explicit.status, 1);
+  const implicit = spawnSync("bash", ["-e", "-c", "false | true"]);
+  assert.ifError(implicit.error);
+  assert.equal(implicit.status, 0, "The control must detect the unsafe implicit-shell behavior");
+});
 
 test("Pages workflow validates pull requests but only deploys main builds", () => {
   assert.ok(existsSync(workflow), "A build workflow is required for the Astro Pages site");

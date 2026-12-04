@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# Explicit Bash includes pipefail; audit/browser failures must survive tee.
+defaults:
+  run:
+    shell: bash
+
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: false

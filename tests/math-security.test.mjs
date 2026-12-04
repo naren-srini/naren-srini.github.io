@@ -45,7 +45,9 @@ for (const [name, entry] of parents) {
 test("Markdown malformed-math fallback is escaped while ordinary content survives", async () => {
   const pipeline = unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] });
   const renderer = await pipeline.createRenderer({ ...markdownConfigDefaults });
-  const result = await renderer.render(String.raw`Before $\notARealCommand{<img src=x onerror=alert(1)>}$ after.`);
+  // An unclosed denominator is a structural parse error, unlike an unknown
+  // macro that KaTeX can recover as colored text with throwOnError:false.
+  const result = await renderer.render(String.raw`Before $\frac{1}{<img src=x onerror=alert(1)>$ after.`);
   assert.match(result.code, /katex-error/);
   assert.match(result.code, /Before/);
   assert.match(result.code, /after/);
