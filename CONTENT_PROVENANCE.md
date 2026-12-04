@@ -10,13 +10,15 @@
 - The AAAI 2027 entry remains Submission, without an acceptance claim or invented PDF. Its reported evaluation population and methodology accompany the results. Earlier publication URLs and available project reports come from the public profile.
 - The credentials page combines 10 authenticated and 10 public profile entries, deduplicated by title, retaining issued/expired dates without private credential IDs. Fifteen courses and one award come from the public profile.
 - No new standalone technical blog posts have been invented.
+- The user subsequently supplied a detailed full-product lifecycle narrative and named Manulife products. Their descriptions are personal contribution statements, not product-specific LinkedIn metrics or independently verified architectures. Exact user spelling is retained for Group Benefits Knowedgebot pending review. docs/content-evidence.md records each new narrative source and its limits.
 
 ## Assets
 
-- public/mark.svg: original vector mark authored for Naren Srini, built from a simple N monogram. No third-party artwork.
-- public/social.png: browser-rendered typography composed by scripts/render_social.py, using the site's real name and positioning with self-hosted Archivo. Not a generated photograph or a benchmark figure. Raster provenance is embedded in the PNG.
-- Homepage practice figure: authored semantic SVG, based on publicly described work areas. Caption explicitly says it is not a product architecture.
-- Fontsource Archivo, Manrope, JetBrains Mono: self-hosted package fonts; keep upstream font-license notices.
+- public/mark.svg: original cobalt/white vector mark authored for Naren Srini, built from a simple N monogram. No third-party artwork.
+- public/social.png: browser-rendered typography composed by scripts/render_social.py, using the site's real name and positioning with self-hosted Figtree. Not a generated photograph or a benchmark figure. Authored-origin provenance is embedded in the PNG.
+- Homepage lifecycle exploration: text and controls based on the user's stated working practice, not an internal product architecture or a claim that projects follow a rigid waterfall.
+- ResearchExplorer: authored synthetic educational policy rules; no live model, private thresholds, network calls or saved scenario data. The research abstract motivates the question but the illustration does not reproduce its implementation or evaluation.
+- Figtree and JetBrains Mono: self-hosted Fontsource package fonts in the active layout; retain upstream OFL/license notices. Earlier typefaces may remain as unused project dependencies, not active design tokens.
 - Archived imagery and resume belong to the original portfolio and are not published in this rebuild.
 
 ## Publishing rule

@@ -1,0 +1,166 @@
+---
+import archive from "../data/portfolio-archive.json";
+import { DEFAULT_INPUT, evaluatePolicy } from "../lib/research-policy.mjs";
+import "../styles/research-explorer.css";
+
+interface Props {
+  id?: string;
+}
+
+const { id = "research-explorer" } = Astro.props;
+const publication = archive.publications[0];
+const initial = evaluatePolicy(DEFAULT_INPUT);
+---
+
+<section
+  class="research-explorer"
+  data-research-explorer
+  aria-label="Illustrative policy model"
+>
+  <div class="research-explorer__intro">
+    <p><strong>Illustrative policy model</strong></p>
+    <p>
+      No real model is running. These synthetic educational scenarios are not
+      Manulife thresholds or a reproduction of the research. Data stays in your
+      browser; nothing is sent or saved.
+    </p>
+  </div>
+
+  <div class="research-explorer__workspace">
+    <form
+      class="research-explorer__controls"
+      data-lab-controls
+      hidden
+      autocomplete="off"
+      aria-label="Explore a synthetic policy decision"
+    >
+      <p class="research-explorer__hint">
+        Try a boundary case, then change the policy context. The signal stays
+        the same; the decision can change.
+      </p>
+
+      <div class="research-explorer__field">
+        <label for={`${id}-scenario`}>Scenario</label>
+        <select
+          id={`${id}-scenario`}
+          name="scenario"
+          data-lab-scenario
+          aria-describedby={`${id}-scenario-note`}
+        >
+          <option value="routine" selected>Routine request</option>
+          <option value="boundary">Boundary case</option>
+          <option value="disallowed">Disallowed request</option>
+          <option value="review">Unresolved signal</option>
+        </select>
+        <p id={`${id}-scenario-note`} class="research-explorer__field-note">
+          A prewritten example, not a live safety detection.
+        </p>
+      </div>
+
+      <div class="research-explorer__field">
+        <label for={`${id}-context`}>Policy context</label>
+        <select id={`${id}-context`} name="context" data-lab-context>
+          <option value="general" selected>General-purpose assistant</option>
+          <option value="high-stakes">High-stakes assistant</option>
+        </select>
+      </div>
+
+      <div class="research-explorer__field">
+        <div class="research-explorer__range-label">
+          <label for={`${id}-history`}>Prior session violations</label>
+          <span data-lab-history aria-hidden="true">0</span>
+        </div>
+        <input
+          id={`${id}-history`}
+          name="history"
+          data-lab-history-input
+          type="range"
+          min="0"
+          max="3"
+          step="1"
+          value="0"
+          aria-describedby={`${id}-history-note`}
+        />
+        <p id={`${id}-history-note`} class="research-explorer__field-note">
+          0–3 prior violations in this simulated session.
+        </p>
+      </div>
+
+      <button class="research-explorer__reset" type="reset"
+        >Reset exploration</button
+      >
+    </form>
+
+    <div class="research-explorer__result">
+      <dl class="research-explorer__signal">
+        <dt>Selected signal</dt>
+        <dd data-lab-signal>{initial.signal}</dd>
+      </dl>
+      <p class="research-explorer__decision-label">Policy decision</p>
+      <p
+        class="research-explorer__action"
+        data-lab-action
+        data-decision="allow"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        aria-describedby={`${id}-reason`}
+      >
+        {initial.action}
+      </p>
+      <p class="research-explorer__reason" id={`${id}-reason`} data-lab-reason>
+        {initial.reason}
+      </p>
+      <p class="research-explorer__separation">
+        Detection identifies a possible concern. A separate policy decides what
+        the product should do with it.
+      </p>
+      <p class="research-explorer__static" data-lab-static>
+        This is the default example: routine request, general context, no prior
+        violations. Enable JavaScript to change the inputs; the explanation and
+        research links remain readable without it.
+      </p>
+    </div>
+  </div>
+
+  <div class="research-explorer__notes">
+    <details>
+      <summary>How the illustrative rules work</summary>
+      <ul>
+        <li>
+          A routine request remains allowed, even with prior violations: history
+          alone is not a permanent ban in this example.
+        </li>
+        <li>
+          A boundary case is allowed in the general context and sent for safety
+          review in the high-stakes context.
+        </li>
+        <li>
+          A disallowed request is blocked. With two or more prior violations, it
+          ends the simulated session instead.
+        </li>
+        <li>
+          An unresolved signal goes to safety review. Any current concern with
+          three prior violations ends the simulated session.
+        </li>
+        <li>
+          Unknown or malformed input never defaults to Allow. Reset returns to a
+          routine request, general context and zero prior violations.
+        </li>
+      </ul>
+    </details>
+    <p class="research-explorer__source">
+      <a href={`/research/#${publication.id}`}
+        >Read the related public abstract</a
+      >
+      <span>({publication.status})</span>. The abstract motivates separating
+      safety signals from product-owned actions; the rules above are authored
+      only for this explanation. <a href={publication.source}>Profile source</a
+      >.
+    </p>
+  </div>
+</section>
+
+<script>
+  import "../scripts/research-explorer";
+</script>

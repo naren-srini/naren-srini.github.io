@@ -1,0 +1,89 @@
+---
+import { products } from "../data/product-practice";
+import ProductDetails from "./ProductDetails.astro";
+import "../styles/product-dialog.css";
+
+interface Props {
+  idPrefix: string;
+}
+const { idPrefix } = Astro.props;
+---
+
+<div class="product-previews" data-product-previews>
+  <div class="product-index">
+    {
+      products.map(product => (
+        <article data-product-preview>
+          <h3>{product.name}</h3>
+          <p class="product-context">{product.context}</p>
+          <p>{product.contribution}</p>
+          <a
+            class="product-read"
+            data-product-open={`${idPrefix}-${product.anchor}-dialog`}
+            href={`/work/products/${product.anchor}/`}
+            aria-label={`Explore ${product.name}`}
+          >
+            Explore
+          </a>
+        </article>
+      ))
+    }
+  </div>
+  {
+    products.map(product => (
+      <dialog
+        class="product-dialog"
+        id={`${idPrefix}-${product.anchor}-dialog`}
+        aria-labelledby={`${idPrefix}-${product.anchor}-title`}
+        data-product-dialog
+        data-pagefind-ignore
+      >
+        <header class="product-dialog-header">
+          <div>
+            <h2 id={`${idPrefix}-${product.anchor}-title`}>{product.name}</h2>
+            <p>{product.context}</p>
+          </div>
+          <button
+            type="button"
+            class="product-dialog-close"
+            data-product-close
+            aria-label="Close product details"
+            autofocus
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="m6 6 12 12M6 18 18 6"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </header>
+        <div
+          class="product-dialog-body"
+          tabindex="0"
+          role="region"
+          aria-label={`${product.name} details`}
+        >
+          <ProductDetails product={product} variant="dialog" />
+        </div>
+        <footer class="product-dialog-footer">
+          <a href={`/work/products/${product.anchor}/`}>Open full page</a>
+          <button type="button" class="product-dialog-done" data-product-close>
+            Close
+          </button>
+        </footer>
+      </dialog>
+    ))
+  }
+</div>
+<script>
+  import "../scripts/product-dialog";
+</script>

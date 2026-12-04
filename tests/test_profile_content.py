@@ -29,7 +29,8 @@ class ProfileContentTests(unittest.TestCase):
                 with self.subTest(width=width, path=path):
                     self.page.goto(BASE + path, wait_until='networkidle')
                     self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth - innerWidth'), 1)
-                    self.assertEqual(self.page.locator('h1').count(), 1)
+                    # Scope application content: Playwright also pierces Astro dev-toolbar shadow roots.
+                    self.assertEqual(self.page.locator('main h1').count(), 1)
 
     def test_all_structured_source_details_are_present_in_rendered_pages(self):
         import json
@@ -103,7 +104,7 @@ class ProfileContentTests(unittest.TestCase):
         text = self.page.locator('main').text_content()
         for fragment in ['Small Language Models', 'Responsible AI', 'Safety signals. Product decisions.', '297', '0.415', '0.892', 'Submission', 'AI4Good']:
             self.assertIn(fragment, text)
-        expect(self.page.get_by_role('link', name='Read the research', exact=True)).to_have_attribute('href', '/research/')
+        expect(self.page.get_by_role('link', name='Explore the research', exact=True)).to_have_attribute('href', '/research/safety-signals/')
         self.assertNotIn('not unsupported impact claims', text)
 
     def test_credentials_preserve_completion_expiry_courses_and_award(self):

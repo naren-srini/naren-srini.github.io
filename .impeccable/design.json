@@ -1,441 +1,560 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T15:20:18.489554Z",
+  "generatedAt": "2026-12-03T21:31:31.809732Z",
   "title": "Design System: Naren Srini",
   "extensions": {
     "colorMeta": {
       "ground": {
         "role": "neutral",
-        "displayName": "Mineral Paper",
+        "displayName": "Cool White",
         "tonalRamp": [
-          "oklch(15.000% 0.00416 89.723)",
-          "oklch(26.429% 0.00733 89.723)",
-          "oklch(37.857% 0.01050 89.723)",
-          "oklch(49.286% 0.01109 89.723)",
-          "oklch(60.714% 0.01109 89.723)",
-          "oklch(72.143% 0.01109 89.723)",
-          "oklch(83.571% 0.00729 89.723)",
-          "oklch(95.000% 0.00222 89.723)"
+          "oklch(15.000% 0.00128 247.858)",
+          "oklch(26.429% 0.00225 247.858)",
+          "oklch(37.857% 0.00323 247.858)",
+          "oklch(49.286% 0.00341 247.858)",
+          "oklch(60.714% 0.00341 247.858)",
+          "oklch(72.143% 0.00341 247.858)",
+          "oklch(83.571% 0.00224 247.858)",
+          "oklch(95.000% 0.00068 247.858)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Surface",
+        "tonalRamp": [
+          "oklch(15.000% 0.00000 0.000)",
+          "oklch(26.429% 0.00000 0.000)",
+          "oklch(37.857% 0.00000 0.000)",
+          "oklch(49.286% 0.00000 0.000)",
+          "oklch(60.714% 0.00000 0.000)",
+          "oklch(72.143% 0.00000 0.000)",
+          "oklch(83.571% 0.00000 0.000)",
+          "oklch(95.000% 0.00000 0.000)"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Green-Black Ink",
+        "displayName": "Navy Ink",
         "tonalRamp": [
-          "oklch(15.000% 0.00488 140.459)",
-          "oklch(26.429% 0.00859 140.459)",
-          "oklch(37.857% 0.01231 140.459)",
-          "oklch(49.286% 0.01301 140.459)",
-          "oklch(60.714% 0.01301 140.459)",
-          "oklch(72.143% 0.01301 140.459)",
-          "oklch(83.571% 0.00855 140.459)",
-          "oklch(95.000% 0.00260 140.459)"
+          "oklch(15.000% 0.01546 256.306)",
+          "oklch(26.429% 0.02725 256.306)",
+          "oklch(37.857% 0.03903 256.306)",
+          "oklch(49.286% 0.04124 256.306)",
+          "oklch(60.714% 0.04124 256.306)",
+          "oklch(72.143% 0.04124 256.306)",
+          "oklch(83.571% 0.02710 256.306)",
+          "oklch(95.000% 0.00825 256.306)"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Sage Text",
+        "displayName": "Slate Text",
         "tonalRamp": [
-          "oklch(15.000% 0.00717 142.472)",
-          "oklch(26.429% 0.01263 142.472)",
-          "oklch(37.857% 0.01809 142.472)",
-          "oklch(49.286% 0.01911 142.472)",
-          "oklch(60.714% 0.01911 142.472)",
-          "oklch(72.143% 0.01911 142.472)",
-          "oklch(83.571% 0.01256 142.472)",
-          "oklch(95.000% 0.00382 142.472)"
+          "oklch(15.000% 0.01457 251.297)",
+          "oklch(26.429% 0.02566 251.297)",
+          "oklch(37.857% 0.03676 251.297)",
+          "oklch(49.286% 0.03884 251.297)",
+          "oklch(60.714% 0.03884 251.297)",
+          "oklch(72.143% 0.03884 251.297)",
+          "oklch(83.571% 0.02552 251.297)",
+          "oklch(95.000% 0.00777 251.297)"
         ]
       },
       "rule": {
         "role": "neutral",
-        "displayName": "Sage Rule",
+        "displayName": "Cool Rule",
         "tonalRamp": [
-          "oklch(15.000% 0.00712 127.190)",
-          "oklch(26.429% 0.01255 127.190)",
-          "oklch(37.857% 0.01797 127.190)",
-          "oklch(49.286% 0.01899 127.190)",
-          "oklch(60.714% 0.01899 127.190)",
-          "oklch(72.143% 0.01899 127.190)",
-          "oklch(83.571% 0.01248 127.190)",
-          "oklch(95.000% 0.00380 127.190)"
-        ]
-      },
-      "plate": {
-        "role": "neutral",
-        "displayName": "Mineral Plate",
-        "tonalRamp": [
-          "oklch(15.000% 0.00572 123.051)",
-          "oklch(26.429% 0.01008 123.051)",
-          "oklch(37.857% 0.01443 123.051)",
-          "oklch(49.286% 0.01525 123.051)",
-          "oklch(60.714% 0.01525 123.051)",
-          "oklch(72.143% 0.01525 123.051)",
-          "oklch(83.571% 0.01002 123.051)",
-          "oklch(95.000% 0.00305 123.051)"
+          "oklch(15.000% 0.00900 256.111)",
+          "oklch(26.429% 0.01586 256.111)",
+          "oklch(37.857% 0.02272 256.111)",
+          "oklch(49.286% 0.02400 256.111)",
+          "oklch(60.714% 0.02400 256.111)",
+          "oklch(72.143% 0.02400 256.111)",
+          "oklch(83.571% 0.01577 256.111)",
+          "oklch(95.000% 0.00480 256.111)"
         ]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Muted Vermilion",
+        "displayName": "Cobalt",
         "tonalRamp": [
-          "oklch(15.000% 0.05579 34.601)",
-          "oklch(26.429% 0.09830 34.601)",
-          "oklch(37.857% 0.14081 34.601)",
-          "oklch(49.286% 0.14878 34.601)",
-          "oklch(60.714% 0.14878 34.601)",
-          "oklch(72.143% 0.14878 34.601)",
-          "oklch(83.571% 0.09777 34.601)",
-          "oklch(95.000% 0.02976 34.601)"
+          "oklch(15.000% 0.06000 262.444)",
+          "oklch(26.429% 0.10571 262.444)",
+          "oklch(37.857% 0.15143 262.444)",
+          "oklch(49.286% 0.16000 262.444)",
+          "oklch(60.714% 0.16000 262.444)",
+          "oklch(72.143% 0.16000 262.444)",
+          "oklch(83.571% 0.10514 262.444)",
+          "oklch(95.000% 0.03200 262.444)"
         ]
       },
       "accent-ink": {
         "role": "primary",
-        "displayName": "Warm Inverse Ink",
+        "displayName": "Inverse White",
         "tonalRamp": [
-          "oklch(15.000% 0.00570 77.074)",
-          "oklch(26.429% 0.01004 77.074)",
-          "oklch(37.857% 0.01438 77.074)",
-          "oklch(49.286% 0.01519 77.074)",
-          "oklch(60.714% 0.01519 77.074)",
-          "oklch(72.143% 0.01519 77.074)",
-          "oklch(83.571% 0.00998 77.074)",
-          "oklch(95.000% 0.00304 77.074)"
+          "oklch(15.000% 0.00000 0.000)",
+          "oklch(26.429% 0.00000 0.000)",
+          "oklch(37.857% 0.00000 0.000)",
+          "oklch(49.286% 0.00000 0.000)",
+          "oklch(60.714% 0.00000 0.000)",
+          "oklch(72.143% 0.00000 0.000)",
+          "oklch(83.571% 0.00000 0.000)",
+          "oklch(95.000% 0.00000 0.000)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Blue Wash",
+        "tonalRamp": [
+          "oklch(15.000% 0.00714 263.008)",
+          "oklch(26.429% 0.01258 263.008)",
+          "oklch(37.857% 0.01802 263.008)",
+          "oklch(49.286% 0.01904 263.008)",
+          "oklch(60.714% 0.01904 263.008)",
+          "oklch(72.143% 0.01904 263.008)",
+          "oklch(83.571% 0.01251 263.008)",
+          "oklch(95.000% 0.00381 263.008)"
+        ]
+      },
+      "alert": {
+        "role": "secondary",
+        "displayName": "Amber",
+        "tonalRamp": [
+          "oklch(15.000% 0.03770 67.010)",
+          "oklch(26.429% 0.06643 67.010)",
+          "oklch(37.857% 0.09515 67.010)",
+          "oklch(49.286% 0.10054 67.010)",
+          "oklch(60.714% 0.10054 67.010)",
+          "oklch(72.143% 0.10054 67.010)",
+          "oklch(83.571% 0.06607 67.010)",
+          "oklch(95.000% 0.02011 67.010)"
         ]
       },
       "ground-dark": {
         "role": "neutral",
-        "displayName": "Green-Black Ground",
+        "displayName": "Night Navy",
         "tonalRamp": [
-          "oklch(15.000% 0.00479 150.094)",
-          "oklch(26.429% 0.00844 150.094)",
-          "oklch(37.857% 0.01209 150.094)",
-          "oklch(49.286% 0.01277 150.094)",
-          "oklch(60.714% 0.01277 150.094)",
-          "oklch(72.143% 0.01277 150.094)",
-          "oklch(83.571% 0.00839 150.094)",
-          "oklch(95.000% 0.00255 150.094)"
+          "oklch(15.000% 0.00676 259.705)",
+          "oklch(26.429% 0.01191 259.705)",
+          "oklch(37.857% 0.01705 259.705)",
+          "oklch(49.286% 0.01802 259.705)",
+          "oklch(60.714% 0.01802 259.705)",
+          "oklch(72.143% 0.01802 259.705)",
+          "oklch(83.571% 0.01184 259.705)",
+          "oklch(95.000% 0.00360 259.705)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Slate Surface",
+        "tonalRamp": [
+          "oklch(15.000% 0.01135 256.860)",
+          "oklch(26.429% 0.01999 256.860)",
+          "oklch(37.857% 0.02864 256.860)",
+          "oklch(49.286% 0.03026 256.860)",
+          "oklch(60.714% 0.03026 256.860)",
+          "oklch(72.143% 0.03026 256.860)",
+          "oklch(83.571% 0.01988 256.860)",
+          "oklch(95.000% 0.00605 256.860)"
         ]
       },
       "ink-dark": {
         "role": "neutral",
-        "displayName": "Pale Mineral Ink",
+        "displayName": "Ice Ink",
         "tonalRamp": [
-          "oklch(15.000% 0.00447 106.624)",
-          "oklch(26.429% 0.00788 106.624)",
-          "oklch(37.857% 0.01129 106.624)",
-          "oklch(49.286% 0.01193 106.624)",
-          "oklch(60.714% 0.01193 106.624)",
-          "oklch(72.143% 0.01193 106.624)",
-          "oklch(83.571% 0.00784 106.624)",
-          "oklch(95.000% 0.00239 106.624)"
+          "oklch(15.000% 0.00405 256.695)",
+          "oklch(26.429% 0.00714 256.695)",
+          "oklch(37.857% 0.01023 256.695)",
+          "oklch(49.286% 0.01080 256.695)",
+          "oklch(60.714% 0.01080 256.695)",
+          "oklch(72.143% 0.01080 256.695)",
+          "oklch(83.571% 0.00710 256.695)",
+          "oklch(95.000% 0.00216 256.695)"
         ]
       },
       "muted-dark": {
         "role": "neutral",
-        "displayName": "Pale Sage Text",
+        "displayName": "Mist Text",
         "tonalRamp": [
-          "oklch(15.000% 0.00768 135.849)",
-          "oklch(26.429% 0.01354 135.849)",
-          "oklch(37.857% 0.01939 135.849)",
-          "oklch(49.286% 0.02049 135.849)",
-          "oklch(60.714% 0.02049 135.849)",
-          "oklch(72.143% 0.02049 135.849)",
-          "oklch(83.571% 0.01346 135.849)",
-          "oklch(95.000% 0.00410 135.849)"
+          "oklch(15.000% 0.01288 256.779)",
+          "oklch(26.429% 0.02270 256.779)",
+          "oklch(37.857% 0.03251 256.779)",
+          "oklch(49.286% 0.03435 256.779)",
+          "oklch(60.714% 0.03435 256.779)",
+          "oklch(72.143% 0.03435 256.779)",
+          "oklch(83.571% 0.02258 256.779)",
+          "oklch(95.000% 0.00687 256.779)"
         ]
       },
       "rule-dark": {
         "role": "neutral",
-        "displayName": "Deep Sage Rule",
+        "displayName": "Navy Rule",
         "tonalRamp": [
-          "oklch(15.000% 0.00902 149.649)",
-          "oklch(26.429% 0.01589 149.649)",
-          "oklch(37.857% 0.02275 149.649)",
-          "oklch(49.286% 0.02404 149.649)",
-          "oklch(60.714% 0.02404 149.649)",
-          "oklch(72.143% 0.02404 149.649)",
-          "oklch(83.571% 0.01580 149.649)",
-          "oklch(95.000% 0.00481 149.649)"
-        ]
-      },
-      "plate-dark": {
-        "role": "neutral",
-        "displayName": "Deep Green Plate",
-        "tonalRamp": [
-          "oklch(15.000% 0.00867 147.466)",
-          "oklch(26.429% 0.01527 147.466)",
-          "oklch(37.857% 0.02187 147.466)",
-          "oklch(49.286% 0.02311 147.466)",
-          "oklch(60.714% 0.02311 147.466)",
-          "oklch(72.143% 0.02311 147.466)",
-          "oklch(83.571% 0.01519 147.466)",
-          "oklch(95.000% 0.00462 147.466)"
+          "oklch(15.000% 0.01461 257.286)",
+          "oklch(26.429% 0.02575 257.286)",
+          "oklch(37.857% 0.03688 257.286)",
+          "oklch(49.286% 0.03897 257.286)",
+          "oklch(60.714% 0.03897 257.286)",
+          "oklch(72.143% 0.03897 257.286)",
+          "oklch(83.571% 0.02561 257.286)",
+          "oklch(95.000% 0.00779 257.286)"
         ]
       },
       "accent-dark": {
         "role": "primary",
-        "displayName": "Soft Vermilion",
+        "displayName": "Pale Cobalt",
         "tonalRamp": [
-          "oklch(15.000% 0.04317 40.130)",
-          "oklch(26.429% 0.07607 40.130)",
-          "oklch(37.857% 0.10896 40.130)",
-          "oklch(49.286% 0.11513 40.130)",
-          "oklch(60.714% 0.11513 40.130)",
-          "oklch(72.143% 0.11513 40.130)",
-          "oklch(83.571% 0.07566 40.130)",
-          "oklch(95.000% 0.02303 40.130)"
+          "oklch(15.000% 0.04221 263.360)",
+          "oklch(26.429% 0.07437 263.360)",
+          "oklch(37.857% 0.10653 263.360)",
+          "oklch(49.286% 0.11256 263.360)",
+          "oklch(60.714% 0.11256 263.360)",
+          "oklch(72.143% 0.11256 263.360)",
+          "oklch(83.571% 0.07397 263.360)",
+          "oklch(95.000% 0.02251 263.360)"
         ]
       },
       "accent-ink-dark": {
         "role": "primary",
-        "displayName": "Dark Inverse Ink",
+        "displayName": "Inverse Navy",
         "tonalRamp": [
-          "oklch(15.000% 0.00479 150.094)",
-          "oklch(26.429% 0.00844 150.094)",
-          "oklch(37.857% 0.01209 150.094)",
-          "oklch(49.286% 0.01277 150.094)",
-          "oklch(60.714% 0.01277 150.094)",
-          "oklch(72.143% 0.01277 150.094)",
-          "oklch(83.571% 0.00839 150.094)",
-          "oklch(95.000% 0.00255 150.094)"
+          "oklch(15.000% 0.01878 261.749)",
+          "oklch(26.429% 0.03309 261.749)",
+          "oklch(37.857% 0.04739 261.749)",
+          "oklch(49.286% 0.05008 261.749)",
+          "oklch(60.714% 0.05008 261.749)",
+          "oklch(72.143% 0.05008 261.749)",
+          "oklch(83.571% 0.03291 261.749)",
+          "oklch(95.000% 0.01002 261.749)"
+        ]
+      },
+      "soft-dark": {
+        "role": "neutral",
+        "displayName": "Deep Blue Wash",
+        "tonalRamp": [
+          "oklch(15.000% 0.01762 258.703)",
+          "oklch(26.429% 0.03104 258.703)",
+          "oklch(37.857% 0.04446 258.703)",
+          "oklch(49.286% 0.04698 258.703)",
+          "oklch(60.714% 0.04698 258.703)",
+          "oklch(72.143% 0.04698 258.703)",
+          "oklch(83.571% 0.03087 258.703)",
+          "oklch(95.000% 0.00940 258.703)"
+        ]
+      },
+      "alert-dark": {
+        "role": "secondary",
+        "displayName": "Pale Amber",
+        "tonalRamp": [
+          "oklch(15.000% 0.03494 78.751)",
+          "oklch(26.429% 0.06156 78.751)",
+          "oklch(37.857% 0.08818 78.751)",
+          "oklch(49.286% 0.09317 78.751)",
+          "oklch(60.714% 0.09317 78.751)",
+          "oklch(72.143% 0.09317 78.751)",
+          "oklch(83.571% 0.06123 78.751)",
+          "oklch(95.000% 0.01863 78.751)"
+        ]
+      },
+      "feature-ground": {
+        "role": "primary",
+        "displayName": "Cobalt Field",
+        "tonalRamp": [
+          "oklch(15.000% 0.06000 262.444)",
+          "oklch(26.429% 0.10571 262.444)",
+          "oklch(37.857% 0.15143 262.444)",
+          "oklch(49.286% 0.16000 262.444)",
+          "oklch(60.714% 0.16000 262.444)",
+          "oklch(72.143% 0.16000 262.444)",
+          "oklch(83.571% 0.10514 262.444)",
+          "oklch(95.000% 0.03200 262.444)"
+        ]
+      },
+      "feature-ink": {
+        "role": "primary",
+        "displayName": "Field White",
+        "tonalRamp": [
+          "oklch(15.000% 0.00000 0.000)",
+          "oklch(26.429% 0.00000 0.000)",
+          "oklch(37.857% 0.00000 0.000)",
+          "oklch(49.286% 0.00000 0.000)",
+          "oklch(60.714% 0.00000 0.000)",
+          "oklch(72.143% 0.00000 0.000)",
+          "oklch(83.571% 0.00000 0.000)",
+          "oklch(95.000% 0.00000 0.000)"
+        ]
+      },
+      "feature-muted": {
+        "role": "primary",
+        "displayName": "Field Mist",
+        "tonalRamp": [
+          "oklch(15.000% 0.01177 267.970)",
+          "oklch(26.429% 0.02073 267.970)",
+          "oklch(37.857% 0.02970 267.970)",
+          "oklch(49.286% 0.03138 267.970)",
+          "oklch(60.714% 0.03138 267.970)",
+          "oklch(72.143% 0.03138 267.970)",
+          "oklch(83.571% 0.02062 267.970)",
+          "oklch(95.000% 0.00628 267.970)"
+        ]
+      },
+      "feature-rule": {
+        "role": "primary",
+        "displayName": "Field Rule",
+        "tonalRamp": [
+          "oklch(15.000% 0.03230 267.072)",
+          "oklch(26.429% 0.05691 267.072)",
+          "oklch(37.857% 0.08152 267.072)",
+          "oklch(49.286% 0.08614 267.072)",
+          "oklch(60.714% 0.08614 267.072)",
+          "oklch(72.143% 0.08614 267.072)",
+          "oklch(83.571% 0.05661 267.072)",
+          "oklch(95.000% 0.01723 267.072)"
+        ]
+      },
+      "feature-ground-dark": {
+        "role": "primary",
+        "displayName": "Deep Cobalt Field",
+        "tonalRamp": [
+          "oklch(15.000% 0.05661 262.215)",
+          "oklch(26.429% 0.09973 262.215)",
+          "oklch(37.857% 0.14286 262.215)",
+          "oklch(49.286% 0.15095 262.215)",
+          "oklch(60.714% 0.15095 262.215)",
+          "oklch(72.143% 0.15095 262.215)",
+          "oklch(83.571% 0.09920 262.215)",
+          "oklch(95.000% 0.03019 262.215)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display",
-        "purpose": "Homepage heading."
+        "displayName": "Personal identity",
+        "purpose": "Home opening; local responsive overrides are recorded in Typography."
       },
-      "display-page": {
-        "displayName": "Display Page",
-        "purpose": "Page openings."
+      "display-reading": {
+        "displayName": "Reading display",
+        "purpose": "Research-case opening; story has its documented local variation."
       },
       "headline": {
-        "displayName": "Headline",
-        "purpose": "Section headings."
+        "displayName": "Section headline",
+        "purpose": "Shared section hierarchy with local reading adaptations."
       },
       "title": {
-        "displayName": "Title",
-        "purpose": "Work-row titles."
-      },
-      "title-reading": {
-        "displayName": "Title Reading",
-        "purpose": "Prose subheadings."
+        "displayName": "Subsection title",
+        "purpose": "Shared title baseline; index and reading variants remain local."
       },
       "body": {
-        "displayName": "Body",
-        "purpose": "Base reading and controls."
+        "displayName": "Base reading",
+        "purpose": "Shared body and inherited interface rhythm."
       },
       "body-reading": {
-        "displayName": "Body Reading",
-        "purpose": "Long-form prose."
+        "displayName": "Case reading",
+        "purpose": "Research-case reading; not a universal long-form override."
       },
       "label": {
-        "displayName": "Label",
-        "purpose": "Navigation and text actions."
+        "displayName": "Interface label",
+        "purpose": "Navigation and action baseline."
       },
-      "label-technical": {
-        "displayName": "Label Technical",
-        "purpose": "Technical work subtitles."
+      "label-secondary": {
+        "displayName": "Supporting label",
+        "purpose": "Source notes and supporting context."
+      },
+      "data": {
+        "displayName": "Numeric data",
+        "purpose": "Case-table numeric cells, not decorative metadata."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "product-dialog",
+        "value": "0 20px 64px rgb(5 15 31 / 28%), 0 6px 20px rgb(5 15 31 / 12%)",
+        "purpose": "User-requested modal elevation only; editorial surfaces remain flat."
+      }
+    ],
     "motion": [
       {
-        "name": "node-fill",
-        "value": "fill 180ms ease-out",
-        "purpose": "Selected diagram node fill transition."
+        "name": "explorer-state",
+        "value": "150ms ease-out",
+        "purpose": "Native-select border, reset background/border and decision-color transitions only; lifecycle updates are immediate."
       },
       {
         "name": "anchor-scroll",
         "value": "smooth",
-        "purpose": "Anchor navigation; auto for reduced motion."
+        "purpose": "Shared anchor scrolling; auto under reduced motion."
       },
       {
         "name": "reduced-motion",
-        "value": "animation:none!important; transition:none!important",
-        "purpose": "Applied globally under prefers-reduced-motion: reduce."
+        "value": "animation: none !important; transition: none !important",
+        "purpose": "Shared prefers-reduced-motion: reduce override."
+      },
+      {
+        "name": "native-page-content",
+        "value": "180ms ease-out",
+        "purpose": "Cross-document main-content fade; header unanimated; native opt-in and animations disabled under reduced motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "narrow",
-        "value": "620px"
+        "name": "case-narrow",
+        "value": "480px"
       },
       {
-        "name": "reading",
+        "name": "narrow",
+        "value": "600px"
+      },
+      {
+        "name": "explorer-stack",
+        "value": "700px"
+      },
+      {
+        "name": "story-stack",
         "value": "760px"
       },
       {
-        "name": "compact",
+        "name": "home-compact-and-case-stack",
+        "value": "850px"
+      },
+      {
+        "name": "navigation-wrap",
         "value": "900px"
+      },
+      {
+        "name": "navigation-compact",
+        "value": "1100px"
+      },
+      {
+        "name": "phone-menu",
+        "value": "760px"
       }
     ]
   },
   "components": [
     {
-      "name": "Search action",
+      "name": "Primary action",
       "kind": "button",
-      "refersTo": "button-search",
-      "description": "Native ink-filled search submit; source defines no bespoke hover animation.",
-      "html": "<button class=\"ds-search-action\" type=\"button\">Search</button>",
-      "css": ".ds-search-action{font:400 16px/1.7 var(--body);border:1px solid var(--ink);background:var(--ink);color:var(--ground);padding:12px 24px;border-radius:0;cursor:pointer}.ds-search-action:hover{background:var(--ink);color:var(--ground)}.ds-search-action:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}"
+      "refersTo": "button-primary",
+      "description": "Accent-filled navigation action; brightness hover, no lift.",
+      "html": "<a class=\"ds-primary\" href=\"/research/safety-signals/\">Explore the research <svg viewBox=\"0 0 24 24\" fill=\"none\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:48px;padding:12px 20px;border:1px solid var(--accent, #1757dc);border-radius:6px;color:var(--accent-ink, #fff);background:var(--accent, #1757dc);font:550 14px/1.75 var(--body, \"Figtree Variable\", sans-serif);text-decoration:none}.ds-primary svg{flex:none}.ds-primary:hover{color:var(--accent-ink, #fff);filter:brightness(.91)}.ds-primary:focus-visible{outline:2px solid var(--accent, #1757dc);outline-offset:5px}"
     },
     {
-      "name": "Focus control",
-      "kind": "button",
-      "refersTo": "button-focus",
-      "description": "Engineering-focus toggle; this snippet demonstrates state without application scripting.",
-      "html": "<button class=\"ds-focus\" type=\"button\" aria-pressed=\"false\">Architecture</button>",
-      "css": ".ds-focus{font:400 12px/1.7 var(--body);border:1px solid var(--rule);border-radius:0;padding:8px 15px;min-height:42px;cursor:pointer;background:transparent;color:var(--ink);}.ds-focus:hover{border-color:var(--accent)}.ds-focus:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}"
+      "name": "Text action",
+      "kind": "custom",
+      "refersTo": "text-action",
+      "description": "Open secondary link with SVG and hover underline.",
+      "html": "<a class=\"ds-text-action\" href=\"/story/\">Read my story <svg viewBox=\"0 0 24 24\" fill=\"none\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
+      "css": ".ds-text-action{display:inline-flex;align-items:center;gap:14px;min-height:44px;color:var(--ink, #142235);font:500 14px/1.75 var(--body, \"Figtree Variable\", sans-serif);text-decoration:none}.ds-text-action svg{flex:none}.ds-text-action:hover{color:var(--accent, #1757dc);text-decoration:underline;text-underline-offset:.25em}.ds-text-action:focus-visible{outline:2px solid var(--accent, #1757dc);outline-offset:5px}"
     },
     {
-      "name": "Selected focus control",
+      "name": "Explorer reset",
       "kind": "button",
-      "refersTo": "button-focus-selected",
-      "description": "Engineering-focus toggle; this snippet demonstrates state without application scripting.",
-      "html": "<button class=\"ds-focus-selected\" type=\"button\" aria-pressed=\"true\">Architecture</button>",
-      "css": ".ds-focus-selected{font:400 12px/1.7 var(--body);border:1px solid var(--rule);border-radius:0;padding:8px 15px;min-height:42px;cursor:pointer;background:var(--ink);color:var(--ground);border-color:var(--ink);}.ds-focus-selected:hover{border-color:var(--accent)}.ds-focus-selected:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}"
+      "refersTo": "button-reset",
+      "description": "Native reset action; application reset behavior belongs to the explorer script.",
+      "html": "<button class=\"ds-reset\" type=\"reset\">Reset exploration</button>",
+      "css": ".ds-reset{min-height:44px;padding:8px 14px;border:1px solid var(--rule, #c8d3e2);border-radius:6px;background:transparent;color:var(--ink, #142235);font:600 14px/1.65 var(--body, \"Figtree Variable\", sans-serif);cursor:pointer;transition:background-color 150ms ease-out,border-color 150ms ease-out}.ds-reset:hover{border-color:var(--accent, #1757dc);background:var(--soft, #e9f0fd)}.ds-reset:focus-visible{outline:2px solid var(--accent, #1757dc);outline-offset:4px}.ds-reset:disabled{cursor:not-allowed;opacity:.65}@media(prefers-reduced-motion:reduce){.ds-reset{transition:none!important}}"
     },
     {
-      "name": "Search field",
-      "kind": "input",
-      "refersTo": "input-search",
-      "description": "Ground-colored native search field with accent caret.",
-      "html": "<input class=\"ds-search-input\" type=\"search\" aria-label=\"Search public work\" placeholder=\"What are you interested in?\" />",
-      "css": ".ds-search-input{font:400 16px/1.7 var(--body);min-width:0;width:100%;border:1px solid var(--rule);background:var(--ground);color:var(--ink);padding:14px 18px;border-radius:0;caret-color:var(--accent)}.ds-search-input::placeholder{color:var(--muted)}.ds-search-input:hover{border-color:var(--rule)}.ds-search-input:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}"
+      "name": "Product quick-view surface",
+      "kind": "custom",
+      "refersTo": "product-dialog",
+      "description": "Static dialog surface preview; native opening, modality and return behavior belong to the application.",
+      "html": "<section class=\"ds-product-dialog\" role=\"dialog\" aria-labelledby=\"ds-product-title\"><header><h2 id=\"ds-product-title\">Manulife Advisor AI Underwriting Assistant</h2><button aria-label=\"Close product details\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" stroke=\"currentColor\" stroke-width=\"1.7\"/></svg></button></header><div class=\"ds-product-body\"><h3>What I contributed</h3><p>I built the assistant and handed it over for continued engineering and maintenance.</p></div><footer><a href=\"/work/products/advisor-underwriting/\">Open full page</a><button>Close</button></footer></section>",
+      "css": ".ds-product-dialog{max-width:760px;border:1px solid var(--rule,#c8d3e2);border-radius:24px;overflow:hidden;background:var(--surface,#fff);color:var(--ink,#142235);font:400 16px/1.75 var(--body,\"Figtree Variable\",sans-serif);box-shadow:0 20px 64px rgb(5 15 31 / 28%),0 6px 20px rgb(5 15 31 / 12%)}.ds-product-dialog header{display:flex;gap:20px;padding:28px 28px 24px 32px;border-bottom:1px solid var(--rule,#c8d3e2)}.ds-product-dialog h2{flex:1;margin:0;font-size:28px;line-height:1.18}.ds-product-dialog header button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--soft,#e9f0fd);color:inherit}.ds-product-body{padding:26px 32px}.ds-product-body h3{margin:0 0 10px;font-size:21px}.ds-product-body p{margin:0}.ds-product-dialog footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 28px 16px 32px;border-top:1px solid var(--rule,#c8d3e2)}.ds-product-dialog a{color:var(--accent,#1757dc)}.ds-product-dialog footer button{min-height:44px;padding:8px 24px;border:1px solid transparent;border-radius:24px;background:var(--accent,#1757dc);color:var(--accent-ink,#fff)}.ds-product-dialog button:hover{border-color:var(--accent,#1757dc)}.ds-product-dialog :is(a,button):focus-visible{outline:2px solid var(--accent,#1757dc);outline-offset:4px}"
+    },
+    {
+      "name": "Selected lifecycle control",
+      "kind": "button",
+      "refersTo": "lifecycle-control-selected",
+      "description": "Static selected white-fill/cobalt-text control on its actual saturated lifecycle field; the live page updates a polite content region.",
+      "html": "<div class=\"ds-feature-field\"><div class=\"ds-feature-controls\"><button class=\"ds-step-selected\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-step-number\" aria-hidden=\"true\">1</span><span>Understand</span></button></div></div>",
+      "css": ".ds-feature-field{background:var(--feature-ground, #1757dc);color:var(--feature-ink, #fff);border:1px solid var(--feature-ground, #1757dc);border-radius:6px}.ds-feature-field ::selection{background:var(--feature-ink, #fff);color:var(--feature-ground, #1757dc)}.ds-feature-controls{padding:12px;border-bottom:1px solid var(--feature-rule, #adc5ff)}.ds-step-selected{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:76px;padding:12px 6px;border:1px solid var(--feature-ink, #fff);border-radius:4px;background:var(--feature-ink, #fff);color:var(--feature-ground, #1757dc);font:500 14px/1.75 var(--body, \"Figtree Variable\", sans-serif);cursor:pointer}.ds-step-number{font-size:12px;font-variant-numeric:tabular-nums}.ds-step-selected:hover{border-color:var(--feature-ink, #fff);color:var(--feature-ground, #1757dc)}.ds-step-selected:focus-visible{outline:2px solid var(--feature-ink, #fff);outline-offset:3px}.ds-step-selected:disabled{cursor:not-allowed;opacity:.65}@media(max-width:850px){.ds-step-selected{flex-direction:row;min-height:48px}}"
     },
     {
       "name": "Appearance selector",
       "kind": "input",
       "refersTo": "select-theme",
-      "description": "Native appearance control; preview does not change the host theme.",
-      "html": "<select class=\"ds-theme-select\" aria-label=\"Color theme\"><option>System</option><option>Light</option><option>Dark</option></select>",
-      "css": ".ds-theme-select{font:400 12px/normal var(--body);color:var(--ink);border:1px solid var(--rule);border-radius:0;padding:5px 22px 5px 8px;background:var(--ground);cursor:pointer}.ds-theme-select:hover{border-color:var(--rule)}.ds-theme-select:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}"
+      "description": "Native select; preview changes its native value only, not the host theme.",
+      "html": "<label class=\"ds-appearance\"><span>Appearance</span><select aria-label=\"Color theme\"><option value=\"system\">System</option><option value=\"light\">Light</option><option value=\"dark\">Dark</option></select></label>",
+      "css": ".ds-appearance{display:inline-flex;align-items:center;gap:8px;color:var(--muted, #536579);font:400 13px/1.75 var(--body, \"Figtree Variable\", sans-serif)}.ds-appearance select{min-height:44px;max-width:108px;padding:7px 10px;border:1px solid var(--muted, #536579);border-radius:6px;background:var(--ground, #f8fafc);color:var(--ink, #142235);font:400 13px/1.75 var(--body, \"Figtree Variable\", sans-serif);cursor:pointer}.ds-appearance select:hover{border-color:var(--muted, #536579)}.ds-appearance select:focus-visible{outline:2px solid var(--accent, #1757dc);outline-offset:5px}.ds-appearance select:disabled{cursor:not-allowed;opacity:.65}"
+    },
+    {
+      "name": "Policy fields",
+      "kind": "input",
+      "refersTo": "select-policy",
+      "description": "Real native select and range affordances, without application evaluation scripting.",
+      "html": "<div class=\"ds-fields\"><label for=\"ds-scenario\">Scenario</label><select id=\"ds-scenario\" aria-describedby=\"ds-scenario-note\"><option>Routine request</option><option>Boundary case</option><option>Disallowed request</option><option>Unresolved signal</option></select><p id=\"ds-scenario-note\">A prewritten example, not a live safety detection.</p><label for=\"ds-history\">Prior session violations</label><input id=\"ds-history\" type=\"range\" min=\"0\" max=\"3\" step=\"1\" value=\"0\" aria-describedby=\"ds-history-note\"><p id=\"ds-history-note\">0–3 prior violations in this simulated session.</p></div>",
+      "css": ".ds-fields{display:grid;gap:8px;max-width:440px;color:var(--ink, #142235);font:400 15px/1.65 var(--body, \"Figtree Variable\", sans-serif)}.ds-fields label{color:var(--muted, #536579);font-size:14px;font-weight:550;line-height:1.5}.ds-fields select{width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--muted, #536579);border-radius:6px;background:var(--ground, #f8fafc);color:var(--ink, #142235);font:400 15px/1.65 var(--body, \"Figtree Variable\", sans-serif);cursor:pointer;transition:border-color 150ms ease-out}.ds-fields select:hover{border-color:var(--accent, #1757dc)}.ds-fields p{margin:0 0 16px;color:var(--muted, #536579);font-size:13px;line-height:1.6}.ds-fields input{width:100%;min-height:44px;margin:0;accent-color:var(--accent, #1757dc);cursor:pointer}.ds-fields :is(select,input):focus-visible{outline:2px solid var(--accent, #1757dc);outline-offset:4px}.ds-fields :is(select,input):disabled{cursor:not-allowed;opacity:.65}@media(prefers-reduced-motion:reduce){.ds-fields select{transition:none!important}}"
     },
     {
       "name": "Main navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Text navigation with underlined current route.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"/work/\" aria-current=\"page\">Work</a><a href=\"/about/\">About</a><a href=\"/search/\">Search</a></nav>",
-      "css": ".ds-nav{display:flex;gap:28px;font:400 14px/1.7 var(--body)}.ds-nav a{color:var(--ink);text-decoration:none;text-underline-offset:.25em;text-decoration-thickness:1px}.ds-nav a[aria-current=\"page\"]{text-decoration:underline}.ds-nav a:hover{color:var(--accent)}.ds-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}@media(max-width:900px){.ds-nav{gap:18px}}@media(max-width:620px){.ds-nav{width:100%;justify-content:space-between}}"
+      "description": "Static expanded six-link preview; live phone navigation uses an accessible Menu disclosure.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><ul><li><a href=\"/\">Home</a></li><li><a href=\"/work/\" aria-current=\"page\">Work</a></li><li><a href=\"/research/\">Research</a></li><li><a href=\"/experience/\">Experience</a></li><li><a href=\"/about/\">About</a></li><li><a href=\"/contact/\">Contact</a></li></ul></nav>",
+      "css": ".ds-nav{color:var(--ink,#142235);font:500 14px/1.75 var(--body,\"Figtree Variable\",sans-serif)}.ds-nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;padding:0;margin:0}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}.ds-nav a[aria-current]{color:var(--accent,#1757dc);text-decoration:underline;text-underline-offset:7px}.ds-nav a:hover{color:var(--accent,#1757dc)}.ds-nav a:focus-visible{outline:2px solid var(--accent,#1757dc);outline-offset:5px}@media(max-width:760px){.ds-nav ul{flex-direction:column;gap:0}.ds-nav a{font-size:16px}}"
     },
     {
-      "name": "Arrow link",
+      "name": "Source panel",
+      "kind": "card",
+      "refersTo": "tonal-panel",
+      "description": "Bounded reading/source grouping, not a floating content card.",
+      "html": "<aside class=\"ds-source-panel\" aria-labelledby=\"ds-source-title\"><h2 id=\"ds-source-title\">Keep the full record in view.</h2><p>The original biography, education and complete career record remain available.</p><nav aria-label=\"Original profile and experience\"><a href=\"/experience/\">Full experience</a><a href=\"/projects/\">Projects</a><a href=\"/about/\">Original biography &amp; education</a></nav></aside>",
+      "css": ".ds-source-panel{padding:clamp(22px,3vw,36px);border:1px solid var(--rule, #c8d3e2);border-radius:6px;background:var(--soft, #e9f0fd);color:var(--ink, #142235);font:400 16px/1.75 var(--body, \"Figtree Variable\", sans-serif)}.ds-source-panel h2{margin:0;font:600 clamp(25px,2.7vw,32px)/1.16 var(--display, \"Figtree Variable\", sans-serif);letter-spacing:-.035em;text-wrap:balance}.ds-source-panel p{max-width:74ch;margin:18px 0 0}.ds-source-panel nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:14px}.ds-source-panel a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:14px;text-decoration-thickness:1px;text-underline-offset:.25em}.ds-source-panel a:hover{color:var(--accent, #1757dc)}.ds-source-panel a:focus-visible{outline:2px solid var(--accent, #1757dc);outline-offset:5px}"
+    },
+    {
+      "name": "Native abstract disclosure",
       "kind": "custom",
-      "refersTo": "link-arrow",
-      "description": "Rule-underlined text action with inline SVG.",
-      "html": "<a class=\"ds-arrow-link\" href=\"/work/\">Explore selected work <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
-      "css": ".ds-arrow-link{display:inline-flex;gap:16px;align-items:center;font:400 14px/1.7 var(--body);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-block:10px}.ds-arrow-link svg{width:18px;height:18px;flex-shrink:0}.ds-arrow-link:hover{color:var(--accent);border-color:var(--accent)}.ds-arrow-link:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}"
-    },
-    {
-      "name": "Editorial work row",
-      "kind": "custom",
-      "refersTo": "work-row",
-      "description": "Full-row link, tonal hover and responsive metadata; not a floating card.",
-      "html": "<a class=\"ds-work-row\" href=\"/work/agentic-systems/\"><div><h3>Agentic systems</h3><p class=\"ds-work-subtitle\">Reasoning, tools, memory &amp; guardrails</p></div><p>Engineering agentic applications that connect model capabilities to real enterprise workflows.</p><div class=\"ds-work-meta\">Manulife · Applied AI Research<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></div></a>",
-      "css": ".ds-work-row{display:grid;grid-template-columns:1.25fr 1.25fr .6fr;gap:30px;padding-block:30px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font:400 15px/1.7 var(--body)}.ds-work-row h3{margin:0;font:650 29px/1.07 var(--display);letter-spacing:-.035em;text-wrap:balance}.ds-work-row p{margin:0}.ds-work-row .ds-work-subtitle{color:var(--muted);font:400 12px/1.6 var(--mono);margin-top:12px}.ds-work-meta{text-align:right;font-size:12px;color:var(--muted)}.ds-work-meta svg{display:block;margin:20px 0 0 auto;width:24px}.ds-work-row:hover{background:var(--plate);color:var(--ink)}.ds-work-row:hover h3{color:var(--accent)}.ds-work-row:focus-visible{outline:2px solid var(--accent);outline-offset:5px;}@media(max-width:900px){.ds-work-row{grid-template-columns:1.2fr 1fr;gap:20px}.ds-work-meta{display:none}}@media(max-width:620px){.ds-work-row{grid-template-columns:1fr;gap:15px;padding-block:24px}.ds-work-row h3{font-size:28px}}"
-    },
-    {
-      "name": "Research plate material",
-      "kind": "custom",
-      "refersTo": "research-plate",
-      "description": "Built plate fill, border and responsive padding; illustration labels are not reproduced as normative type.",
-      "html": "<figure class=\"ds-research-plate\"><svg class=\"ds-plate-geometry\" viewBox=\"0 0 720 190\" role=\"img\" aria-label=\"Connected engineering practice nodes\"><path class=\"ds-wire\" d=\"M140 95H580M140 95V155H580V95\"/><circle class=\"ds-node ds-node-active\" cx=\"140\" cy=\"95\" r=\"55\"/><circle class=\"ds-node\" cx=\"360\" cy=\"95\" r=\"55\"/><circle class=\"ds-node\" cx=\"580\" cy=\"95\" r=\"55\"/></svg></figure>",
-      "css": ".ds-research-plate{margin:0;background:var(--plate);color:var(--ink);border:1px solid var(--rule);padding:28px;min-height:315px;display:flex;flex-direction:column;justify-content:space-between}.ds-plate-geometry{width:100%;height:auto;min-height:140px;margin-block:10px}.ds-wire{stroke:var(--rule);stroke-width:1.5;fill:none}.ds-node{fill:var(--ground);stroke:var(--ink);stroke-width:1.2;transition:fill 180ms ease-out}.ds-node-active{fill:var(--accent);stroke:var(--accent)}@media(max-width:900px){.ds-research-plate{padding:20px}}@media(max-width:620px){.ds-research-plate{min-height:245px;padding:17px}.ds-node{r:82px}}@media(prefers-reduced-motion:reduce){.ds-node{transition:none!important}}"
-    },
-    {
-      "name": "Archive career reading rail",
-      "kind": "custom",
-      "refersTo": "archive-career-row",
-      "description": "Career context and grouped dates stay attached to the prose; project and volunteering rails use their documented variant dimensions.",
-      "html": "<article class=\"ds-career-row\"><div class=\"ds-career-context\"><p>Organization</p><p>Role dates</p><p>Location</p><p>Employment type</p></div><div class=\"ds-career-body\"><p>Role summary and contributions</p></div></article>",
-      "css": ".ds-career-row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:50px;border-top:1px solid var(--rule);padding-block:36px 44px;scroll-margin-top:24px;color:var(--ink);font:400 16px/1.7 var(--body)}.ds-career-context{font-size:13px;color:var(--muted)}.ds-career-context p{margin:0 0 9px}.ds-career-context p:first-child{font-size:18px;font-weight:650;color:var(--ink);margin-bottom:20px}.ds-career-body{min-width:0;max-width:76ch}@media(max-width:760px){.ds-career-row{grid-template-columns:1fr;gap:14px;padding-block:26px 34px}.ds-career-context{display:flex;flex-wrap:wrap;gap:4px 18px}.ds-career-context p{margin:0}.ds-career-context p:first-child{flex-basis:100%;margin-bottom:8px}}"
-    },
-    {
-      "name": "Native archive disclosure",
-      "kind": "custom",
-      "refersTo": "archive-disclosure",
-      "description": "Native multi-open progressive disclosure; content needs no application scripting.",
-      "html": "<details class=\"ds-archive-details\"><summary>Role details and contributions</summary><div class=\"ds-detail-body\"><p>Full source-preserved contribution details.</p></div></details>",
-      "css": ".ds-archive-details{margin-top:20px;color:var(--ink);font-family:var(--body)}.ds-archive-details summary{cursor:pointer;padding-block:12px;font-size:14px;line-height:1.7;text-decoration:underline;text-underline-offset:4px}.ds-archive-details summary::marker{color:var(--accent)}.ds-archive-details summary:focus-visible{outline:2px solid var(--accent);outline-offset:5px}.ds-detail-body{padding-block:14px 0;font-size:16px;line-height:1.85}.ds-detail-body p{margin:0 0 20px}@media(max-width:760px){.ds-detail-body{font-size:15px}}"
-    },
-    {
-      "name": "Publication status metadata",
-      "kind": "custom",
-      "refersTo": "publication-status",
-      "description": "Explicit submission or published status remains adjacent to venue and date; accent is not the only signal.",
-      "html": "<p class=\"ds-publication-meta\"><span class=\"ds-publication-status\">Submission</span><span>Venue</span><span>Submission date</span></p>",
-      "css": ".ds-publication-meta{display:flex;flex-wrap:wrap;gap:9px 22px;color:var(--muted);font:400 13px/1.7 var(--body);margin-top:20px}.ds-publication-status{color:var(--accent);font-weight:650}"
-    },
-    {
-      "name": "Attributed quotation row",
-      "kind": "custom",
-      "refersTo": "quotation-row",
-      "description": "Context, date and relationship accompany the original quotation and its external source.",
-      "html": "<article class=\"ds-quotation-row\"><div class=\"ds-quotation-author\"><p><strong>Colleague name</strong></p><p>Professional context</p><p>Recommendation date</p><p>Working relationship</p></div><div><blockquote><p>Original recommendation wording.</p></blockquote><a href=\"https://www.linkedin.com/in/snarayanan-dev/\">View LinkedIn source</a></div></article>",
-      "css": ".ds-quotation-row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:50px;border-bottom:1px solid var(--rule);padding-block:32px;color:var(--ink);font:400 16px/1.7 var(--body)}.ds-quotation-author p{font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px}.ds-quotation-row blockquote{margin:0;max-width:72ch;font-size:16px;line-height:1.85}.ds-quotation-row blockquote p{margin:0 0 22px}.ds-quotation-row a{font-size:13px;color:inherit;text-underline-offset:.25em}.ds-quotation-row a:hover{color:var(--accent)}.ds-quotation-row a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}@media(max-width:760px){.ds-quotation-row{grid-template-columns:1fr;gap:20px}.ds-quotation-author p{margin-top:6px}}"
-    },
-    {
-      "name": "Credential expiry metadata",
-      "kind": "custom",
-      "refersTo": "credential-expired",
-      "description": "Issue date and explicit expired status retain different meanings; only public credential links belong here.",
-      "html": "<div class=\"ds-credential-validity\"><p>Issued · issue date</p><p class=\"ds-credential-expired\">Expired · expiry date</p></div>",
-      "css": ".ds-credential-validity{color:var(--muted);font:400 14px/1.7 var(--body)}.ds-credential-validity p{margin-top:9px}.ds-credential-expired{color:var(--accent)}"
-    },
-    {
-      "name": "Secondary archive navigation",
-      "kind": "nav",
-      "refersTo": "section-navigation",
-      "description": "Wrapping in-page section index; the separate footer index uses the same text-link material without enclosing rules.",
-      "html": "<nav class=\"ds-section-nav\" aria-label=\"Community sections\"><a href=\"#volunteering\">Volunteering &amp; leadership</a><a href=\"#recommendations\">Colleagues &amp; collaborators</a></nav>",
-      "css": ".ds-section-nav{display:flex;flex-wrap:wrap;gap:9px 22px;border-block:1px solid var(--rule);padding-block:20px;font:400 13px/1.7 var(--body);color:var(--ink)}.ds-section-nav a{color:inherit;text-underline-offset:.25em}.ds-section-nav a:hover{color:var(--accent)}.ds-section-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}@media(max-width:760px){.ds-section-nav{gap:12px 18px}}"
+      "refersTo": "native-disclosure",
+      "description": "Native open/closed state and keyboard behavior; content needs no framework.",
+      "html": "<details class=\"ds-abstract\"><summary>Read the original abstract</summary><div class=\"ds-abstract-text\"><p>The full supplied abstract remains readable in the document.</p><a href=\"/research/\">All publications</a></div></details>",
+      "css": ".ds-abstract{border-top:1px solid var(--rule, #c8d3e2);border-bottom:1px solid var(--rule, #c8d3e2);color:var(--ink, #142235);font:400 17px/1.75 var(--body, \"Figtree Variable\", sans-serif)}.ds-abstract summary{padding:20px 4px;color:var(--accent, #1757dc);font-size:16px;font-weight:600;cursor:pointer}.ds-abstract summary::marker{color:var(--accent, #1757dc)}.ds-abstract summary:hover{text-decoration:underline;text-underline-offset:4px}.ds-abstract :is(summary,a):focus-visible{outline:2px solid var(--accent, #1757dc);outline-offset:5px;border-radius:2px}.ds-abstract-text{max-width:76ch;padding:4px 4px 28px}.ds-abstract-text p{margin:0}.ds-abstract-text a{color:var(--accent, #1757dc);text-underline-offset:4px}.ds-abstract-text a:hover{text-decoration-thickness:2px}"
     }
   ],
   "narrative": {
-    "northStar": "Research → Systems monograph",
-    "overview": "A bold editorial engineering monograph: warm mineral paper, green-black ink and muted vermilion carry large, flush-left grotesque headings. Readable sans-serif text and restrained technical monospace make the typography do the organizing rather than a generic card grid. The name remains Naren Srini.\n\nThe material is flat and print-like: wide plates, precise rules, open lists and deliberate whitespace. Light and dark are parallel treatments of the same roles, not separate identities. The reusable system is extracted from the built portfolio; homepage composition and content commitments remain in PRODUCT.md and the surface brief.",
+    "northStar": "Open research letter",
+    "overview": "Confident personal typography opens into an inspectable body of work. Figtree carries both identity and sustained reading; cobalt identifies emphasis and interaction against cool white or navy, and becomes a section-sized field for the lifecycle. Open indexes, paired heading/prose columns and quiet rules provide structure without making every item a card.\n\nThe material is flat, precise and approachable. A saturated cobalt lifecycle field anchors the interaction; soft blue panels collect research and source explanations. Functional controls have gently rounded corners. Light and dark preserve the same hierarchy. Earlier monograph and field-guide identities are superseded, not ingredients to blend back in. Product claims and page sequencing belong in PRODUCT.md and the surface brief, not this handbook.",
     "keyCharacteristics": [
-      "Warm mineral surfaces with one vermilion accent family.",
-      "Self-hosted grotesque display, readable sans body and technical monospace.",
-      "Wide, square-edged plates and rule-separated editorial lists.",
-      "System-aware themes with an explicit appearance override.",
-      "Sparse state motion and visible keyboard focus."
+      "Cool-white/navy paired themes with a saturated cobalt lifecycle field, cobalt interaction and soft blue supporting panels.",
+      "Self-hosted Figtree for identity, prose and controls; JetBrains Mono for code and data.",
+      "Open, rule-separated records alongside occasional bounded explanatory panels.",
+      "Native controls, visible keyboard focus and readable no-JavaScript content.",
+      "Immediate state updates, sparse local transitions and reduced-motion support."
     ],
     "rules": [
       {
         "name": "The Paired Roles Rule",
-        "body": "Switch the full semantic palette together; dark mode retains the same hierarchy and component assignments.",
+        "body": "Switch the whole semantic palette together; preserve hierarchy and foreground/background pairing in both themes.",
         "section": "colors"
       },
       {
-        "name": "The Accent Has a Job Rule",
-        "body": "Use the accent for emphasis and state already present in the build, not as another decorative surface color.",
+        "name": "The Readable State Rule",
+        "body": "Use explicit text and native or ARIA state alongside color; keep normal body-text pairings at least 4.5:1 in both themes.",
         "section": "colors"
       },
       {
-        "name": "The Three Voices Rule",
-        "body": "Archivo carries headings, Manrope carries reading and interaction, and JetBrains Mono carries technical information.",
+        "name": "The One Reading Voice Rule",
+        "body": "Keep Figtree across headings, prose and interface; reserve JetBrains Mono for code and data rather than decorative technical labeling.",
         "section": "typography"
       },
       {
         "name": "The Rule and Tone Rule",
-        "body": "Separate editorial material with hairline rules and semantic surface tones, preserving the flat monograph character.",
+        "body": "Separate and group with semantic tones, quiet borders and whitespace rather than lifting editorial content into floating cards.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do switch all semantic color roles together and retain the explicit System / Light / Dark preference.",
-      "Do preserve the three font roles and self-hosted delivery.",
-      "Do use shared container alignment, responsive editorial rows and readable prose measures.",
-      "Do retain the accent keyboard outline and reduced-motion behavior.",
-      "Do use SVG for the existing identity, navigation arrows and explanatory diagram."
+      "Do switch paired semantic roles together and retain System / Light / Dark appearance choices.",
+      "Do keep Figtree as the reading/interface voice and monospace for code or data.",
+      "Do align open records, quiet rules and bounded explanatory panels to the shared container.",
+      "Do preserve native controls, explicit state text, visible focus and reduced-motion behavior.",
+      "Do retain static reading and explanations when interactive enhancements are unavailable."
     ],
     "donts": [
-      "Don't replace the confirmed monograph with a generic card grid.",
-      "Don't add lifted shadow treatments to the flat rule-and-tone material."
+      "Don't blend superseded warm monograph or field-guide styling into this cool research-letter system.",
+      "Don't turn every record into a floating card or add shadow-lift motion to the flat material.",
+      "Don't communicate a decision or current selection by color alone.",
+      "Don't treat an unused selector or one-off editorial composition as a reusable system component."
     ]
   }
 }

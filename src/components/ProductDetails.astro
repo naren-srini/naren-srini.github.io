@@ -1,0 +1,57 @@
+---
+import type { products } from "../data/product-practice";
+import "../styles/product-dialog.css";
+
+interface Props {
+  product: (typeof products)[number];
+  variant?: "page" | "dialog";
+}
+const { product, variant = "page" } = Astro.props;
+const Heading = variant === "page" ? "h2" : "h3";
+const sections = [
+  ["Business context", product.details.businessContext],
+  ["What I contributed", product.details.contribution],
+  ["Delivery & available evidence", product.details.delivery],
+  ["Broader role context", product.details.broaderRoleContext],
+  ["Source boundary", product.details.sourceBoundary],
+];
+---
+
+<article
+  class:list={[
+    "product-details",
+    { "product-details-page": variant === "page" },
+  ]}
+>
+  {
+    variant === "page" && (
+      <header class="page-opening product-detail-opening">
+        <h1>{product.name}</h1>
+        <p>{product.context}</p>
+        <p class="product-detail-status">{product.status}</p>
+      </header>
+    )
+  }
+  <div class="product-detail-sections">
+    {
+      sections.map(([title, body]) => (
+        <section>
+          <Heading>{title}</Heading>
+          <p>{body}</p>
+        </section>
+      ))
+    }
+    <div class="product-detail-sources">
+      <p>Product account supplied by Naren Srini. Broader role sources:</p>
+      <ul>
+        {
+          product.details.sources.map(source => (
+            <li>
+              <a href={source.url}>{source.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</article>

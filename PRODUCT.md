@@ -6,22 +6,22 @@
 web
 
 ## Users
-Senior AI engineering/research hiring leaders, engineering peers and potential collaborators assessing technical depth, systems judgment and research-to-production work.
+Senior AI engineering/research hiring leaders are the priority audience; the primary outcome is a role conversation after assessing Naren's fit, individual contribution and ownership scope. Engineering peers and potential research/product collaborators remain supported.
 
 ## Product Purpose
-Replace a 2021 developer portfolio with a modern public body of technical work. Let visitors explore substantive work first; contact is secondary.
+Refine the existing shareable portfolio as a public body of technical work. Let visitors inspect substantive work first, then make the path to a role conversation explicit through the approved LinkedIn contact channel. Preserve the current identity and layout; this pass is not a ground-up redesign.
 
 ## Positioning
-Naren Srini is a Senior AI Research Engineer at Manulife Applied AI Research. Public profile themes include agentic systems, evaluation, observability, Responsible AI, model optimization and research-to-production engineering. Distinguish individual contribution from team outcomes.
+Naren Srini is a Senior AI Research Engineer at Manulife Applied AI Research. He describes his practice as research-led, forward-deployed product engineering: understanding the customer, domain and business; exploratory research and baseline alignment; product/UX/interface/architecture design; sandbox builds, feedback and demonstrations; production engineering with scalability, observability, evaluation and guardrails; delivery, documentation and handover to other AI engineers. This describes his practice, not a change to his formal title. His named Manulife examples are Manulife Advisor AI Underwriting Assistant (Canada Individual Insurance Underwriting, built and handed over), Group Benefits Knowedgebot (Canada Group Benefits), and VOICE Bot (Global Marketing Voice of customer initiative). These names and contribution descriptions were supplied directly by Naren; role-wide LinkedIn metrics and tooling must not be assigned to an individual product without evidence. Distinguish individual contribution from team outcomes.
 
 ## Operating Context
-Public static website on GitHub Pages at https://naren-srini.github.io/. Source repository naren-srini/naren-srini.github.io; local clone /Users/srinnar/Documents/naren-srini.github.io. Work locally on rebuild/ai-portfolio. Do not push, publish or change GitHub settings without approval.
+Public static website on GitHub Pages at https://naren-srini.github.io/. Source repository naren-srini/naren-srini.github.io; local clone /Users/srinnar/Documents/naren-srini.github.io. Current comparison build uses the redesign/zero-to-one worktree at /Users/srinnar/Documents/naren-srini-portfolio-refresh; prior rebuild/ai-portfolio remains intact. The user authorized pushing this feature branch and opening a ready-for-review PR into main. Do not merge, change GitHub Pages settings or deploy without subsequent approval. The PR includes a build/deploy workflow; the current legacy Pages source must be switched to GitHub Actions as part of the approved publication.
 
 ## Capabilities and Constraints
 Markdown/MDX technical writing, math rendering, structured technical work, mobile layouts and system-aware light/dark with explicit override. Public GitHub and LinkedIn links. No backend, exposed API secrets or fake contact form. Implement explanatory interactive material with labeled illustrative examples, not invented production metrics.
 
 ## Brand Commitments
-Display name exactly Naren Srini. Bold editorial, professional, minimal; not a generic developer CV. System-aware light/dark. Technical work is primary, contact secondary.
+Display name exactly Naren Srini. Personal engineering journey and zero-to-one systems building lead the personal brand, with interactive exploratory research explaining the approach. Bold editorial, professional, minimal; not a generic developer CV or a terminal costume. System-aware light/dark. Technical work is primary, contact secondary.
 
 ## Evidence on Hand
 User supplied full About, Education, top skills, languages and causes plus five LinkedIn exports covering Experience, Projects, Volunteering, Publications and Recommendations. Existing profile figures are explicitly approved when contextualized and source-linked. Include 13 roles, 3 publication entries (AAAI item remains Submission), 10 projects, 6 volunteer roles and 8 recommendations marked On; omit the recommendation marked Off and private credential identifiers. No internal unpublished material or invented technical articles. Standalone Skills list was not supplied; show the five named top skills and technologies explicitly listed in roles. Current resume, public email and personal imagery remain unprovided.
@@ -31,7 +31,12 @@ User supplied full About, Education, top skills, languages and causes plus five 
 - Clearly distinguish public experience, original educational demonstrations, research and production outcomes.
 - Credit teams; avoid unsupported claims and stale metrics.
 - Use progressive enhancement: core content remains available without JavaScript.
+- Keep navigation conventional: Home, Work, Research, Experience, About and Contact. Work owns products and the project archive; Experience is a distinct chronological record; About consolidates the personal story and original profile. Use stable global navigation, explicit local indexes and ancestry breadcrumbs rather than ambiguous cross-page jumps. See docs/navigation-revision.md.
+- Personal identity leads the homepage; employer/role/location are secondary context. Project Explore actions open user-requested Material-inspired quick views with normal detail-page fallbacks. Native page fades and smooth anchor scrolling respect reduced motion and do not intercept wheel/touch input.
 - Preserve existing source/history and live site until explicit deployment approval.
 
+## Reference Direction
+The user explicitly rejected preserving the existing design and named https://vibewithadam.matthewsteinberger.com as the primary aspirational reference. Adapt its evidence-led personal-brand architecture, point-of-view content, layered case studies and reader-specific paths to Naren's actual engineering journey; do not copy the other author's text, claims, portrait, commercial offerings or title. See docs/portfolio-direction.md for the reviewed source mapping. Earlier monograph and field-guide visuals are superseded, not constraints. Keep system-aware themes and the supplied archive. The current refresh worktree is unfinished and has not been published.
+
 ## Open Decisions
-AstroPaper publishing foundation with custom monograph layouts. Full supplied professional content is approved for the expanded portfolio, including source-linked profile figures. User authorized pushing the tested content update to rebuild/ai-portfolio while leaving main and the live site unchanged. Current resume, public email, original standalone technical blog manuscripts and personal imagery remain unprovided.
+AstroPaper remains the publishing foundation; the earlier monograph and first field-guide design are superseded by the new reference adaptation brief. Full supplied professional content is approved for the expanded portfolio, including source-linked profile figures. User authorized pushing the tested content update to rebuild/ai-portfolio while leaving main and the live site unchanged. Current resume, public email, original standalone technical blog manuscripts and personal imagery remain unprovided.

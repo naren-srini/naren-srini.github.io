@@ -1,67 +1,96 @@
-# Naren Srini — Research → Systems
+# Naren Srini — Research, design & AI product engineering
 
-Local rebuild of https://naren-srini.github.io, based on AstroPaper v7.2.1 (217c4e3362aa481951a6e1cc8ebde4a468f1074c). Custom editorial layouts; no framework UI or browser credentials are shared with this repository.
+A static Astro portfolio built around Naren’s engineering practice: customer and domain discovery, exploratory research, product/UX design, engineering, evaluation, production and a maintainable handover. AstroPaper provides the publishing foundation; the active layouts and visual identity are custom.
 
-## Development
+## Review the three connected pages
 
-Use Node 24 LTS or a compatible recent Node (minimum in package.json) and pnpm.
+- `/` — personal introduction, named Manulife product contributions, an interactive product lifecycle, technical practice and research entrance.
+- `/about/` — canonical personal journey and full profile; `/story/` remains a compatible reading path through physical products, digital interfaces, smart infrastructure, industrial data and applied AI.
+- `/research/safety-signals/` — a Responsible AI case study with reported evaluation scope, full supplied abstract, math rendering and an illustrative policy explorer.
+
+The full experience, research, projects, community, credentials and original biography remain available. No original source detail has been replaced by the curated entrances.
+
+## Development and production preview
+
+Use a Node version meeting `package.json`’s engines requirement, plus pnpm. Keep `pnpm-lock.yaml`.
 
 ```sh
 pnpm install
-pnpm dev --host 127.0.0.1 --port 4321
-pnpm run build
-pnpm preview --host 127.0.0.1 --port 4322
+pnpm dev --host 127.0.0.1 --port 4324
 ```
 
-If your default registry needs corporate credentials, for this personal project only:
+For the production version, including full-text search:
+
+```sh
+pnpm build
+pnpm preview --host 127.0.0.1 --port 4325
+```
+
+The preview is local, not the live GitHub Pages site. Astro may warn that the reserved posts/pages collections contain no Markdown files; this is intentional while original manuscripts have not been supplied.
+
+If a corporate default registry requires credentials, use a command-scoped override for this personal project rather than changing global configuration:
 
 ```sh
 pnpm install --registry=https://registry.npmjs.org
 ```
 
-This does not change global registry configuration. Keep pnpm-lock.yaml. Search uses local profile matching in development and as a network-failure fallback; the production build generates the Pagefind full-text index for all published profile sections.
+## Content and evidence
 
-## Content
+- `src/data/experience.json` — the full supplied LinkedIn Experience, with 13 roles, original metrics, dates and overlapping positions.
+- `src/data/profile.json` — supplied biography, background, education, skills, languages, credentials, courses and recognition.
+- `src/data/portfolio-archive.json` — approved publication abstracts/status, projects, community roles and verbatim visible recommendations.
+- `src/data/product-practice.ts` — the user’s named Manulife products and full-lifecycle practice. Preserve the exact supplied product spelling until content review.
+- `src/content/work/` — public work narratives with role-specific outcomes and source links.
+- `docs/content-evidence.md` — the source-to-copy mapping and limits for the new narrative.
+- `docs/portfolio-direction.md` — research on the aspirational reference and the adaptation strategy; subsequent user-supplied contribution details are recorded in PRODUCT.md and the evidence map.
 
-- `src/content/work/`: detailed public work narratives with role-specific outcomes and source links.
-- `src/data/experience.json`: complete 13-role career history, including original metric context and overlapping positions.
-- `src/data/portfolio-archive.json`: publications, projects, volunteering and displayed recommendations; preserves source wording and submission status.
-- `src/data/profile.json`: supplied biography, education, top skills, languages, causes, credentials, courses and recognition.
-- `/research/`, `/experience/`, `/projects/`, `/community/`, `/credentials/`: dedicated content archives, with native disclosures for longer source material.
-- `src/data/work.ts`: curated homepage/index metadata; keep titles and slugs aligned with the Markdown work collection.
-- `src/pages/about.astro`: public biography and context.
-- `src/content/posts/`: reserved for original technical writing. No generated articles have been published; add routes when writing is supplied.
-- `src/layouts/PortfolioLayout.astro`: metadata, navigation and shared layout.
-- `src/styles/portfolio.css`: actual visual tokens and responsive styles.
-- `src/scripts/portfolio-theme.ts`: System/Light/Dark with storage fallback and explicit override.
-- `src/scripts/practice-focus.ts`: keyboard-accessible focus figure; not an internal product architecture.
-- `src/scripts/portfolio-search.ts`: static full-text search and fallback.
+Keep role-wide results and tools attached to the role that reported them; do not infer product-specific architecture or results. The Responsible AI entry remains a **Submission**, not an accepted paper. Its reported metrics concern Product A’s boundary-prompt population, not every product or prompt.
 
-Markdown/MDX, code highlighting and KaTeX are configured. The renderer test is local-only; the supplied Responsible AI abstract uses build-time KaTeX for its reported values without publishing an invented demo article.
+The explorer is an authored educational illustration: no live model, private thresholds, real customer prompts, backend, interaction requests or saved scenario data. Its rules do not reproduce the submission’s implementation or evaluation. The appearance preference alone is stored locally when storage is available.
 
-## Testing
+No résumé, portrait, public email, internal diagram, private dataset or standalone technical manuscript has been fabricated. The recommendation marked Off and private credential identifiers are omitted. See `CONTENT_PROVENANCE.md`.
 
-Browser tests use Python Playwright with a fresh Chrome context, not the user's profile. Install Playwright in a dedicated Python environment, with Chrome installed, or use the existing Hermes isolated runtime:
+## Implementation
+
+- `src/layouts/PortfolioLayout.astro` — shared metadata, navigation, system-aware appearance and footer.
+- `src/styles/portfolio.css` — shared semantic palette, typography, controls and responsive layout.
+- `src/styles/studio.css`, `story.css`, `research-case.css` — the three connected surfaces.
+- `src/scripts/product-lifecycle.ts` — progressive-enhancement lifecycle selection, keyboard-operable with readable no-JavaScript content.
+- `src/components/ResearchExplorer.astro`, `src/lib/research-policy.mjs` — educational policy UI and deterministic validated rules.
+- `src/scripts/portfolio-search.ts` — Pagefind production search with local profile fallback, including the new story and products.
+- `src/scripts/portfolio-theme.ts` — System/Light/Dark with explicit override and storage-failure handling.
+
+Markdown/MDX, code highlighting and KaTeX are configured. Renderer fixtures stay in tests, not published demo articles.
+
+## Verification
+
+Browser tests use fresh Chrome contexts, not the user’s browser profile. With the existing isolated Hermes runtime and the production preview running:
 
 ```sh
-/Users/srinnar/.hermes/tools/frontend-playwright/bin/python tests/test_portfolio.py
-PORTFOLIO_URL=http://127.0.0.1:4322 /Users/srinnar/.hermes/tools/frontend-playwright/bin/python tests/test_portfolio.py
-PORTFOLIO_URL=http://127.0.0.1:4322 /Users/srinnar/.hermes/tools/frontend-playwright/bin/python tests/test_profile_content.py
-node --test tests/markdown.test.mjs
+PORTFOLIO_URL=http://127.0.0.1:4325 "$HOME/.hermes/tools/frontend-playwright/bin/python" -m unittest discover -s tests -p 'test_*.py' -v
+node --test tests/*.test.mjs
+python scripts/check_internal_links.py
+pnpm lint
 ```
 
-The suite checks current identity, real work routes and public sources, theme preference/override, keyboard focus interaction, search, missing-route recovery, no-JavaScript core content, reduced motion and overflow at multiple widths. It is not a complete accessibility audit.
+Coverage includes the three-page reading path, product anchors, all supplied archive details, research status/results, all four illustrative policy actions, keyboard controls, reset, no-JavaScript reading, search/fallback, appearance persistence/storage failure, reduced motion and responsive layouts. It is not a physical-device test or comprehensive accessibility audit.
 
-## Preserved originals and publication boundaries
+To capture review evidence after a build:
 
-Original commit: 3705689c5925f2fb1813dc52380b7b0a2e42b80d. Original source is retained on local `archive/pre-ai-rebuild` and under `archive/legacy-site/`; archive files are excluded from Astro checks and the static output. Upstream template pages/content/layouts are retained under `archive/upstream-template/`, also not published.
+```sh
+PORTFOLIO_URL=http://127.0.0.1:4325 "$HOME/.hermes/tools/frontend-playwright/bin/python" scripts/capture_refresh.py
+```
 
-The user supplied the full LinkedIn biography, roles, projects, publications and recommendations and approved existing figures with context and source links. No internal traces, proprietary diagrams, customer data or generated technical articles are included. The Off recommendation and private credential identifiers are omitted. Source and asset provenance: `CONTENT_PROVENANCE.md`.
+Captures and measurements are development artifacts under `.impeccable/review/`, not website content.
 
-## Deployment — approval required
+`public/social.png` is original browser-rendered typography from `scripts/render_social.py`, not generated photography. Its authored-origin provenance is embedded. If regenerating it, re-embed that origin with the available Impeccable asset tool before shipping. The active Figtree and JetBrains Mono fonts are self-hosted; retain their package license notices.
 
-Branch publication is approved for GitHub review. Deployment and merging into main are not approved. Work is on `rebuild/ai-portfolio`. Keep production at https://naren-srini.github.io/ and do not add a project-site base path. After review, create a PR to the personal repository, configure Pages to GitHub Actions, and use the official Astro static-deployment workflow. A manual-only workflow template is under `deployment/github-pages.yml`; move it into `.github/workflows/` only when deploying is approved. Do not publish archive files as a branch-based website.
+## Publication boundary
 
-## License
+The user authorized publishing `redesign/zero-to-one` and opening a pull request into `main` for review. Approval to merge, change Pages settings or deploy is separate; the PR is not auto-merged.
 
-AstroPaper's MIT license is retained in LICENSE. The original portfolio license remains in archive/legacy-site/LICENSE.md. Fonts retain their package license notices.
+`.github/workflows/portfolio.yml` validates pull requests with locked dependency installation, lint, Node regression tests, the complete Astro/Pagefind build and generated-link checks. Artifact upload and deployment are restricted to `main` push/manual runs, never PRs. Actions are pinned to verified commit SHAs; Node 26.14.0 and pnpm 12.15.0 match the tested environment.
+
+Before merging the publishing PR, set **Settings → Pages → Build and deployment → Source → GitHub Actions**. The previously observed setting is legacy publishing from `main` at `/`, which does not build Astro. No Pages setting was changed while preparing the PR. After the approved merge, the workflow builds `dist` and deploys it to https://naren-srini.github.io/. A manual main-branch run is also available. This is a username site: do not add a project-site base path. The earlier `deployment/github-pages.yml` remains an inactive reference, not a second active workflow.
+
+Original source history and the upstream template remain archived outside the shipped pages. AstroPaper’s MIT license remains in LICENSE, and the original portfolio license remains under `archive/legacy-site/`.

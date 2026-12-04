@@ -1,0 +1,204 @@
+@layer portfolio {
+  .story {
+    padding-block: clamp(44px, 6vw, 84px) 36px;
+  }
+  .story-opening {
+    padding-bottom: clamp(48px, 6vw, 76px);
+  }
+  .story h1 {
+    max-width: 20ch;
+    font-size: clamp(44px, 5.7vw, 72px);
+    font-weight: 580;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+  .story-identity {
+    margin-top: 26px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .story-lead {
+    max-width: 66ch;
+    margin-top: 28px;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+  .story-contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin-top: 24px;
+  }
+  .story-contents a,
+  .story-sources nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .story h2 {
+    font-size: clamp(30px, 3.2vw, 40px);
+    line-height: 1.16;
+    max-width: 25ch;
+  }
+  .story h3 {
+    font-size: clamp(23px, 2.2vw, 28px);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
+  }
+  .story-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.55fr);
+    gap: 36px 64px;
+    padding-block: 48px 56px;
+    border-top: 1px solid var(--rule);
+  }
+  .story-prose {
+    max-width: 72ch;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .story-prose p + p {
+    margin-top: 22px;
+  }
+  .story-products {
+    padding-block: 48px 56px;
+    border-top: 1px solid var(--rule);
+  }
+  .story-section-intro {
+    max-width: 69ch;
+    margin-top: 22px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+  .story-product-list {
+    margin-top: 34px;
+  }
+  .story-product {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.55fr);
+    gap: 24px 64px;
+    padding-block: 30px;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 32px;
+  }
+  .story-product h3 {
+    max-width: 24ch;
+  }
+  .story-product-context,
+  .story-chapter-period {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .story-product-record {
+    max-width: 72ch;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .story-product-record p + p {
+    margin-top: 16px;
+  }
+  .story-source {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .story-product-boundary {
+    max-width: 100ch;
+    margin-top: 14px;
+  }
+  .story-path {
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+  .story-chapters {
+    margin-top: 40px;
+  }
+  .story-chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.55fr);
+    gap: 24px 64px;
+    padding-block: 34px 42px;
+  }
+  .story-chapter + .story-chapter {
+    border-top: 1px solid var(--rule);
+  }
+  .story-chapter header {
+    max-width: 30ch;
+  }
+  .story-handover {
+    margin-top: 18px;
+    padding-block: 48px;
+  }
+  .story-action {
+    display: inline-flex;
+    gap: 18px;
+    align-items: center;
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 550;
+  }
+  .story-handover .story-action {
+    margin-top: 20px;
+  }
+  .story-action svg {
+    flex: none;
+  }
+  .story-sources {
+    padding: clamp(22px, 3vw, 36px);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--soft);
+  }
+  .story-sources h2 {
+    max-width: none;
+    font-size: clamp(25px, 2.7vw, 32px);
+  }
+  .story-sources p {
+    max-width: 74ch;
+    margin-top: 18px;
+    font-size: 16px;
+  }
+  .story-sources nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-top: 14px;
+  }
+  .story-back {
+    margin-top: 24px;
+  }
+  @media (max-width: 760px) {
+    .story-section,
+    .story-product,
+    .story-chapter {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+    .story-section,
+    .story-products,
+    .story-path {
+      padding-top: 36px;
+    }
+    .story-section,
+    .story-products {
+      padding-bottom: 38px;
+    }
+    .story-chapter {
+      padding-block: 28px 34px;
+    }
+    .story-chapter header,
+    .story-product h3 {
+      max-width: 32ch;
+    }
+    .story-contents {
+      column-gap: 22px;
+    }
+    .story h1 {
+      text-wrap: initial;
+    }
+  }
+}

@@ -1,294 +1,288 @@
 ---
 name: Naren Srini
-description: A bold editorial engineering monograph in two system-aware themes.
+description: An open research letter in Figtree, cobalt and paired cool-white/navy themes.
 colors:
-  ground: "#f5f2ea"
-  ink: "#242923"
-  muted: "#5e675d"
-  rule: "#c3c9bc"
-  plate: "#e6eadf"
-  accent: "#a73a20"
-  accent-ink: "#fff8ee"
-  ground-dark: "#1d231e"
-  ink-dark: "#f0f0e7"
-  muted-dark: "#bbc4b7"
-  rule-dark: "#4c594e"
-  plate-dark: "#29342a"
-  accent-dark: "#ee9677"
-  accent-ink-dark: "#1d231e"
+  ground: "#f8fafc"
+  surface: "#fff"
+  ink: "#142235"
+  muted: "#536579"
+  rule: "#c8d3e2"
+  accent: "#1757dc"
+  accent-ink: "#fff"
+  soft: "#e9f0fd"
+  feature-ground: "#1757dc"
+  feature-ink: "#fff"
+  feature-muted: "#e0e9ff"
+  feature-rule: "#adc5ff"
+  alert: "#82500c"
+  ground-dark: "#10151d"
+  surface-dark: "#192331"
+  ink-dark: "#eef3fa"
+  muted-dark: "#a8b7cc"
+  rule-dark: "#354357"
+  accent-dark: "#91b6ff"
+  accent-ink-dark: "#101d35"
+  soft-dark: "#1d2c43"
+  feature-ground-dark: "#123d94"
+  alert-dark: "#efc787"
 typography:
   display:
-    fontFamily: '"Archivo Variable", sans-serif'
-    fontSize: "clamp(46px,6.4vw,88px)"
-    fontWeight: 620
-    lineHeight: 1.07
-    letterSpacing: "-.035em"
-  display-page:
-    fontFamily: '"Archivo Variable", sans-serif'
-    fontSize: "clamp(44px,6vw,76px)"
+    fontFamily: '"Figtree Variable", sans-serif'
+    fontSize: "clamp(54px, 7vw, 92px)"
     fontWeight: 650
-    lineHeight: 1.07
-    letterSpacing: "-.035em"
+    lineHeight: 1.04
+    letterSpacing: "-0.04em"
+  display-reading:
+    fontFamily: '"Figtree Variable", sans-serif'
+    fontSize: "clamp(44px, 6vw, 72px)"
+    fontWeight: 600
+    lineHeight: 1.04
+    letterSpacing: "-0.035em"
   headline:
-    fontFamily: '"Archivo Variable", sans-serif'
-    fontSize: "42px"
-    fontWeight: 650
-    lineHeight: 1.07
-    letterSpacing: "-.035em"
+    fontFamily: '"Figtree Variable", sans-serif'
+    fontSize: "clamp(32px, 3.8vw, 48px)"
+    fontWeight: 600
+    lineHeight: 1.13
+    letterSpacing: "-0.035em"
   title:
-    fontFamily: '"Archivo Variable", sans-serif'
-    fontSize: "29px"
-    fontWeight: 650
-    lineHeight: 1.07
-    letterSpacing: "-.035em"
-  title-reading:
-    fontFamily: '"Archivo Variable", sans-serif'
-    fontSize: "31px"
-    fontWeight: 650
-    lineHeight: 1.07
-    letterSpacing: "-.035em"
+    fontFamily: '"Figtree Variable", sans-serif'
+    fontSize: "28px"
+    fontWeight: 600
+    lineHeight: 1.13
+    letterSpacing: "-0.035em"
   body:
-    fontFamily: '"Manrope Variable", sans-serif'
+    fontFamily: '"Figtree Variable", sans-serif'
     fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.75
   body-reading:
-    fontFamily: '"Manrope Variable", sans-serif'
+    fontFamily: '"Figtree Variable", sans-serif'
     fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.85
+    lineHeight: 1.75
   label:
-    fontFamily: '"Manrope Variable", sans-serif'
+    fontFamily: '"Figtree Variable", sans-serif'
     fontSize: "14px"
     fontWeight: 400
-    lineHeight: 1.7
-  label-technical:
-    fontFamily: '"JetBrains Mono Variable", monospace'
-    fontSize: "12px"
+    lineHeight: 1.75
+  label-secondary:
+    fontFamily: '"Figtree Variable", sans-serif'
+    fontSize: "13px"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.75
+  data:
+    fontFamily: '"JetBrains Mono Variable", monospace'
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.5
 rounded:
-  square: "0"
+  control: "6px"
+  nested-control: "4px"
+  dialog: "24px"
+  circular: "50%"
 spacing:
-  content-gutter: "clamp(22px,5vw,80px)"
-  inline-gap: "16px"
-  content-gap: "30px"
-  reading-gap: "70px"
-  paragraph-gap: "24px"
-  section-block: "72px"
-  section-block-mobile: "48px"
+  content-gutter: "clamp(24px, 5vw, 72px)"
+  field-gap: "8px"
+  compact: "16px"
+  paragraph: "20px"
+  content: "24px"
+  roomy: "28px"
+  panel: "36px"
+  reading-column: "64px"
+  wide-column: "70px"
 components:
-  button-search:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ground}"
-    rounded: "{rounded.square}"
-    padding: "12px 24px"
-    typography: "{typography.body}"
-  button-focus:
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.control}"
+    padding: "12px 20px"
+  button-reset:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.square}"
-    padding: "8px 15px"
-  button-focus-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ground}"
-    rounded: "{rounded.square}"
-    padding: "8px 15px"
-  input-search:
-    backgroundColor: "{colors.ground}"
+    rounded: "{rounded.control}"
+    padding: "8px 14px"
+  button-reset-hover:
+    backgroundColor: "{colors.soft}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.square}"
-    padding: "14px 18px"
-    width: "100%"
-    typography: "{typography.body}"
+  lifecycle-field:
+    backgroundColor: "{colors.feature-ground}"
+    textColor: "{colors.feature-ink}"
+    rounded: "{rounded.control}"
+  lifecycle-control:
+    backgroundColor: "transparent"
+    textColor: "{colors.feature-muted}"
+    rounded: "{rounded.nested-control}"
+    padding: "12px 6px"
+  lifecycle-control-selected:
+    backgroundColor: "{colors.feature-ink}"
+    textColor: "{colors.feature-ground}"
+    rounded: "{rounded.nested-control}"
+    padding: "12px 6px"
   select-theme:
     backgroundColor: "{colors.ground}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.square}"
-    padding: "5px 22px 5px 8px"
+    rounded: "{rounded.control}"
+    padding: "7px 10px"
+  select-policy:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    padding: "10px 12px"
+    width: "100%"
   navigation:
     textColor: "{colors.ink}"
     typography: "{typography.label}"
-  link-arrow:
+  text-action:
     textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    padding: "10px 0"
-  work-row:
+  tonal-panel:
+    backgroundColor: "{colors.soft}"
     textColor: "{colors.ink}"
-    padding: "30px 0"
-  work-row-hover:
-    backgroundColor: "{colors.plate}"
+    rounded: "{rounded.control}"
+  product-dialog:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    padding: "30px 0"
-  archive-career-row:
-    textColor: "{colors.ink}"
-    padding: "36px 0 44px"
-  archive-disclosure:
-    textColor: "{colors.ink}"
-    padding: "12px 0"
-    typography: "{typography.label}"
-  publication-status:
+    rounded: "{rounded.dialog}"
+    width: "calc(100% - 48px)"
+  native-disclosure:
     textColor: "{colors.accent}"
-  quotation-row:
-    textColor: "{colors.ink}"
-    padding: "32px 0"
-  credential-expired:
-    textColor: "{colors.accent}"
-  section-navigation:
-    textColor: "{colors.ink}"
-    padding: "20px 0"
-  research-plate:
-    backgroundColor: "{colors.plate}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.square}"
-    padding: "28px"
+    padding: "20px 4px"
 ---
 
 # Design System: Naren Srini
 
 ## Overview
 
-**Creative North Star: "Research → Systems monograph"**
+**Creative North Star: "Open research letter"**
 
-A bold editorial engineering monograph: warm mineral paper, green-black ink and muted vermilion carry large, flush-left grotesque headings. Readable sans-serif text and restrained technical monospace make the typography do the organizing rather than a generic card grid. The name remains Naren Srini.
+Confident personal typography opens into an inspectable body of work. Figtree carries both identity and sustained reading; cobalt identifies emphasis and interaction against cool white or navy, and becomes a section-sized field for the lifecycle. Open indexes, paired heading/prose columns and quiet rules provide structure without making every item a card.
 
-The material is flat and print-like: wide plates, precise rules, open lists and deliberate whitespace. Light and dark are parallel treatments of the same roles, not separate identities. The reusable system is extracted from the built portfolio; homepage composition and content commitments remain in PRODUCT.md and the surface brief.
+The material is flat, precise and approachable. A saturated cobalt lifecycle field anchors the interaction; soft blue panels collect research and source explanations. Functional controls have gently rounded corners. Light and dark preserve the same hierarchy. Earlier monograph and field-guide identities are superseded, not ingredients to blend back in. Product claims and page sequencing belong in PRODUCT.md and the surface brief, not this handbook.
 
 **Key Characteristics:**
-- Warm mineral surfaces with one vermilion accent family.
-- Self-hosted grotesque display, readable sans body and technical monospace.
-- Wide, square-edged plates and rule-separated editorial lists.
-- System-aware themes with an explicit appearance override.
-- Sparse state motion and visible keyboard focus.
+- Cool-white/navy paired themes with a saturated cobalt lifecycle field, cobalt interaction and soft blue supporting panels.
+- Self-hosted Figtree for identity, prose and controls; JetBrains Mono for code and data.
+- Open, rule-separated records alongside occasional bounded explanatory panels.
+- Native controls, visible keyboard focus and readable no-JavaScript content.
+- Immediate state updates, sparse local transitions and reduced-motion support.
+
+Extraction scope: PortfolioLayout, the home, story and safety-signals pages, their imported styles and ResearchExplorer. The frontmatter records reused roles; local editorial variations below remain local. The sidecar extends these tokens with preview snippets and behavior metadata; its synthesized tonal ramps are swatch explorations, not additional shipping palette tokens.
 
 ## Colors
 
-Warm paper and green-tinted neutrals support a single mineral-red accent; dark mode substitutes green-black ground, pale ink and a softer warm accent.
+Cool neutrals carry long reading; one blue family links typographic emphasis, actions and selection. Frontmatter values are normative; names below describe their assignments.
 
 ### Primary
-- **Muted Vermilion** (`accent`): heading emphasis, link hover, diagram selection, focus outlines and text selection.
-- **Soft Vermilion** (`accent-dark`): the equivalent accent in dark mode, not an additional accent on the same surface.
-- **Warm Inverse Ink** (`accent-ink`, `accent-ink-dark`): text on accent fills, including selected diagram nodes and text selection.
+- **Cobalt / Pale Cobalt** (`accent`, `accent-dark`): inline emphasis, linked research text, primary actions, and focus/selection outside the lifecycle field.
+- **Inverse White / Inverse Navy** (`accent-ink`, `accent-ink-dark`): text on the corresponding accent fill.
+- **Cobalt Field / Deep Cobalt Field** (`feature-ground`, `feature-ground-dark`): the section-sized lifecycle background and selected-control text. This is a saturated color field, not a wash; its dark-theme ground stays deep blue rather than following the pale interaction accent.
+- **Field White, Field Mist and Field Rule** (`feature-ink`, `feature-muted`, `feature-rule`): shared across both themes. White carries primary field text, selected-control fill, hover borders and local focus; mist carries unselected controls and output copy; the pale rule separates controls from the reading panel. Text selection inverts to field ground on white.
+
+### Secondary
+- **Amber / Pale Amber** (`alert`, `alert-dark`): the illustrative Block decision and existing expired-credential status. This is a semantic exception, not a second decorative brand accent; status remains explicit text.
 
 ### Neutral
-- **Mineral Paper / Green-Black Ground** (`ground`, `ground-dark`): page and field backgrounds; inverse text on ink-filled controls.
-- **Green-Black Ink / Pale Mineral Ink** (`ink`, `ink-dark`): primary text, selected controls and diagram outlines.
-- **Sage Text / Pale Sage Text** (`muted`, `muted-dark`): secondary descriptions, technical metadata and captions.
-- **Sage Rule / Deep Sage Rule** (`rule`, `rule-dark`): hairline divisions, field borders and diagram wires.
-- **Mineral Plate / Deep Green Plate** (`plate`, `plate-dark`): explanatory figure surface and work-row hover.
+- **Cool White / Night Navy** (`ground`, `ground-dark`): page and native-select grounds.
+- **White Surface / Slate Surface** (`surface`, `surface-dark`): the explorer and bounded reading surfaces.
+- **Navy Ink / Ice Ink** (`ink`, `ink-dark`): primary text and the illustrative Terminate Session decision.
+- **Slate Text / Mist Text** (`muted`, `muted-dark`): supporting prose, context and labels, not disabled text.
+- **Cool Rule / Navy Rule** (`rule`, `rule-dark`): quiet dividers and container boundaries. Native select boundaries use muted text color for greater definition.
+- **Blue Wash / Deep Blue Wash** (`soft`, `soft-dark`): research invitation, source panels and selected result-table cells, not the lifecycle field. Source aliases `plate` and `blue` resolve to soft and accent; they are not extra colors.
 
 ### Named Rules
-**The Paired Roles Rule.** Switch the full semantic palette together; dark mode retains the same hierarchy and component assignments.
+**The Paired Roles Rule.** Switch the whole semantic palette together; preserve hierarchy and foreground/background pairing in both themes.
 
-**The Accent Has a Job Rule.** Use the accent for emphasis and state already present in the build, not as another decorative surface color.
+**The Readable State Rule.** Use explicit text and native or ARIA state alongside color; keep normal body-text pairings at least 4.5:1 in both themes.
 
 ## Typography
 
-**Display Font:** Archivo Variable, with sans-serif fallback.
-**Body Font:** Manrope Variable, with sans-serif fallback.
-**Label/Mono Font:** JetBrains Mono Variable, with monospace fallback, for technical metadata and code.
+**Display Font:** Figtree Variable, with sans-serif fallback.
+**Body Font:** Figtree Variable, with sans-serif fallback.
+**Label/Mono Font:** JetBrains Mono Variable, with monospace fallback, for code and numeric data.
 
-**Character:** Compressed heading rhythm and negative tracking give the editorial voice its weight; generous body leading keeps technical explanations calm. All three families are self-hosted through the layout's font imports. Sizes are observed roles, not an invented modular ratio.
+**Character:** A single variable grotesk connects the large, closely tracked identity with calm sentence-case reading. Both font families are self-hosted through the shared layout. The hierarchy is observed, not an imposed modular ratio.
 
 ### Hierarchy
-- **Display** (`display`): homepage heading; below the narrow breakpoint its fluid size becomes a fixed 46px.
-- **Page display** (`display-page`): work, about and search openings; a fixed 44px at the narrow breakpoint.
-- **Headline** (`headline`): section headings, reduced to 34px on narrow screens. The larger positioning statement separately uses `clamp(34px,4vw,52px)`.
-- **Title** (`title`): linked work titles, reduced to 28px on narrow screens. Figure-aside titles use 26px, then 24px, with -.025em tracking.
-- **Reading title** (`title-reading`): prose subheadings.
-- **Body** (`body`): base reading and controls. Work-row descriptions use 15px; explanatory aside copy uses 14px.
-- **Reading body** (`body-reading`): long-form content, constrained to 72ch; reduced to 16px at the reading breakpoint. Supporting prose elsewhere is constrained to 65ch.
-- **Label** (`label`): navigation and text actions; normal case, without invented uppercase tracking.
-- **Technical label** (`label-technical`): work subtitles and code-adjacent metadata. It is not a reusable decorative eyebrow style.
+- **Display** (`display`): home identity; becomes (68px) at the home compact breakpoint and (54px) at the narrow breakpoint. The adjacent statement uses (weight 500), fluid (32–48px) size and (1.14) leading, then (35px) on narrow screens.
+- **Reading display** (`display-reading`): research case opening. Story has a related local opening with `clamp(44px, 5.7vw, 72px)`, (weight 580), (1.06) leading and (-0.04em) tracking.
+- **Headline** (`headline`): shared section baseline. Story narrows the range to (30–40px, 1.16); case section headings use (28–38px, weight 550, 1.14). These adaptations do not change the font roles.
+- **Title** (`title`): shared subsection baseline. Open product-index titles use (23px, 1.25), then (21px) at compact widths and (24px) on narrow screens.
+- **Body** (`body`): shared base. Story prose uses (16px, 1.85); the case uses `body-reading`, reducing to (16px) at its smallest breakpoint. Home lead copy uses (17px, 1.8), then (15px, 1.75).
+- **Label / secondary label** (`label`, `label-secondary`): navigation, actions, source notes and context in normal case. Local control weights rise to (500–600); this is not an uppercase eyebrow style.
+- **Data** (`data`): case-table numerals; tabular figures align comparisons. The explorer history value uses (14px) monospace. General metadata remains Figtree.
 
-### Named Rules
-**The Three Voices Rule.** Archivo carries headings, Manrope carries reading and interaction, and JetBrains Mono carries technical information.
+**The One Reading Voice Rule.** Keep Figtree across headings, prose and interface; reserve JetBrains Mono for code and data rather than decorative technical labeling.
 
 ## Layout
 
-The shared container is centered, with a maximum outer width of 1360px and the fluid `content-gutter` on each side. Heading and section rules share its left edge. The spacing entries are extracted repeated dimensions, not a new scale requiring every local value to be a multiple.
+The shared centered container has an outer maximum width of (1296px), border-box sizing and `content-gutter` side padding; at (600px) and below the side padding is (24px). Rules and section headings share the same alignment. Spacing tokens describe repeated dimensions, not a requirement to round every local value onto a new scale.
 
-Wide work lists use three tracks (`1.25fr 1.25fr .6fr`) and the `content-gap`. At 900px and below, they use two tracks (`1.2fr 1fr`) and a 20px gap; trailing work metadata is hidden. At 620px and below, rows become single-column with a 15px gap and 24px block padding. Sections change from `section-block` to `section-block-mobile`.
+Open product indexes use three equal columns, then stack at (600px). Story rows pair a narrow heading/context column with broader prose (`0.8fr / 1.55fr`, column gap `reading-column`); they stack at (760px). Research case rows use `0.8fr / 1.8fr` and the same column gap, stacking at (850px). Most reading is constrained to (66–72ch), with shorter leads and explanatory notes handled locally. Keep context before its body when stacking.
 
-Explanatory figures use a broad plate beside a narrow explanatory column (`minmax(0,2.4fr) minmax(220px,1fr)`), a 30px gap, then a `1.9fr` / minimum-190px split and 22px gap at 900px. At 620px they stack, preserving reading order. Plate padding steps from 28px to 20px to 17px; its minimum height changes from 315px to 245px at the narrow breakpoint. These are the built figure's responsive values, not defaults for every container.
+The solid full-width masthead stays sticky. Its inner container uses (76px) desktop minimum height and tightens spacing at (1100px). Navigation wraps below the identity at (900px), then becomes an explicit Menu disclosure at (760px) with a (64px) identity row. The same six links keep their order and destinations. Search and appearance are separate utilities inside the phone disclosure. Without JavaScript the phone index is expanded and nonsticky. A classic head bootstrap reserves the collapsed enhanced shell while modules initialize, preventing the expanded index from shifting the reading content. The pending state is released on window load, so a failed module exposes the native index rather than hiding navigation permanently. Scroll padding uses the (77px), (125px) or (65px) header allowance plus (16px).
 
-Reading surfaces pair a 220px metadata rail with flexible prose and the `reading-gap`. At 760px and below, the rail moves above the prose and the gap becomes 34px; definition-list label/value pairs are grouped and arranged in an auto-fit grid with minimum 140px tracks and 18px / 24px gaps. Search content is constrained to 850px, with its input/action row stacking at 620px.
+Native product dialogs take Escape priority over a still-expanded background menu. The first Escape dismisses the modal and returns to its product trigger; a later Escape can close the menu. The homepage's existing closing invitation and Contact introduction explicitly support role conversations without claiming availability. Math styling belongs to the math-rendering component and loads only on pages that use it; visual tokens and typography are unchanged.
 
-Header navigation uses a 28px gap, then 18px at 900px. At 620px the header wraps and navigation takes its own full-width row; the native appearance selector stays beside the wordmark. The appearance label is visually hidden at 900px, but the selector retains its accessible name. Opening context stacks at the same breakpoint so the role and employer retain phrase-level wrapping. The primary work link sits in the opening, ahead of the figure.
-
-Archive reading rails extend the existing reading layout, without replacing its dimensions: career entries pair a 240px context rail with flexible prose and a 50px gap; projects and volunteering pair a 220px rail with prose and a 60px gap. Entry prose is capped at 76ch. At 760px and below these rows stack, with the context remaining before the body and its date, organization, location and engagement metadata wrapping together. Career rows use 26px / 34px block padding at that breakpoint; project rails retain their 34px / 40px block padding. Dates stay attached to their own entry rather than becoming a detached timeline or computed tenure total.
-
-Quotation rows use a 260px attribution rail, a 50px gap and a 72ch quotation measure; at 760px and below they stack with a 20px gap. Credential rows use a 1.6fr / 1fr split and a 35px gap, collapsing to one column with a 12px gap at 620px. These are archive-pattern dimensions, not replacements for the incumbent reading rail.
-
-The expanded shared header moves navigation to its own full-width row at 1100px, keeping the appearance control with the identity above it; existing smaller-screen rules still apply. In-page indexes and the secondary footer index wrap naturally rather than using a hidden menu. The footer index is capped at 440px with 12px / 24px gaps.
+The lifecycle is seven columns, four at (850px), then two at (600px) with the final step spanning both; its panel stacks at (600px). The explorer has control/result tracks (`1fr / 1.35fr`), stacking at (700px) with controls above results. Its internal padding reduces from (28–36px) to (24px 20px). Case facts and compact table layout adapt at (480px). These are component-specific max-width breakpoints, not a single universal device scale.
 
 ## Elevation & Depth
 
-The build has no box shadows. Depth comes from the plate tone, thin boundaries, typographic hierarchy and empty space. Selected focus controls invert ink and ground; hover places a tonal surface behind a work row rather than lifting it.
+Editorial surfaces remain flat: ground, surface, soft tones and quiet rules organize reading, while saturated feature ground anchors the lifecycle. The explicitly requested Material-inspired product dialog is the exception: a scrim and two soft offset shadows separate it from inert background content. Primary actions do not lift. Lifecycle changes remain immediate; explorer feedback uses (150ms ease-out). Native cross-document page-content fades use (180ms ease-out), leaving the header unanimated. Reduced motion disables native page transitions and returns smooth anchor scrolling to auto. Wheel and touch scrolling remain browser-controlled.
 
-### Named Rules
-**The Rule and Tone Rule.** Separate editorial material with hairline rules and semantic surface tones, preserving the flat monograph character.
+**The Rule and Tone Rule.** Separate and group with semantic tones, quiet borders and whitespace rather than lifting editorial content into floating cards.
 
 ## Shapes
 
-Square corners are explicit on buttons, search fields and the appearance selector. Plates and list rows remain rectangular; rules and borders are generally 1px. The figure's circles are meaningful nodes in its explanatory diagram, not a general pill or rounded-card vocabulary. Arrow and identity marks are inline SVG, not font glyph icons.
+Use `control` corners for primary actions, native selects and bounded explanatory surfaces; nested lifecycle buttons use `nested-control` corners. Open records stay unboxed. Native range geometry and native disclosure markers remain native, not replacements drawn to imitate them. Arrows, search, Menu and close use inline SVG; the outlined lowercase initials are an identity mark, not a glyph-icon system. Product dialogs and their footer action use the distinct `dialog` corner; the icon close control uses the circular corner. This is a user-requested modal exception, not a new global card shape.
 
 ## Components
 
-### Buttons
-Restrained functional controls, not large promotional blocks.
-- **Search action:** ink-filled, ground-colored text, square corners, `button-search` padding and a 1px ink border. No bespoke hover or active animation is defined in the source.
-- **Focus control:** transparent, ink text, 1px rule border, square corners, `button-focus` padding and a minimum 42px height. Hover changes the border to accent.
-- **Selected focus control:** ink fill and border with ground text; selection is represented by `aria-pressed` in the actual interactive component. Hover still changes the border to accent.
-- **Focus:** the shared visible outline is 2px accent with a 5px offset. No new transition or shadow is implied.
+### Actions
 
-### Inputs / Fields
-Native controls in the same mineral material.
-- **Search:** full-width field with a 1px rule border, ground background, ink text, square corners and `input-search` padding. Placeholder uses muted text; caret uses accent.
-- **Appearance:** native select with a 1px rule border, ground background, 12px type and `select-theme` padding. Options are System, Light and Dark.
-- **States:** shared keyboard outline; no custom error or disabled variants are established.
+Primary links use accent fill/inverse text, an accent border, `button-primary` padding, a (48px) minimum height, (14px, weight 550) type and inline SVG arrows. Hover uses `brightness(0.91)` without movement. Text actions are open inline links with a (44px) minimum height, (14px, weight 500) type and underline on hover. The explorer reset is a transparent, rule-bordered (44px) control; hover changes its border to accent and ground to soft over the local transition.
+
+Shared keyboard focus is an accent (2px) outline with (5px) offset; explorer controls use (4px) offset. Lifecycle controls override this with a white feature-ink (2px) outline and (3px) offset. Shared disabled buttons/inputs/selects use a not-allowed cursor and (0.65) opacity. No bespoke pressed-animation or field-error system is established.
+
+### Native Fields and Appearance
+
+Appearance is a native System / Light / Dark select, (44px) minimum height, (13px) type, muted border and ground fill. JavaScript applies the preference before paint, stores the override when storage is available and follows system changes when System is selected; CSS still follows system appearance without JavaScript.
+
+Explorer selects use `select-policy` padding, muted borders, ground fill, (46px) minimum height and (15px) type; hover changes the border to accent. The native range has (44px) minimum height and accent-color, with its label, visible value and explanatory note kept together. Do not invent a free-text prompt field for this interface.
 
 ### Navigation
-Light, text-only navigation in Manrope. Links inherit ink, hover to accent and underline the current page through `aria-current="page"`. Desktop alignment is right of the identity mark; narrow-screen links redistribute across a second row. The skip link appears on focus, inverting ink and ground.
 
-### Arrow Links
-Inline text actions have a 1px ink bottom rule, `link-arrow` padding, a 16px gap and an 18px inline SVG arrow. Hover changes text and the bottom rule to accent. Ordinary prose and source links retain underlines with a .25em underline offset.
+The text-led sticky masthead uses normal-case Figtree, six ordered familiar page labels and (44px) minimum-height links. The current page or ancestor is accent-colored and underlined through `aria-current="page"` or `location`; hover changes text to accent. Phone Menu is a native button with explicit expanded/controlled state, Escape dismissal and resize recovery. Breadcrumbs use an ordered list of ancestors and an unlinked current item. Scoped Work/About navigation stays within its section; local indexes identify in-page anchors. Search is a separate accessibly named SVG utility. The skip link remains above the sticky header. Footer primary links mirror the main order.
 
-### Work Rows
-An editorial list item, not a floating card. Full-row links carry the responsive grid, title, technical subtitle, explanatory body and optional trailing context. A 1px rule closes each row; hover changes the background to plate and the heading to accent, keeping description text ink. Keyboard focus uses the shared outline.
+### Open Records and Tonal Panels
 
-### Research Plate
-A broad explanatory figure with plate fill, rule border and responsive padding. Its SVG uses rule-colored connectors, ground-filled / ink-outlined nodes and accent-filled active nodes with inverse text. The circle diameter comes from the illustration, not a reusable shape token. Focus controls progressively appear when their script initializes; core figure and source-summary links remain readable without that enhancement.
+Product entries and story chapters are open records separated by quiet rules, with context in muted text and real contribution/source links. Do not inherit the unused first-draft feature-card or journey-control patterns still present in base CSS. Research and source panels share soft fill, a full rule border and functional corners. The lifecycle instead uses saturated feature ground, white primary text and a matching ground border, with a feature-rule separator below the controls. Padding adapts to content and viewport, rather than one card template governing every section.
 
-The node fill transition is `180ms ease-out`; there is no hover movement or entry choreography. Smooth anchor scrolling is disabled for reduced motion, and the reduced-motion media query disables animations and transitions. At 620px and below, figure labels use 38px SVG-space lettering with 82-unit-radius nodes, preserving at least 12px rendered labels at tested narrow widths. Plate headings stack at 12px. These are diagram-specific adaptations, not new global typography roles.
+### Lifecycle Selection
 
-### Archive Reading Rails and Grouped Dates
-Rule-separated entries keep context beside the work, not inside floating cards. The career variant uses `archive-career-row` padding and a top rule; project and volunteering variants use 34px / 40px block padding and the same top-rule material. Context is muted, with the career organization emphasized in ink; dates belong to the same context group. On narrow screens the group precedes the title and summary. Source notes explain provenance and preserve overlapping dates without inventing duration totals.
+Seven native buttons form a labeled group, not ARIA tabs, within the section-sized cobalt field. Unselected buttons are transparent with feature-muted text; hover gives a feature-ink border and text. The selected button uses feature-ink white fill, feature-ground cobalt text and `aria-pressed="true"`. The more-specific selected rule retains cobalt text on hover. Focus uses the local white outline described above. Output copy uses feature-muted, with its strong label in feature-ink; text selection is feature-ground on feature-ink. Selection updates the heading, description and output in a polite atomic live region; there is no animated panel slide. Controls appear only after initialization. Without JavaScript, the first account plus the remaining static accounts remain readable.
 
-### Native Archive Disclosures
-Progressive disclosure uses semantic `details` / `summary`, not a scripted accordion. The summary uses `archive-disclosure` padding, underlined text with a 4px offset, a pointer cursor and an accent-colored native marker. It retains native keyboard toggling and the shared focus outline. The open body has 14px top padding and generous reading leading. Initial openness is editorial: the first three career entries, the first research abstract and the first eligible volunteering entry open initially; project details and recommendation continuations start closed. Multiple disclosures can remain open, and full content remains in the document without JavaScript.
+### Policy Exploration
 
-### Publication Status and Sources
-Publication entries use a top rule, 38px / 44px block padding, a title and a wrapping metadata line with 9px / 22px gaps. Status is explicit text in accent with weight 650, alongside venue and date, not a badge shape or a color-only signal. Submission and published work remain distinct; the AAAI item must not imply acceptance. Summaries precede native abstract disclosures. Public-paper and profile-source links follow; when a public paper link is absent, show the absence as text rather than inventing a destination. Shared source-link groups wrap with 16px / 30px gaps.
+The explorer is surface-filled, rule-bordered and split into labeled controls and a decision/reason region. Native select/range input changes immediately update the signal and explicit action; Allow and Safety Escalation share accent, Block uses alert, and Terminate Session uses ink. The action is a polite atomic status associated with its reason. Reset restores the authored defaults. Controls stay hidden until initialized; without JavaScript the default example, explanation and source links remain. Synthetic-model labeling is product disclosure, not a decorative component title pattern.
 
-### Attributed Quotations
-The `quotation-row` has a bottom rule and the responsive attribution rail described in Layout. Keep the author's name, professional context, date and working relationship together, adjacent to the semantic `blockquote`. Preserve original paragraph wording; longer quotations reveal their continuation through a native disclosure after the first paragraph. A visible source link follows the quote, outside the blockquote. Attribution is not a decorative quotation mark or an anonymous testimonial card.
+### Product quick views
 
-### Credential Validity
-Credential rows keep title and issuer beside issue date, textual status and any public credential link. A bottom rule and 26px block padding separate records. Expired status uses `credential-expired` accent text and includes the supplied expiry date; the literal status carries meaning without color. Issued and expired are distinct dates, and historical credentials are not silently presented as current. Public links do not expose private credential identifiers.
+Explore enhances a real product-page link into a native modal dialog only for an unmodified primary click. Titles are plain headings, never arrows into the story. The dialog uses surface/ink roles, a full rule border, a (760px) maximum width, (24px) corners and `0 20px 64px rgb(5 15 31 / 28%), 0 6px 20px rgb(5 15 31 / 12%)` elevation; its scrim is `rgb(5 15 31 / 58%)`. A fixed header and footer frame the scrollable body. At (600px) and below it leaves (8px) viewport margins. Native modality plus edge focus handling contain keyboard focus; Escape, Close or an intentional backdrop click dismiss, restore focus and preserve the original scroll position. Open full page and no-JavaScript links retain ordinary navigation. The sidecar shows a static surface sample, not the application script.
 
-### Secondary Archive Navigation
-In-page section indexes are labeled navigation landmarks using `section-navigation` padding, top and bottom rules and wrapping links with 9px / 22px gaps (12px / 18px at 760px). They target entry anchors or related archive pages. The separate footer landmark is labeled “More to explore” and provides Projects, Community and Learning & credentials paths. Both remain plain text links with existing underline, accent-hover and keyboard-focus behavior; neither introduces tabs, pills or a new navigation identity.
+### Native Disclosures
+
+Case abstracts and explorer notes use semantic `details` / `summary`, retaining the native marker and keyboard toggle. The case variant has top/bottom rules, `native-disclosure` padding, (16px, weight 600) accent text and underline on hover. Explorer and archive variants use smaller local type/padding. Content remains in the document; no scripted exclusive accordion is required. The sidecar previews demonstrate real native controls and static selected/unselected samples, not a reimplementation of application scripts.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** switch all semantic color roles together and retain the explicit System / Light / Dark preference.
-- **Do** preserve the three font roles and self-hosted delivery.
-- **Do** use shared container alignment, responsive editorial rows and readable prose measures.
-- **Do** retain the accent keyboard outline and reduced-motion behavior.
-- **Do** use SVG for the existing identity, navigation arrows and explanatory diagram.
+- **Do** switch paired semantic roles together and retain System / Light / Dark appearance choices.
+- **Do** keep Figtree as the reading/interface voice and monospace for code or data.
+- **Do** align open records, quiet rules and bounded explanatory panels to the shared container.
+- **Do** preserve native controls, explicit state text, visible focus and reduced-motion behavior.
+- **Do** retain static reading and explanations when interactive enhancements are unavailable.
 
 ### Don't:
-- **Don't** replace the confirmed monograph with a generic card grid.
-- **Don't** add lifted shadow treatments to the flat rule-and-tone material.
+- **Don't** blend superseded warm monograph or field-guide styling into this cool research-letter system.
+- **Don't** turn every record into a floating card or add shadow-lift motion to the flat material.
+- **Don't** communicate a decision or current selection by color alone.
+- **Don't** treat an unused selector or one-off editorial composition as a reusable system component.

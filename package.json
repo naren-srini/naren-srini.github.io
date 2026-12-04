@@ -13,7 +13,8 @@
     "astro": "astro",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "mwg": "DISABLE_TELEMETRY=1 ENABLE_FILE_LOGGING=false modern-web-guidance"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.9",
@@ -21,8 +22,10 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.5",
     "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/figtree": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.12",
     "dayjs": "^1.11.23",
@@ -47,6 +50,7 @@
     "@typescript-eslint/parser": "^8.73.0",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^3.2.1",
+    "modern-web-guidance": "1.0.3",
     "pagefind": "^1.6.0",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "0.14.1",

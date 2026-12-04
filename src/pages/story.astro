@@ -1,0 +1,13 @@
+---
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import PersonalStory from "../components/PersonalStory.astro";
+---
+
+<PortfolioLayout
+  title="About — Naren Srini"
+  canonicalPath="/about/"
+  searchable={false}
+  description="The personal engineering journey of Naren Srini."
+>
+  <PersonalStory profileBase="/about/" />
+</PortfolioLayout>

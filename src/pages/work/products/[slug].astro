@@ -1,0 +1,21 @@
+---
+import PortfolioLayout from "../../../layouts/PortfolioLayout.astro";
+import ProductDetails from "../../../components/ProductDetails.astro";
+import { products } from "../../../data/product-practice";
+
+export function getStaticPaths() {
+  return products.map(product => ({
+    params: { slug: product.anchor },
+    props: { product },
+  }));
+}
+const { product } = Astro.props;
+---
+
+<PortfolioLayout
+  title={`${product.name} — Naren Srini`}
+  description={product.contribution}
+>
+  <ProductDetails product={product} />
+  <p class="product-detail-back"><a href="/work/">Back to Work</a></p>
+</PortfolioLayout>

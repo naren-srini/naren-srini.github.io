@@ -1,5 +1,6 @@
 ---
 import katex from "katex";
+import "katex/dist/katex.css";
 interface Props { text: string; }
 const { text } = Astro.props;
 const parts = text.split(/(\$[^$\n]+\$)/g);

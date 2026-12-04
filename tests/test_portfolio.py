@@ -39,18 +39,19 @@ class PortfolioTests(unittest.TestCase):
             expect(group.locator('dt')).to_have_count(1)
             expect(group.locator('dd')).to_have_count(1)
 
-    def test_mobile_figure_labels_keep_a_readable_rendered_size(self):
+    def test_mobile_lifecycle_labels_keep_a_readable_rendered_size(self):
         for width in [320, 390]:
             self.page.set_viewport_size({'width': width, 'height': 844})
             self.page.goto(BASE, wait_until='networkidle')
-            sizes = self.page.evaluate("Array.from(document.querySelectorAll('.practice-map text')).map(el => parseFloat(getComputedStyle(el).fontSize) * el.getScreenCTM().a)")
-            self.assertGreaterEqual(min(sizes), 12)
-            self.assertGreaterEqual(self.page.locator('.plate-heading').evaluate('el => parseFloat(getComputedStyle(el).fontSize)'), 12)
+            controls = self.page.locator('[data-lifecycle]')
+            expect(controls).to_have_count(7)
+            sizes = controls.evaluate_all("items => items.map(el => parseFloat(getComputedStyle(el).fontSize))")
+            self.assertGreaterEqual(min(sizes), 13)
 
     def test_primary_work_action_is_visible_in_the_mobile_opening(self):
         self.page.set_viewport_size({'width': 390, 'height': 844})
         self.page.goto(BASE, wait_until='networkidle')
-        action = self.page.get_by_role('link', name='Explore selected work', exact=True)
+        action = self.page.get_by_role('link', name='View my work', exact=True)
         bounds = action.bounding_box()
         self.assertLessEqual(bounds['y'] + bounds['height'], 844)
 
@@ -71,9 +72,9 @@ class PortfolioTests(unittest.TestCase):
         try:
             page = context.new_page()
             page.goto(BASE, wait_until='networkidle')
-            expect(page.get_by_role('heading', name='From exploratory AI to dependable systems.')).to_be_visible()
-            page.get_by_role('link', name='Explore selected work', exact=True).click()
-            expect(page.get_by_role('heading', name='Selected work', exact=True)).to_be_visible()
+            expect(page.get_by_role('heading', name='Naren Srini.', exact=True)).to_be_visible()
+            page.get_by_role('link', name='View my work', exact=True).click()
+            expect(page.get_by_role('heading', name='Work', exact=True)).to_be_visible()
             page.goto(BASE + '/work/evaluation-observability/', wait_until='networkidle')
             expect(page.get_by_role('heading', name='Evaluation & observability', exact=True).first).to_be_visible()
         finally:
@@ -108,7 +109,7 @@ class PortfolioTests(unittest.TestCase):
     def test_about_has_current_context_and_real_contact_links(self):
         response = self.page.goto(BASE + '/about/', wait_until='networkidle')
         self.assertEqual(response.status, 200)
-        expect(self.page.get_by_role('heading', name='My practice', exact=True)).to_be_visible()
+        expect(self.page.get_by_role('heading', name='I think about the whole product.', exact=True)).to_be_visible()
         expect(self.page.get_by_role('link', name='Connect on LinkedIn', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/')
         self.assertNotIn('Full Stack Developer | MERN Stack', self.page.locator('main').inner_text())
 
@@ -123,15 +124,15 @@ class PortfolioTests(unittest.TestCase):
                 self.assertIn(expected[slug], self.page.locator('main').inner_text())
         self.assertEqual(self.errors, [])
 
-    def test_practice_figure_changes_focus_with_keyboard(self):
+    def test_product_practice_changes_focus_with_keyboard(self):
         self.page.goto(BASE, wait_until='networkidle')
-        control = self.page.get_by_role('button', name='Evaluation and observability', exact=True)
+        control = self.page.get_by_role('button', name='Validate', exact=True)
         expect(control).to_be_visible()
         control.focus()
         self.page.keyboard.press('Enter')
         expect(control).to_have_attribute('aria-pressed', 'true')
-        expect(self.page.locator('#focus-title')).to_have_text('Evaluation & observability')
-        expect(self.page.get_by_role('link', name='Read this summary', exact=True)).to_have_attribute('href', '/work/evaluation-observability/')
+        expect(self.page.locator('#lifecycle-heading')).to_have_text('Review, evaluate, learn and iterate.')
+        expect(self.page.locator('#lifecycle-description')).to_contain_text('guardrails')
         self.assertEqual(self.errors, [])
 
     def test_theme_respects_system_and_persists_explicit_override(self):
@@ -154,9 +155,9 @@ class PortfolioTests(unittest.TestCase):
         response = self.page.goto(BASE, wait_until='networkidle')
         self.assertEqual(response.status, 200)
         expect(self.page.get_by_role('link', name='Naren Srini', exact=True).first).to_be_visible()
-        expect(self.page.get_by_role('heading', name='From exploratory AI to dependable systems.')).to_be_visible()
-        self.page.get_by_role('link', name='Explore selected work', exact=True).click()
-        expect(self.page.get_by_role('heading', name='Selected work', exact=True)).to_be_visible()
+        expect(self.page.get_by_role('heading', name='Naren Srini.', exact=True)).to_be_visible()
+        self.page.get_by_role('link', name='View my work', exact=True).click()
+        expect(self.page.get_by_role('heading', name='Work', exact=True)).to_be_visible()
         self.assertEqual(self.errors, [])
 
 if __name__ == '__main__':
