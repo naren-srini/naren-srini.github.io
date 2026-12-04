@@ -168,7 +168,8 @@ class ProductDialogTests(unittest.TestCase):
     def test_modified_and_middle_clicks_keep_the_dedicated_link_behavior(self):
         self.page.goto(BASE + "/work/")
         trigger = self.page.get_by_role("link", name="Explore VOICE Bot", exact=True)
-        for options in [{"modifiers": ["Meta"]}, {"button": "middle"}]:
+        # Use the platform's native new-tab modifier on both macOS and Linux CI.
+        for options in [{"modifiers": ["ControlOrMeta"]}, {"button": "middle"}]:
             with self.context.expect_page() as popup_info:
                 trigger.click(**options)
             popup = popup_info.value
