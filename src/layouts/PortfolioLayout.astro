@@ -1,0 +1,285 @@
+---
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/portfolio.css";
+import "../styles/profile.css";
+import "../styles/navigation.css";
+import { getNavigation, primaryNavigation } from "../data/navigation";
+interface Props {
+  title?: string;
+  description?: string;
+  searchable?: boolean;
+  canonicalPath?: string;
+}
+const {
+  title = "Naren Srini — Systems from zero to one",
+  description = "The personal engineering journey of Naren Srini: physical systems, industrial data, agentic AI and Responsible AI research.",
+  searchable = true,
+  canonicalPath,
+} = Astro.props;
+const canonical = new URL(
+  canonicalPath ?? Astro.url.pathname,
+  "https://naren-srini.github.io/"
+);
+const active = Astro.url.pathname;
+const navigation = getNavigation(active, title);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Native navigation must opt in before the incoming body is revealed. -->
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
+    <script is:inline>
+      (() => {
+        // Reserve the collapsed mobile shell before deferred modules arrive.
+        // If they fail, load releases the pending state and exposes native links.
+        document.documentElement.dataset.navigationPending = "true";
+        window.addEventListener(
+          "load",
+          () =>
+            document.documentElement.removeAttribute("data-navigation-pending"),
+          { once: true }
+        );
+        let preference = "system";
+        try {
+          const stored = localStorage.getItem("naren-portfolio-theme");
+          if (stored === "light" || stored === "dark") preference = stored;
+        } catch {}
+        document.documentElement.dataset.theme =
+          preference === "system"
+            ? matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : preference;
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:image"
+      content="https://naren-srini.github.io/social.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Narayanan Srinivasan",
+        alternateName: "Naren Srini",
+        url: "https://naren-srini.github.io/",
+        jobTitle: "Senior AI Research Engineer",
+        sameAs: [
+          "https://github.com/naren-srini",
+          "https://www.linkedin.com/in/snarayanan-dev/",
+        ],
+      })}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-pagefind-ignore>
+      <div class="header-inner wrap">
+        <a class="wordmark" href="/" aria-label="Naren Srini">
+          <span class="brand-mark" aria-hidden="true">ns</span><span
+            >Naren Srini</span
+          >
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          hidden
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"></path>
+          </svg><span>Menu</span>
+        </button>
+        <div class="header-navigation" id="site-navigation">
+          <nav
+            class="primary-navigation"
+            id="primary-navigation"
+            aria-label="Main navigation"
+          >
+            <ul>
+              {
+                primaryNavigation.map(link => (
+                  <li>
+                    <a
+                      href={link.href}
+                      aria-current={
+                        navigation.activeHref === link.href
+                          ? navigation.canonicalPath === link.href
+                            ? "page"
+                            : "location"
+                          : undefined
+                      }
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <div class="header-utilities">
+            <a
+              class="search-utility"
+              href="/search/"
+              aria-label="Search"
+              aria-current={active === "/search/" ? "page" : undefined}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="10.5"
+                  cy="10.5"
+                  r="6.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"></circle>
+                <path
+                  d="m15.5 15.5 4 4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"></path>
+              </svg><span class="search-utility-label">Search</span>
+            </a>
+            <div class="theme-field">
+              <label for="theme-choice">Appearance</label>
+              <select id="theme-choice" aria-label="Color theme">
+                <option value="system">System</option><option value="light"
+                  >Light</option
+                ><option value="dark">Dark</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main
+      id="main"
+      class="wrap"
+      data-pagefind-body={searchable ? true : undefined}
+      data-pagefind-ignore={!searchable ? true : undefined}
+    >
+      {
+        navigation.breadcrumbs.length > 0 && (
+          <div class="page-context" data-pagefind-ignore>
+            <nav class="breadcrumbs" aria-label="Breadcrumb">
+              <ol>
+                {navigation.breadcrumbs.map((crumb, index) => (
+                  <li>
+                    {index === navigation.breadcrumbs.length - 1 ? (
+                      <span aria-current="page">{crumb.label}</span>
+                    ) : (
+                      <a href={crumb.href}>{crumb.label}</a>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            {navigation.section && (
+              <nav
+                class="context-navigation"
+                aria-label={`${navigation.section} navigation`}
+              >
+                <ul>
+                  {navigation.sectionLinks.map(link => (
+                    <li>
+                      <a
+                        href={link.href}
+                        aria-current={
+                          navigation.canonicalPath === link.href
+                            ? "page"
+                            : undefined
+                        }
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
+        )
+      }
+      <slot />
+    </main>
+    <script>
+      import "../scripts/portfolio-theme";
+      import "../scripts/site-navigation";
+    </script>
+    <footer class="site-footer wrap" data-pagefind-ignore>
+      <div class="footer-top">
+        <div>
+          <a class="footer-name" href="/">Naren Srini.</a><p>
+            Researcher. Engineer. Systems builder.
+          </p>
+        </div>
+        <div class="footer-navigation">
+          <nav class="footer-index" aria-label="Footer navigation">
+            <ul>
+              {
+                primaryNavigation.map(link => (
+                  <li>
+                    <a href={link.href}>{link.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <nav class="footer-secondary" aria-label="Work and about archives">
+            <a href="/projects/">Project archive</a>
+            <a href="/community/">Community</a>
+            <a href="/credentials/">Learning & credentials</a>
+          </nav>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/naren-srini">GitHub</a>
+          <a href="https://www.linkedin.com/in/snarayanan-dev/">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>Greater Toronto Area, Canada</span><span
+          >Static by design. Built with Astro.</span
+        >
+      </div>
+    </footer>
+  </body>
+</html>

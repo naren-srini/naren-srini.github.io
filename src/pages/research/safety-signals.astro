@@ -1,0 +1,242 @@
+---
+import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
+import Arrow from "../../components/Arrow.astro";
+import InlineMath from "../../components/InlineMath.astro";
+import ResearchExplorer from "../../components/ResearchExplorer.astro";
+import archive from "../../data/portfolio-archive.json";
+import "../../styles/research-case.css";
+
+const publication = archive.publications[0];
+---
+
+<PortfolioLayout
+  title="From safety signals to product decisions — Naren Srini"
+  description="A Responsible AI research case: separating safety detection from product-owned decisions, calibrating boundary cases, and reading the reported evidence in context."
+>
+  <article class="rcase" aria-labelledby="case-title">
+    <header class="rcase-header">
+      <h1 id="case-title">From safety signals <br />to product decisions.</h1>
+      <p class="rcase-dek">
+        A safety detector can flag a concern. It cannot decide what every
+        product should do next. This research examines the layer between those
+        two jobs.
+      </p>
+      <dl class="rcase-facts" aria-label="Research submission details">
+        <div><dt>Status</dt><dd>{publication.status}</dd></div>
+        <div><dt>Submitted to</dt><dd>{publication.venue}</dd></div>
+        <div>
+          <dt>Date</dt><dd>
+            <time datetime="2026-09-18">{publication.date}</time>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="rcase-brief" aria-labelledby="short-version">
+      <h2 id="short-version">The short version.</h2>
+      <div class="rcase-copy">
+        <p>
+          Enterprise assistants have different scopes, escalation policies and
+          tolerances for risk. Treating every safety signal as an automatic
+          block collapses those differences into a single response.
+        </p>
+        <p>
+          The submitted work describes a configurable policy-decision layer
+          deployed in two financial-services assistants. It separates detection
+          from action, then calibrates one product’s policy against labeled
+          boundary cases. The engineering question is not only “Was something
+          detected?” but “What should this product do about it?”
+        </p>
+        <a class="rcase-link" href="#explore"
+          >Explore the distinction <Arrow /></a
+        >
+      </div>
+    </section>
+
+    <nav class="rcase-contents" aria-label="In this case study">
+      <a href="#approach">The approach</a>
+      <a href="#evidence">Method &amp; evidence</a>
+      <a href="#explore">Try the illustration</a>
+      <a href="#abstract">Original abstract</a>
+    </nav>
+
+    <section
+      class="rcase-section"
+      id="approach"
+      aria-labelledby="approach-title"
+    >
+      <div class="rcase-section-head">
+        <h2 id="approach-title">
+          Detection is a signal.<br />Action is a product decision.
+        </h2>
+        <p>
+          Safety providers supply signals. The product owns the response, using
+          its scope, escalation policy and risk tolerance as decision context.
+        </p>
+      </div>
+      <div class="rcase-reading">
+        <p>
+          In the reported approach, a separate policy layer evaluates safety
+          signals against configurable severity thresholds and aggregates prior
+          session violations. Those inputs map to four product-owned actions:
+        </p>
+        <dl class="rcase-actions">
+          <div><dt>Allow</dt><dd>Continue the interaction.</dd></div>
+          <div>
+            <dt>Safety Escalation</dt><dd>
+              Route the concern for safety review.
+            </dd>
+          </div>
+          <div><dt>Block</dt><dd>Stop the current request.</dd></div>
+          <div><dt>Terminate Session</dt><dd>End the session.</dd></div>
+        </dl>
+        <p>
+          This separation makes the policy itself inspectable: the decision can
+          be calibrated for a product rather than treated as an inseparable part
+          of the detector. It also makes session history an explicit input,
+          rather than judging each request in isolation.
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="rcase-section"
+      id="evidence"
+      aria-labelledby="evidence-title"
+    >
+      <div class="rcase-section-head">
+        <h2 id="evidence-title">
+          Calibrate where the<br />decision is difficult.
+        </h2>
+        <p>
+          The reported quantitative result concerns Product A’s Allow/Block
+          boundary—not an unrestricted sample of all assistant traffic.
+        </p>
+      </div>
+      <div class="rcase-reading">
+        <ol class="rcase-method">
+          <li>
+            <h3>Label the boundary cases.</h3>
+            <p>
+              The study uses 297 cross-functionally labeled prompts concentrated
+              near the Allow/Block boundary for Product A. This is a
+              deliberately focused policy-calibration population.
+            </p>
+          </li>
+          <li>
+            <h3>Search the policy configurations.</h3>
+            <p>
+              A deterministic cyclic coordinate ascent search evaluates 178
+              unique configurations. The selected configuration is compared with
+              the deployed pre-tuning policy.
+            </p>
+          </li>
+          <li>
+            <h3>Check the reported improvement.</h3>
+            <p>
+              The abstract reports five-fold cross-validation and paired testing
+              supporting stability within that boundary-prompt population. These
+              analyses are reported by the submission, not reproduced here.
+            </p>
+          </li>
+        </ol>
+        <div class="rcase-table-wrap">
+          <table class="rcase-table" aria-describedby="results-scope">
+            <caption>Reported Product A boundary-case results</caption>
+            <thead>
+              <tr
+                ><th scope="col">Metric</th><th scope="col"
+                  >Pre-tuning<br />baseline</th
+                ><th scope="col">Selected<br />configuration</th></tr
+              >
+            </thead>
+            <tbody>
+              <tr
+                ><th scope="row">Macro-F1</th><td>0.4150</td><td>0.8920</td></tr
+              >
+              <tr
+                ><th scope="row">Accuracy</th><td>0.6498</td><td>0.8923</td></tr
+              >
+            </tbody>
+          </table>
+        </div>
+        <p class="rcase-scope" id="results-scope">
+          <strong>Scope matters.</strong> These are reported results for Product A’s
+          boundary-case population, not general performance across products, users
+          or all prompts. The table describes selected policy tuning, not a benchmark
+          run on this website.
+        </p>
+        <p>
+          The abstract also describes comparisons with zero-shot Llama Guard~3
+          and HarmBench, alongside Product B feedback, diagnostics and load
+          testing. Those are complementary evidence about moderation, scope
+          refusals, cross-product diagnosis and operations—not a basis for
+          extending the table’s numbers to a second product.
+        </p>
+      </div>
+    </section>
+
+    <section class="rcase-explore" id="explore" aria-labelledby="explore-title">
+      <div class="rcase-explore-head">
+        <h2 id="explore-title">From signal to decision.</h2>
+        <p>
+          Try a boundary case in the illustration below, then change the policy
+          context. The selected signal stays the same; the product decision can
+          change. Next, try a disallowed request with prior session violations.
+        </p>
+        <p>
+          This is a synthetic teaching model of the separation—not the research
+          method, a real safety detector or an employer’s policy.
+        </p>
+      </div>
+      <ResearchExplorer id="policy-explorer" />
+    </section>
+
+    <section class="rcase-section" aria-labelledby="limits-title">
+      <div class="rcase-section-head">
+        <h2 id="limits-title">What this case<br />does—and doesn’t—show.</h2>
+      </div>
+      <div class="rcase-reading">
+        <p>
+          The useful engineering idea is the separation of safety detection from
+          configurable product action. The numerical evidence is narrower:
+          selected policy tuning on Product A’s boundary cases. Cross-validation
+          within that population is not evidence of generalization to every
+          product, risk context or future distribution.
+        </p>
+        <p>
+          The explorer illustrates the idea with authored synthetic rules. It
+          does not reproduce the search, prompts, thresholds or evaluation, and
+          its decisions are not research results. This case is based on the
+          public-profile abstract. A full paper PDF and implementation are not
+          linked here. The work is a submission, not an accepted paper.
+        </p>
+      </div>
+    </section>
+
+    <section class="rcase-source" aria-labelledby="research-title">
+      <h2 id="research-title">The research behind the case.</h2>
+      <p class="rcase-paper-title">{publication.title}</p>
+      <p class="rcase-source-note">
+        Methods and results are summarized from the public-profile abstract.
+        <a href={publication.source}>Source: LinkedIn</a>.
+      </p>
+      <details class="rcase-abstract" id="abstract">
+        <summary>Read the original abstract</summary>
+        <div class="rcase-abstract-text">
+          {
+            publication.paragraphs.map(paragraph => (
+              <p>
+                <InlineMath text={paragraph} />
+              </p>
+            ))
+          }
+        </div>
+      </details>
+    </section>
+
+    <nav class="rcase-next" aria-label="Research navigation">
+      <a class="rcase-link" href="/research/">Back to research <Arrow /></a>
+    </nav>
+  </article>
+</PortfolioLayout>

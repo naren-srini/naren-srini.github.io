@@ -1,0 +1,122 @@
+---
+import PersonalStory from "../components/PersonalStory.astro";
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import profile from "../data/profile.json";
+import experience from "../data/experience.json";
+const technologies = [...new Set(experience.flatMap(role => role.skills))];
+---
+
+<PortfolioLayout
+  title="About — Naren Srini"
+  description="My engineering journey, product-building practice, professional profile and education."
+>
+  <PersonalStory />
+  <section class="section" id="profile">
+    <h2>Professional profile</h2>
+    <p>
+      I’m {profile.fullName}. I build safe, scalable agentic systems and turn
+      exploratory AI research into production-ready systems.
+    </p>
+  </section>
+
+  <div class="reading-layout" id="story">
+    <aside class="reading-meta">
+      <dl>
+        <div><dt>Based in</dt><dd>{profile.location}</dd></div><div>
+          <dt>Current work</dt><dd>
+            {profile.role}<br />{profile.organization}
+          </dd>
+        </div><div><dt>Pronouns</dt><dd>{profile.pronouns}</dd></div>
+      </dl><a href={profile.source}>Current professional profile</a>
+    </aside>
+    <article class="prose">
+      {profile.about.map(p => <p>{p}</p>)}
+      <h2>What I work on</h2><ul>{profile.focus.map(p => <li>{p}</li>)}</ul>
+      <h2>A systems-oriented foundation</h2>{
+        profile.background.map(p => <p>{p}</p>)
+      }
+      <a class="arrow-link" href={profile.source}
+        >Connect on LinkedIn <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          ><path
+            d="M5 19 19 5M5 5h14v14"
+            stroke="currentColor"
+            stroke-width="1.5"></path></svg
+        ></a
+      >
+    </article>
+  </div>
+  <section class="section" id="education">
+    <div class="section-heading">
+      <h2>Education</h2><p>
+        Electrical, electronics and computer engineering—the foundation for my
+        systems perspective.
+      </p>
+    </div>
+    {
+      profile.education.map(item => (
+        <article class="education-entry" data-education>
+          <>
+            <div>
+              <>
+                <h3>{item.institution}</h3>
+                <p class="muted">{item.dates}</p>
+              </>
+            </div>
+            <div>
+              <p class="entry-intro">{item.degree}</p>
+              <p>Grade: {item.grade}</p>
+              <p>{item.description}</p>
+              {item.activities.length > 0 && (
+                <p>Activities and societies: {item.activities.join(" · ")}</p>
+              )}
+            </div>
+          </>
+        </article>
+      ))
+    }
+  </section>
+  <section class="section" id="skills">
+    <div class="section-heading">
+      <h2>Technical practice</h2><p>
+        Named skills and technologies from my profile and role descriptions—not
+        inferred proficiency ratings.
+      </p>
+    </div>
+    <h3 class="subsection-title">Top skills</h3><div
+      class="skill-list top-skills"
+    >
+      {profile.topSkills.map(skill => <span>{skill}</span>)}
+    </div>
+    <details class="entry-details">
+      <summary>Explore technologies across my career</summary><div
+        class="skill-list"
+      >
+        {technologies.map(skill => <span>{skill}</span>)}
+      </div>
+    </details>
+    <p class="source-note">
+      <a href="/experience/">See the work behind these skills</a>, including
+      role-specific tools and outcomes.
+    </p>
+  </section>
+  <section class="section" id="languages">
+    <div class="section-heading">
+      <h2>Languages & causes</h2><p>{profile.causes.join(" · ")}</p>
+    </div>
+    <dl class="language-list">
+      {
+        profile.languages.map(item => (
+          <div data-language>
+            <>
+              <dt>{item.name}</dt>
+              <dd>{item.proficiency}</dd>
+            </>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</PortfolioLayout>

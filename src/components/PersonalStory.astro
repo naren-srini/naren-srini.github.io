@@ -1,0 +1,272 @@
+---
+import Arrow from "../components/Arrow.astro";
+import profile from "../data/profile.json";
+import experience from "../data/experience.json";
+import { products } from "../data/product-practice";
+import "../styles/story.css";
+interface Props {
+  profileBase?: string;
+}
+const { profileBase = "" } = Astro.props;
+const experienceSource = experience[0].links[0].url;
+---
+
+<article class="story">
+  <header class="story-opening">
+    <h1>I think about <br />the whole product.</h1>
+    <p class="story-identity">
+      I’m {profile.name}, {profile.role} at {profile.organization}.
+    </p>
+    <p class="story-lead">
+      I didn’t begin with language models. I began with physical systems,
+      early-stage ideas and the work of making something useful. That still
+      shapes the questions I ask before I build.
+    </p>
+    <nav class="story-contents" aria-label="On this page">
+      <a href="#practice">How I work</a>
+      <a href="#products">Named contributions</a>
+      <a href="#path">How I got here</a>
+      {!profileBase && (
+        <>
+          <a href="#profile">Full profile</a>
+          <a href="#education">Education</a>
+        </>
+      )}
+    </nav>
+  </header>
+
+  <section
+    class="story-section"
+    id="practice"
+    aria-labelledby="story-practice-title"
+  >
+    <h2 id="story-practice-title">The customer comes before the model.</h2>
+    <div class="story-prose">
+      <p>
+        I start by understanding the customer, the domain and the business
+        request. Research and exploratory data analysis help me test what is
+        possible; conversations with stakeholders establish the baseline and the
+        outcome we actually want. Ideation comes from that shared understanding,
+        rather than from choosing a technique and looking for somewhere to use
+        it.
+      </p>
+      <p>
+        Product design, user experience, interface design and software
+        architecture are connected decisions for me. I build sandbox versions to
+        make those decisions tangible, then demonstrate, listen, review and
+        iterate. Presenting the idea—and making the case for why it deserves
+        investment—is part of the engineering work, not something that happens
+        after it.
+      </p>
+      <p>
+        My practice is research-led and forward-deployed in style: I stay close
+        to the problem while introducing new methods. But a research prototype
+        and a software handover have different obligations. I want evidence that
+        an idea works, then a product that can be deployed, observed, evaluated
+        and maintained. Scaling, Responsible AI guardrails and business outcomes
+        belong in that same picture.
+      </p>
+    </div>
+  </section>
+
+  <section
+    class="story-products"
+    id="products"
+    aria-labelledby="story-products-title"
+  >
+    <h2 id="story-products-title">
+      Three products. A concrete contribution record.
+    </h2>
+    <p class="story-section-intro">
+      These are named examples from my work at Manulife. My contribution account
+      sits beside its business context; it is not a claim that I worked alone.
+    </p>
+    <div class="story-product-list">
+      {
+        products.map(product => (
+          <article
+            class="story-product"
+            id={product.anchor}
+            data-product-contribution
+            aria-labelledby={`${product.anchor}-title`}
+          >
+            <div class="story-product-heading">
+              <h3 id={`${product.anchor}-title`}>{product.name}</h3>
+              <p class="story-product-context">{product.context}</p>
+            </div>
+            <div class="story-product-record">
+              <p data-product-contribution-text>{product.contribution}</p>
+              {product.anchor === "advisor-underwriting" && (
+                <p>
+                  The existing public launch reflection credits a
+                  cross-functional team; my core-architecture contribution sits
+                  within that collaborative delivery.
+                </p>
+              )}
+              <p class="story-source" data-product-source>
+                Source: first-person contribution summary.
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="story-source story-product-boundary">
+      These are first-person contribution summaries, not product-specific
+      metrics or architecture disclosures. The technologies below describe my
+      broader engineering roles.
+    </p>
+  </section>
+
+  <section class="story-path" id="path" aria-labelledby="story-path-title">
+    <h2 id="story-path-title">The path wasn’t a straight line into AI.</h2>
+    <p class="story-section-intro">
+      Different environments kept returning me to the same problem: how do the
+      parts become a useful, reliable whole?
+    </p>
+    <div class="story-chapters">
+      <section class="story-chapter" aria-labelledby="story-physical-title">
+        <header>
+          <h3 id="story-physical-title">Start with something real.</h3>
+          <p class="story-chapter-period">
+            2017–2018 · Manufacturing & early products
+          </p>
+        </header>
+        <div class="story-prose">
+          <p>
+            At Best Engineers Pumps, I trained under an electrical engineering
+            supervisor and encountered manufacturing, assembly, supply chains,
+            product testing, quality analysis and packaging. At Forge Innovation
+            &amp; Ventures, I helped student entrepreneurs turn ideas into
+            technically feasible products with practical use cases and business
+            potential. Android, IoT and a working hardware lab made feasibility
+            concrete. A product was already more than the code inside it.
+          </p>
+        </div>
+      </section>
+      <section class="story-chapter" aria-labelledby="story-customer-title">
+        <header>
+          <h3 id="story-customer-title">
+            Learn the business behind the interface.
+          </h3>
+          <p class="story-chapter-period">
+            2018–2019 · Business Setup Worldwide
+          </p>
+        </header>
+        <div class="story-prose">
+          <p>
+            At Business Setup Worldwide, frontend development involved Drupal
+            architecture, CRM business logic, client meetings and web-content
+            strategy. I worked on user web-experience analysis and internal
+            processes for content, tasks and data, and trained new joiners in
+            the business ecosystem and content work. Understanding
+            incorporation, investment and visa services mattered alongside
+            understanding the website. Later, my Walmart roles spanned
+            logistics, merchandising and e-commerce fulfillment—another view of
+            customer experience and operational work.
+          </p>
+        </div>
+      </section>
+      <section class="story-chapter" aria-labelledby="story-integration-title">
+        <header>
+          <h3 id="story-integration-title">
+            Make the systems talk to each other.
+          </h3>
+          <p class="story-chapter-period">
+            2021–2022 · CBS Inc., CBS Japan &amp; @Assist
+          </p>
+        </header>
+        <div class="story-prose">
+          <p>
+            My CBS Inc., CBS Japan and @Assist records overlap; they are not
+            consecutive stops. The detailed CBS Inc. and @Assist work connects
+            smart-city architecture, IoT and computer-vision data with working
+            applications. At CBS Inc., that included ingestion, exploratory
+            analysis and demonstrations to clients, stakeholders and product
+            managers. RabbitMQ, React and TypeScript appear in that engineering
+            record. Building the integration and explaining the proposed
+            solution were both part of turning prototypes into systems.
+          </p>
+        </div>
+      </section>
+      <section class="story-chapter" aria-labelledby="story-industrial-title">
+        <header>
+          <h3 id="story-industrial-title">
+            Work from the data to the decision.
+          </h3>
+          <p class="story-chapter-period">2022–2024 · AVO</p>
+        </header>
+        <div class="story-prose">
+          <p>
+            At AVO, I built an executive-facing RAG application with Qdrant and
+            worked on Python, PySpark and SQL data engineering for deep shaft
+            mining operations worldwide. Historical sensor data, XGBoost and
+            Prophet supported equipment-health prediction; Monte Carlo
+            simulations helped assess project risk. Retrieval, forecasting and
+            real-time pipelines were different tools for different decisions.
+            That range reinforced my interest in the surrounding data system,
+            not just the model delivering its final output.
+          </p>
+        </div>
+      </section>
+      <section class="story-chapter" aria-labelledby="story-research-title">
+        <header>
+          <h3 id="story-research-title">
+            Bring research into an operable product.
+          </h3>
+          <p class="story-chapter-period">2024–present · Manulife</p>
+        </header>
+        <div class="story-prose">
+          <p>
+            As an AI Engineer, I worked across agentic systems and evaluation of
+            grounding, reasoning and tool use, partnering with product,
+            engineering, actuarial and customer-experience teams. Since April
+            2026, my Senior AI Research Engineer role includes foundation-model
+            engineering: fine-tuning, distillation into efficient Small Language
+            Models, quantization and real-world measurement. My current
+            role-wide work also includes MLflow 3+, OpenTelemetry and DeepEval
+            for observability and evaluation. These describe my engineering
+            scope, not the implementation of each named product.
+          </p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section
+    class="story-section story-handover"
+    aria-labelledby="story-handover-title"
+  >
+    <h2 id="story-handover-title">A handover is part of the product.</h2>
+    <div class="story-prose">
+      <p>
+        I want the next AI engineer to inherit more than a successful
+        demonstration. Packaging and deployment matter, but so do the
+        architecture decisions, the process, and the context from stakeholder
+        interactions. I document those connections so another engineer has a
+        stable base to understand, maintain and extend. Research introduces
+        possibilities; the finished work should leave a team able to carry them
+        forward.
+      </p>
+      <a class="story-action" href="/research/safety-signals/"
+        >Explore the research <Arrow /></a
+      >
+    </div>
+  </section>
+
+  <aside class="story-sources" aria-labelledby="story-sources-title">
+    <h2 id="story-sources-title">Keep the full record in view.</h2>
+    <p>
+      This is a selective personal narrative, grounded in my supplied <a
+        href={experienceSource}>LinkedIn experience</a
+      > and my own account of the product lifecycle. The original biography, education
+      and complete career record remain available.
+    </p>
+    <p>
+      The full professional profile and education are available <a
+        href={`${profileBase}#profile`}>in my profile</a
+      >.
+    </p>
+  </aside>
+  <a class="story-action story-back" href="/work/">Back to work <Arrow /></a>
+</article>

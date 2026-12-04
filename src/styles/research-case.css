@@ -1,0 +1,412 @@
+@layer portfolio {
+  .rcase {
+    min-width: 0;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .rcase :is(h1, h2, h3, p, dl, dd) {
+    margin: 0;
+  }
+  .rcase :is(h1, h2, h3) {
+    font-family: var(--display);
+  }
+  .rcase :is(section, details) {
+    scroll-margin-top: 36px;
+  }
+  .rcase p {
+    max-width: 72ch;
+  }
+  .rcase p + p {
+    margin-top: 20px;
+  }
+  .rcase a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .rcase a:hover {
+    text-decoration-thickness: 2px;
+  }
+  .rcase :is(a, summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+    border-radius: 2px;
+  }
+  .rcase ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .rcase-header {
+    padding: clamp(44px, 7vw, 100px) 0 42px;
+  }
+  .rcase-header h1 {
+    max-width: 1050px;
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .rcase-dek {
+    max-width: 58ch !important;
+    margin-top: 28px !important;
+    color: var(--muted);
+    font-size: clamp(19px, 2vw, 23px);
+    line-height: 1.5;
+  }
+  .rcase-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 44px;
+    margin-top: 36px !important;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .rcase-facts dt {
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .rcase-facts dd {
+    font-weight: 600;
+  }
+  .rcase-facts div:first-child dd {
+    color: var(--accent);
+  }
+
+  .rcase-brief {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.8fr);
+    gap: 36px 64px;
+    padding: 38px 0 42px;
+    border-top: 1px solid var(--rule);
+  }
+  .rcase-brief h2 {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .rcase-copy {
+    min-width: 0;
+  }
+  .rcase-copy .rcase-link {
+    margin-top: 24px;
+  }
+  .rcase-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .rcase-link svg,
+  .rcase-next-story svg {
+    flex: 0 0 20px;
+  }
+  .rcase-contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 30px;
+    padding: 17px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .rcase-contents a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .rcase-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.8fr);
+    gap: 32px 64px;
+    padding: clamp(56px, 7vw, 90px) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rcase :is(.rcase-section h2, .rcase-explore h2, .rcase-source h2) {
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 550;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .rcase-section-head p {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .rcase-reading {
+    min-width: 0;
+  }
+  .rcase-actions {
+    margin: 30px 0 !important;
+    border-top: 1px solid var(--rule);
+  }
+  .rcase-actions > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 12px 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .rcase-actions dt {
+    font-weight: 650;
+  }
+  .rcase-actions dd {
+    color: var(--muted);
+  }
+  .rcase-method {
+    margin: 0 0 40px;
+    padding-left: 24px;
+  }
+  .rcase-method li {
+    padding-left: 10px;
+  }
+  .rcase-method li + li {
+    margin-top: 28px;
+  }
+  .rcase-method li::marker {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .rcase-method h3 {
+    margin-bottom: 9px;
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  .rcase-table-wrap {
+    width: 100%;
+  }
+  .rcase-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .rcase-table caption {
+    margin-bottom: 16px;
+    text-align: left;
+    font-size: 17px;
+    font-weight: 650;
+  }
+  .rcase-table :is(th, td) {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--rule);
+    text-align: right;
+    vertical-align: middle;
+  }
+  .rcase-table thead th {
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 550;
+  }
+  .rcase-table th:first-child {
+    width: 26%;
+    padding-left: 0;
+    text-align: left;
+  }
+  .rcase-table td {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+  }
+  .rcase-table td:last-child {
+    color: var(--accent);
+    font-weight: 600;
+    background: var(--soft);
+  }
+  .rcase-scope {
+    margin: 20px 0 28px !important;
+    padding: 18px 20px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .rcase-scope strong {
+    color: var(--ink);
+  }
+
+  .rcase-explore {
+    padding: clamp(56px, 7vw, 90px) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rcase-explore-head {
+    max-width: 760px;
+    margin-bottom: 32px;
+  }
+  .rcase-explore-head h2 {
+    margin-bottom: 24px;
+  }
+  .rcase-explore-head p + p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .rcase-source {
+    padding: clamp(56px, 7vw, 90px) 0 48px;
+  }
+  .rcase-paper-title {
+    max-width: 920px !important;
+    margin-top: 28px !important;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+  .rcase-source-note {
+    margin-top: 20px !important;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .rcase-source-note a {
+    white-space: nowrap;
+  }
+  .rcase-abstract {
+    margin-top: 30px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .rcase-abstract summary {
+    padding: 20px 4px;
+    cursor: pointer;
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .rcase-abstract summary::marker {
+    color: var(--accent);
+  }
+  .rcase-abstract summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .rcase-abstract-text {
+    max-width: 76ch;
+    padding: 4px 4px 28px;
+  }
+  .rcase-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 0 64px;
+  }
+  .rcase-next-story {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 48px;
+    font-size: 24px;
+    font-weight: 550;
+    letter-spacing: -0.02em;
+  }
+  .rcase-next > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+  }
+
+  @media (max-width: 850px) {
+    .rcase-section,
+    .rcase-brief {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .rcase-section-head {
+      max-width: 660px;
+    }
+    .rcase-section-head p {
+      max-width: 60ch;
+      margin-top: 18px;
+    }
+    .rcase-section h2 br {
+      display: none;
+    }
+    .rcase-next {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .rcase-facts {
+      gap: 20px 28px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .rcase {
+      font-size: 16px;
+    }
+    .rcase-header {
+      padding-top: 44px;
+    }
+    .rcase-header h1 br {
+      display: none;
+    }
+    .rcase-dek {
+      margin-top: 24px !important;
+      font-size: 19px;
+    }
+    .rcase-facts {
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 28px !important;
+    }
+    .rcase-facts > div {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 12px;
+    }
+    .rcase-contents {
+      gap: 2px 22px;
+    }
+    .rcase-contents a {
+      font-size: 13px;
+    }
+    .rcase-actions > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+    .rcase-table :is(th, td) {
+      padding: 14px 6px;
+    }
+    .rcase-table thead th {
+      font-size: 13px;
+      overflow-wrap: break-word;
+    }
+    .rcase-table :is(th[scope="row"], td) {
+      font-size: 13px;
+    }
+    .rcase-table th:first-child {
+      width: 25%;
+    }
+    .rcase-scope {
+      padding: 16px;
+    }
+    .rcase-method {
+      padding-left: 20px;
+    }
+    .rcase-method li {
+      padding-left: 4px;
+    }
+    .rcase-next > div {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+}

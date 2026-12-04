@@ -1,0 +1,10 @@
+---
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import archive from "../data/portfolio-archive.json";
+---
+<PortfolioLayout title="Project archive — Naren Srini" description="Ten engineering projects spanning cyberphysical security, 5G networks, adaptive signal processing, electric vehicles, renewable energy and embedded systems.">
+  <section class="page-opening"><h1 data-pagefind-meta="title">Project archive</h1><p>Before agentic AI, there were sensors, signals, power systems and connected infrastructure. These projects trace that engineering foundation.</p></section>
+  <nav class="section-nav" aria-label="Project index">{archive.projects.map(item => <a href={`#${item.id}`}>{item.title.split(":")[0]}</a>)}</nav>
+  <p class="source-note">Academic and early engineering projects, with the original scope and contributors preserved. These are not presented as recent AI deployments. <a href="/work/">Explore current AI work</a>.</p>
+  {archive.projects.map(item => <article data-project id={item.id} class="project-entry"><div class="project-context"><p>{item.dates}</p><p>Associated with {item.association}</p></div><div class="project-body"><h2>{item.title}</h2><p class="entry-intro">{item.summary}</p><details class="entry-details"><summary>Project scope and details</summary><div class="detail-body">{item.paragraphs.map(p => <p>{p}</p>)}{item.contributors.length > 0 && <p class="muted">Named contributors: {item.contributors.join(", ")}. Additional collaborators are not named where the supplied profile did not identify them.</p>}</div></details><div class="entry-links">{item.url && <a href={item.url}>View project report</a>}<a href={item.source}>LinkedIn project source</a></div></div></article>)}
+</PortfolioLayout>

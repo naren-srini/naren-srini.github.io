@@ -1,0 +1,8 @@
+---
+import katex from "katex";
+import "katex/dist/katex.css";
+interface Props { text: string; }
+const { text } = Astro.props;
+const parts = text.split(/(\$[^$\n]+\$)/g);
+---
+{parts.map(part => part.startsWith("$") && part.endsWith("$") ? <span set:html={katex.renderToString(part.slice(1, -1), { throwOnError: false, trust: false })} /> : part)}

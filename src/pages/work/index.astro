@@ -1,0 +1,68 @@
+---
+import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
+import ProductPreviews from "../../components/ProductPreviews.astro";
+import { work } from "../../data/work";
+---
+
+<PortfolioLayout
+  title="Work — Naren Srini"
+  description="Named AI products and engineering case studies from Naren Srini’s research-to-product practice."
+>
+  <section class="page-opening">
+    <h1>Work</h1>
+    <p>
+      AI products built for real business contexts, followed by engineering case
+      studies on the systems, evaluation and delivery work behind my practice.
+    </p>
+  </section>
+  <nav class="section-nav" aria-label="Work sections">
+    <a href="#products">Products</a><a href="#engineering-themes"
+      >Engineering themes</a
+    >
+  </nav>
+  <section
+    class="work-products"
+    id="products"
+    aria-labelledby="products-heading"
+  >
+    <h2 id="products-heading">Products</h2>
+    <ProductPreviews idPrefix="work" />
+  </section>
+  <section
+    class="work-engineering"
+    id="engineering-themes"
+    aria-labelledby="engineering-heading"
+  >
+    <h2 id="engineering-heading">Engineering themes</h2>
+    <p class="work-section-intro">
+      Cross-product perspectives on architecture, reliability and turning
+      research into useful systems. These case studies describe broader
+      engineering work, not additional product claims.
+    </p>
+    {
+      work.map(item => (
+        <a class="work-row" href={`/work/${item.slug}/`}>
+          <>
+            <div>
+              <>
+                <h3>{item.title}</h3>
+                <p class="work-subtitle">{item.subtitle}</p>
+              </>
+            </div>
+            <p>{item.description}</p>
+            <div class="work-meta">
+              {item.focus}
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+          </>
+        </a>
+      ))
+    }
+  </section>
+</PortfolioLayout>

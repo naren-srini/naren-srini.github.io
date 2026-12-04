@@ -1,0 +1,466 @@
+@layer portfolio {
+  .product-intro {
+    padding-block: 56px 44px;
+  }
+  .identity-line {
+    display: block;
+  }
+  .product-intro .role-line {
+    margin-top: 20px;
+    max-width: 76ch;
+    width: auto;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .product-intro h1 {
+    font-size: clamp(54px, 7vw, 92px);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+  }
+  .product-intro h1 span {
+    color: var(--accent);
+  }
+  .product-thesis {
+    font: 500 clamp(32px, 3.8vw, 48px)/1.14 var(--display);
+    letter-spacing: -0.035em;
+    margin-top: 32px;
+  }
+  .product-thesis > span {
+    color: var(--accent);
+  }
+  .product-intro-copy {
+    max-width: 67ch;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 24px;
+    color: var(--muted);
+  }
+  .intro-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    margin-top: 26px;
+  }
+  .product-work {
+    padding-block: 32px 18px;
+    border-top: 1px solid var(--rule);
+  }
+  .product-work .section-heading {
+    align-items: baseline;
+    margin-bottom: 26px;
+  }
+  .product-work .section-heading h2 {
+    font-size: 30px;
+  }
+  .product-index {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .product-index article {
+    display: flex;
+    flex-direction: column;
+    padding-block: 4px 26px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .product-index h3 {
+    font-size: 23px;
+    line-height: 1.25;
+    max-width: 24ch;
+  }
+  .product-index h3 a {
+    text-decoration: none;
+  }
+  .product-index h3 svg {
+    width: 20px;
+    margin-left: 8px;
+    vertical-align: middle;
+    transform: rotate(-40deg);
+  }
+  .product-index h3 a:hover {
+    text-decoration: underline;
+  }
+  .product-index p {
+    font-size: 14px;
+    margin-top: 16px;
+  }
+  .product-index .product-context {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 14px;
+  }
+  .product-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 13px;
+  }
+  .product-read svg {
+    width: 18px;
+  }
+  .lifecycle-section {
+    margin-top: 42px;
+    padding-block: 48px;
+    border-top: 1px solid var(--rule);
+  }
+  .lifecycle {
+    background: var(--feature-ground);
+    color: var(--feature-ink);
+    border: 1px solid var(--feature-ground);
+    border-radius: 6px;
+  }
+  .lifecycle ::selection {
+    background: var(--feature-ink);
+    color: var(--feature-ground);
+  }
+  .lifecycle-controls {
+    display: none;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    padding: 12px;
+    gap: 6px;
+    border-bottom: 1px solid var(--feature-rule);
+  }
+  [data-lifecycle-ready="true"] .lifecycle-controls {
+    display: grid;
+  }
+  .lifecycle-controls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 76px;
+    padding: 12px 6px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--feature-muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .lifecycle-controls button:hover {
+    border-color: var(--feature-ink);
+    color: var(--feature-ink);
+  }
+  .lifecycle-controls button[aria-pressed="true"] {
+    color: var(--feature-ground);
+    background: var(--feature-ink);
+    border-color: var(--feature-ink);
+  }
+  .lifecycle-controls button:focus-visible {
+    outline: 2px solid var(--feature-ink);
+    outline-offset: 3px;
+  }
+  .step-number {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .lifecycle-panel {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    padding: 36px;
+    min-height: 264px;
+  }
+  .lifecycle-panel h3 {
+    font-size: 30px;
+    max-width: 22ch;
+  }
+  .lifecycle-panel > div > p {
+    font-size: 16px;
+    max-width: 64ch;
+  }
+  .lifecycle-output {
+    margin-top: 22px;
+    color: var(--feature-muted);
+  }
+  .lifecycle-output strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--feature-ink);
+    margin-bottom: 6px;
+  }
+  .lifecycle-output span {
+    font-size: 14px;
+  }
+  .lifecycle-static {
+    padding: 0 36px 36px;
+  }
+  .lifecycle-static article {
+    margin-top: 26px;
+  }
+  .lifecycle-static h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+  }
+  .process-note {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 85ch;
+    margin-top: 18px;
+  }
+  .practice-section {
+    padding-block: 42px 64px;
+  }
+  .practice-list {
+    border-top: 1px solid var(--rule);
+  }
+  .practice-list article {
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    gap: 70px;
+    padding-block: 30px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .practice-list h3 {
+    font-size: 29px;
+  }
+  .practice-list p {
+    max-width: 67ch;
+    font-size: 16px;
+  }
+  .practice-list p + p {
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  .practice-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .practice-list svg {
+    width: 18px;
+  }
+  .research-letter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    padding: 42px 36px;
+    background: var(--soft);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+  .research-letter h2 {
+    font-size: clamp(34px, 4vw, 48px);
+  }
+  .research-letter > div > p {
+    margin-top: 22px;
+    font-size: 16px;
+    max-width: 58ch;
+  }
+  .research-letter .button {
+    margin-top: 26px;
+  }
+  .research-evidence {
+    align-self: center;
+  }
+  .research-evidence h3 {
+    font-size: 27px;
+  }
+  .research-evidence .research-status {
+    color: var(--accent);
+    font-size: 13px;
+  }
+  .research-evidence .source-note {
+    font-size: 13px;
+  }
+  .personal-bridge {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 80px;
+    padding-block: 76px;
+  }
+  .personal-bridge > div > p {
+    margin-top: 22px;
+    font-size: 16px;
+    max-width: 60ch;
+  }
+  .personal-bridge .text-action {
+    margin-top: 16px;
+  }
+  .personal-bridge figure {
+    align-self: center;
+    padding-block: 30px;
+    border-block: 1px solid var(--rule);
+  }
+  .personal-bridge blockquote {
+    margin: 0;
+    font: 450 26px/1.5 var(--display);
+    letter-spacing: -0.015em;
+  }
+  .personal-bridge figcaption {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    margin-top: 26px;
+  }
+  .personal-bridge figcaption span {
+    color: var(--muted);
+  }
+  .personal-bridge figcaption a {
+    margin-top: 14px;
+  }
+  @media (max-width: 850px) {
+    .identity-line {
+      gap: 28px;
+    }
+    .product-intro h1 {
+      font-size: 68px;
+    }
+    .product-index {
+      gap: 24px;
+    }
+    .product-index h3 {
+      font-size: 21px;
+    }
+    .lifecycle-controls {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .lifecycle-controls button {
+      flex-direction: row;
+      min-height: 48px;
+      gap: 8px;
+    }
+    .lifecycle-panel {
+      gap: 30px;
+      padding: 28px;
+    }
+    .practice-list article {
+      gap: 40px;
+    }
+    .research-letter {
+      gap: 35px;
+      padding: 30px;
+    }
+    .personal-bridge {
+      gap: 40px;
+    }
+  }
+  @media (max-width: 600px) {
+    .product-intro {
+      padding-block: 34px 32px;
+    }
+    .identity-line {
+      display: block;
+    }
+    .product-intro h1 {
+      font-size: 54px;
+    }
+    .product-thesis {
+      font-size: 35px;
+      margin-top: 26px;
+    }
+    .product-intro-copy {
+      font-size: 15px;
+      line-height: 1.75;
+      margin-top: 20px;
+    }
+    .intro-actions {
+      margin-top: 22px;
+      gap: 10px 24px;
+    }
+    .product-work {
+      padding-top: 28px;
+    }
+    .product-index {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .product-index article {
+      padding-bottom: 22px;
+    }
+    .product-index h3 {
+      font-size: 24px;
+      max-width: 28ch;
+    }
+    .product-index p {
+      margin-top: 12px;
+    }
+    .product-read {
+      margin-top: 0;
+      padding-top: 12px;
+    }
+    .lifecycle-section {
+      margin-top: 26px;
+      padding-block: 34px;
+    }
+    .lifecycle-controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 10px;
+    }
+    .lifecycle-controls button {
+      justify-content: start;
+      padding-inline: 12px;
+      font-size: 14px;
+    }
+    .lifecycle-controls button:last-child {
+      grid-column: 1/-1;
+    }
+    .lifecycle-panel {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 24px;
+      min-height: 0;
+    }
+    .lifecycle-panel h3 {
+      font-size: 29px;
+    }
+    .lifecycle-panel > div > p {
+      font-size: 15px;
+    }
+    .lifecycle-static {
+      padding-inline: 24px;
+    }
+    .practice-section {
+      padding-block: 24px 42px;
+    }
+    .practice-list article {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-block: 26px;
+    }
+    .practice-list h3 {
+      font-size: 27px;
+    }
+    .practice-list p {
+      font-size: 15px;
+    }
+    .research-letter {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      padding: 26px 22px;
+    }
+    .research-letter h2 {
+      font-size: 35px;
+    }
+    .research-letter > div > p {
+      font-size: 15px;
+      margin-top: 18px;
+    }
+    .research-evidence h3 {
+      font-size: 25px;
+    }
+    .personal-bridge {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-block: 48px;
+    }
+    .personal-bridge > div > p {
+      font-size: 15px;
+    }
+    .personal-bridge blockquote {
+      font-size: 25px;
+    }
+  }
+}

@@ -1,0 +1,109 @@
+---
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+---
+
+<PortfolioLayout
+  title="Contact — Naren Srini"
+  description="Connect with Naren Srini on LinkedIn or explore his public work on GitHub."
+>
+  <div class="contact-page">
+    <section class="page-opening">
+      <h1 data-pagefind-meta="title">Contact</h1>
+      <p>
+        To discuss a role in AI research and engineering, connect with me on
+        LinkedIn. Research questions and collaboration are welcome too.
+      </p>
+    </section>
+    <section class="contact-channels" aria-label="Public contact channels">
+      <div class="contact-channel">
+        <h2>
+          <a href="https://www.linkedin.com/in/snarayanan-dev/"
+            >LinkedIn <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              aria-hidden="true"
+              ><path
+                d="M5 19 19 5M5 5h14v14"
+                stroke="currentColor"
+                stroke-width="1.5"></path></svg
+            ></a
+          >
+        </h2>
+        <p>
+          For professional conversations, research and collaboration.<br /><span
+            >linkedin.com/in/snarayanan-dev</span
+          >
+        </p>
+      </div>
+      <div class="contact-channel">
+        <h2>
+          <a href="https://github.com/naren-srini"
+            >GitHub <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              aria-hidden="true"
+              ><path
+                d="M5 19 19 5M5 5h14v14"
+                stroke="currentColor"
+                stroke-width="1.5"></path></svg
+            ></a
+          >
+        </h2>
+        <p>
+          Public repositories and engineering projects.<br /><span
+            >github.com/naren-srini</span
+          >
+        </p>
+      </div>
+    </section>
+  </div>
+</PortfolioLayout>
+
+<style>
+  .contact-page {
+    padding-bottom: 72px;
+  }
+  .contact-page .page-opening > p {
+    max-width: 62ch;
+  }
+  .contact-channel {
+    display: grid;
+    grid-template-columns: 0.8fr 1.8fr;
+    gap: 20px 64px;
+    padding-block: 30px;
+    border-top: 1px solid var(--rule);
+  }
+  .contact-channel h2 {
+    font-size: 28px;
+  }
+  .contact-channel a {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    text-underline-offset: 6px;
+  }
+  .contact-channel p {
+    color: var(--ink);
+    margin: 0;
+  }
+  .contact-channel span {
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 600px) {
+    .contact-page {
+      padding-bottom: 48px;
+    }
+    .contact-channel {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-block: 24px;
+    }
+  }
+</style>
