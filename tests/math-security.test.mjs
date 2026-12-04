@@ -30,16 +30,33 @@ for (const [name, entry] of parents) {
     }
   });
 
-  test(`${name} rejects polluted inherited trust in an isolated process`, () => {
-    const renderer = createRequire(entry).resolve("katex");
-    const probe = fileURLToPath(new URL("./fixtures/katex-prototype-probe.cjs", import.meta.url));
-    const result = spawnSync(process.execPath, [probe, renderer], {
-      encoding: "utf8", timeout: 10000, maxBuffer: 128 * 1024,
+  for (const [label, condition] of [["CommonJS", "require"], ["production ESM", "import"]]) {
+    test(`${name} ${label} rejects polluted inherited trust in an isolated process`, () => {
+      const fromParent = createRequire(entry);
+      const manifestPath = fromParent.resolve("katex/package.json");
+      const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+      assert.equal(manifest.name, "katex");
+      assert.equal(manifest.version, "0.19.1");
+      // Resolve both artifacts from this parent's installed package exports,
+      // never from the root dependency or a guessed dist filename.
+      const exports = manifest.exports["."];
+      for (const mode of ["require", "import"]) {
+        assert.equal(typeof exports[mode].default, "string");
+        assert.match(exports[mode].default, /^\.\//);
+      }
+      assert.notEqual(exports.import.default, exports.require.default, "ESM must exercise a distinct artifact");
+      assert.equal(fromParent.resolve("katex"), resolve(dirname(manifestPath), exports.require.default));
+      const renderer = resolve(dirname(manifestPath), exports[condition].default);
+      assert.ok(existsSync(renderer), "The exported renderer artifact must be installed");
+      const probe = fileURLToPath(new URL("./fixtures/katex-prototype-probe.cjs", import.meta.url));
+      const result = spawnSync(process.execPath, [probe, renderer, condition], {
+        encoding: "utf8", timeout: 10000, maxBuffer: 128 * 1024,
+      });
+      assert.ifError(result.error);
+      assert.equal(result.status, 0, result.stderr);
+      assert.equal(result.stdout, `${condition}: inherited-trust-rejected; legitimate-math-preserved\n`);
     });
-    assert.ifError(result.error);
-    assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /inherited-trust-rejected; legitimate-math-preserved/);
-  });
+  }
 }
 
 test("Markdown malformed-math fallback is escaped while ordinary content survives", async () => {

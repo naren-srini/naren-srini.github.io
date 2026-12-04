@@ -47,10 +47,10 @@ jobs:
         run: pnpm lint
       - name: Run Node regression tests
         run: node --test tests/*.test.mjs
-      - name: Check standalone TypeScript
-        run: pnpm exec tsc --noEmit -p tsconfig.json
       - name: Build static site and search index
         run: pnpm build
+      - name: Check standalone TypeScript
+        run: pnpm exec tsc --noEmit -p tsconfig.json
       - name: Check generated internal links
         run: python3 scripts/check_internal_links.py
       - name: Prepare isolated browser-test environment
@@ -62,7 +62,7 @@ jobs:
         env:
           PORTFOLIO_URL: http://127.0.0.1:4325
         run: |
-          python3 -m http.server 4325 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/portfolio-server.log" 2>&1 &
+          pnpm preview --host 127.0.0.1 --port 4325 > "$RUNNER_TEMP/portfolio-server.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do
