@@ -6,8 +6,9 @@ import { products } from "../data/product-practice";
 import "../styles/story.css";
 interface Props {
   profileBase?: string;
+  showClosingLink?: boolean;
 }
-const { profileBase = "" } = Astro.props;
+const { profileBase = "", showClosingLink = true } = Astro.props;
 const experienceSource = experience[0].links[0].url;
 ---
 
@@ -15,7 +16,7 @@ const experienceSource = experience[0].links[0].url;
   <header class="story-opening">
     <h1>I think about <br />the whole product.</h1>
     <p class="story-identity">
-      I’m {profile.name}, {profile.role} at {profile.organization}.
+      I’m {profile.name}, a {profile.role} at {profile.organization}.
     </p>
     <p class="story-lead">
       I didn’t begin with language models. I began with physical systems,
@@ -26,12 +27,14 @@ const experienceSource = experience[0].links[0].url;
       <a href="#practice">How I work</a>
       <a href="#products">Named contributions</a>
       <a href="#path">How I got here</a>
-      {!profileBase && (
-        <>
-          <a href="#profile">Full profile</a>
-          <a href="#education">Education</a>
-        </>
-      )}
+      {
+        !profileBase && (
+          <>
+            <a href="#profile">Full profile</a>
+            <a href="#education">Education</a>
+          </>
+        )
+      }
     </nav>
   </header>
 
@@ -53,18 +56,17 @@ const experienceSource = experience[0].links[0].url;
       <p>
         Product design, user experience, interface design and software
         architecture are connected decisions for me. I build sandbox versions to
-        make those decisions tangible, then demonstrate, listen, review and
-        iterate. Presenting the idea—and making the case for why it deserves
-        investment—is part of the engineering work, not something that happens
-        after it.
+        make those decisions tangible, then demonstrate the work, listen to
+        feedback, review and iterate. Presenting the idea and making the case
+        for investment are part of the engineering work.
       </p>
       <p>
-        My practice is research-led and forward-deployed in style: I stay close
-        to the problem while introducing new methods. But a research prototype
-        and a software handover have different obligations. I want evidence that
-        an idea works, then a product that can be deployed, observed, evaluated
-        and maintained. Scaling, Responsible AI guardrails and business outcomes
-        belong in that same picture.
+        My practice is research-led and forward-deployed in approach: I stay
+        close to the problem while introducing new methods. But a research
+        prototype and a software handover have different obligations. I want
+        evidence that an idea works, then a product that can be deployed,
+        observed, evaluated and maintained. Scalability, Responsible AI
+        guardrails and business outcomes belong in that same picture.
       </p>
     </div>
   </section>
@@ -74,12 +76,10 @@ const experienceSource = experience[0].links[0].url;
     id="products"
     aria-labelledby="story-products-title"
   >
-    <h2 id="story-products-title">
-      Three products. A concrete contribution record.
-    </h2>
+    <h2 id="story-products-title">Products I've helped build.</h2>
     <p class="story-section-intro">
-      These are named examples from my work at Manulife. My contribution account
-      sits beside its business context; it is not a claim that I worked alone.
+      I've built AI products with teams across Manulife. These examples show my
+      contribution and the business setting for each.
     </p>
     <div class="story-product-list">
       {
@@ -98,31 +98,27 @@ const experienceSource = experience[0].links[0].url;
               <p data-product-contribution-text>{product.contribution}</p>
               {product.anchor === "advisor-underwriting" && (
                 <p>
-                  The existing public launch reflection credits a
-                  cross-functional team; my core-architecture contribution sits
-                  within that collaborative delivery.
+                  My contribution to the core architecture was part of a
+                  cross-functional team effort.
                 </p>
               )}
-              <p class="story-source" data-product-source>
-                Source: first-person contribution summary.
-              </p>
             </div>
           </article>
         ))
       }
     </div>
     <p class="story-source story-product-boundary">
-      These are first-person contribution summaries, not product-specific
-      metrics or architecture disclosures. The technologies below describe my
-      broader engineering roles.
+      These summaries focus on my contribution, not product-specific metrics or
+      architecture disclosures. The technologies below describe my broader
+      engineering roles.
     </p>
   </section>
 
   <section class="story-path" id="path" aria-labelledby="story-path-title">
     <h2 id="story-path-title">The path wasn’t a straight line into AI.</h2>
     <p class="story-section-intro">
-      Different environments kept returning me to the same problem: how do the
-      parts become a useful, reliable whole?
+      Across these environments, I kept returning to the same problem: making
+      the parts work together as a useful, reliable whole.
     </p>
     <div class="story-chapters">
       <section class="story-chapter" aria-labelledby="story-physical-title">
@@ -135,12 +131,13 @@ const experienceSource = experience[0].links[0].url;
         <div class="story-prose">
           <p>
             At Best Engineers Pumps, I trained under an electrical engineering
-            supervisor and encountered manufacturing, assembly, supply chains,
+            supervisor and learned about manufacturing, assembly, supply chains,
             product testing, quality analysis and packaging. At Forge Innovation
             &amp; Ventures, I helped student entrepreneurs turn ideas into
             technically feasible products with practical use cases and business
-            potential. Android, IoT and a working hardware lab made feasibility
-            concrete. A product was already more than the code inside it.
+            potential. Working with Android, IoT and a hardware lab helped me
+            test that feasibility. A product was already more than the code
+            inside it.
           </p>
         </div>
       </section>
@@ -157,9 +154,9 @@ const experienceSource = experience[0].links[0].url;
           <p>
             At Business Setup Worldwide, frontend development involved Drupal
             architecture, CRM business logic, client meetings and web-content
-            strategy. I worked on user web-experience analysis and internal
-            processes for content, tasks and data, and trained new joiners in
-            the business ecosystem and content work. Understanding
+            strategy. I analyzed users’ web experiences, worked on internal
+            processes for content, tasks and data, and trained new colleagues in
+            the business ecosystem and content workflows. Understanding
             incorporation, investment and visa services mattered alongside
             understanding the website. Later, my Walmart roles spanned
             logistics, merchandising and e-commerce fulfillment—another view of
@@ -178,14 +175,15 @@ const experienceSource = experience[0].links[0].url;
         </header>
         <div class="story-prose">
           <p>
-            My CBS Inc., CBS Japan and @Assist records overlap; they are not
-            consecutive stops. The detailed CBS Inc. and @Assist work connects
-            smart-city architecture, IoT and computer-vision data with working
-            applications. At CBS Inc., that included ingestion, exploratory
-            analysis and demonstrations to clients, stakeholders and product
-            managers. RabbitMQ, React and TypeScript appear in that engineering
-            record. Building the integration and explaining the proposed
-            solution were both part of turning prototypes into systems.
+            My roles at CBS Inc., CBS Japan and @Assist overlapped; they were
+            not consecutive stops. At CBS Inc. and @Assist, I worked on
+            smart-city architecture, connecting IoT and computer-vision data
+            with working applications. At CBS Inc., that included ingestion,
+            exploratory analysis and demonstrations to clients, stakeholders and
+            product managers. My engineering work across these roles included
+            RabbitMQ, React and TypeScript. Building the integration and
+            explaining the proposed solution were both part of turning
+            prototypes into systems.
           </p>
         </div>
       </section>
@@ -199,13 +197,13 @@ const experienceSource = experience[0].links[0].url;
         <div class="story-prose">
           <p>
             At AVO, I built an executive-facing RAG application with Qdrant and
-            worked on Python, PySpark and SQL data engineering for deep shaft
-            mining operations worldwide. Historical sensor data, XGBoost and
-            Prophet supported equipment-health prediction; Monte Carlo
-            simulations helped assess project risk. Retrieval, forecasting and
-            real-time pipelines were different tools for different decisions.
-            That range reinforced my interest in the surrounding data system,
-            not just the model delivering its final output.
+            worked on data engineering with Python, PySpark and SQL for
+            deep-shaft mining operations worldwide. Historical sensor data,
+            XGBoost and Prophet supported equipment-health prediction; Monte
+            Carlo simulations helped assess project risk. Retrieval, forecasting
+            and real-time pipelines were different tools for different
+            decisions. That range reinforced my interest in the surrounding data
+            system, not just the model delivering its final output.
           </p>
         </div>
       </section>
@@ -221,12 +219,13 @@ const experienceSource = experience[0].links[0].url;
             As an AI Engineer, I worked across agentic systems and evaluation of
             grounding, reasoning and tool use, partnering with product,
             engineering, actuarial and customer-experience teams. Since April
-            2026, my Senior AI Research Engineer role includes foundation-model
-            engineering: fine-tuning, distillation into efficient Small Language
-            Models, quantization and real-world measurement. My current
-            role-wide work also includes MLflow 3+, OpenTelemetry and DeepEval
-            for observability and evaluation. These describe my engineering
-            scope, not the implementation of each named product.
+            2026, my work as a Senior AI Research Engineer has included
+            foundation-model engineering: fine-tuning, distillation into
+            efficient small language models, quantization and real-world
+            measurement. I also use MLflow 3+, OpenTelemetry and DeepEval for
+            observability and evaluation in my current role. This describes my
+            broader engineering scope, not the implementation of each named
+            product.
           </p>
         </div>
       </section>
@@ -242,11 +241,11 @@ const experienceSource = experience[0].links[0].url;
       <p>
         I want the next AI engineer to inherit more than a successful
         demonstration. Packaging and deployment matter, but so do the
-        architecture decisions, the process, and the context from stakeholder
-        interactions. I document those connections so another engineer has a
-        stable base to understand, maintain and extend. Research introduces
-        possibilities; the finished work should leave a team able to carry them
-        forward.
+        architecture decisions, the process and the context from stakeholder
+        interactions. I document those connections so another engineer can
+        understand, maintain and extend the product from a stable base. Research
+        introduces possibilities; the finished work should leave a team able to
+        carry them forward.
       </p>
       <a class="story-action" href="/research/safety-signals/"
         >Explore the research <Arrow /></a
@@ -255,18 +254,24 @@ const experienceSource = experience[0].links[0].url;
   </section>
 
   <aside class="story-sources" aria-labelledby="story-sources-title">
-    <h2 id="story-sources-title">Keep the full record in view.</h2>
+    <h2 id="story-sources-title">More about my background.</h2>
     <p>
-      This is a selective personal narrative, grounded in my supplied <a
-        href={experienceSource}>LinkedIn experience</a
-      > and my own account of the product lifecycle. The original biography, education
-      and complete career record remain available.
+      Explore my <a href="/experience/">career record</a> for responsibilities, dates
+      and role-specific outcomes. For an external record, see <a
+        href={experienceSource}>Professional experience</a
+      >.
     </p>
     <p>
-      The full professional profile and education are available <a
+      My full professional background and education are available <a
         href={`${profileBase}#profile`}>in my profile</a
       >.
     </p>
   </aside>
-  <a class="story-action story-back" href="/work/">Back to work <Arrow /></a>
+  {
+    showClosingLink && (
+      <a class="story-action story-back" href="/work/">
+        Back to work <Arrow />
+      </a>
+    )
+  }
 </article>

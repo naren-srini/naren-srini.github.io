@@ -1,4 +1,5 @@
 import { DEFAULT_INPUT, evaluatePolicy } from "../lib/research-policy.mjs";
+import { acknowledgeUpdate } from "./interaction-motion";
 
 function initializeResearchExplorers() {
   document
@@ -21,6 +22,9 @@ function initializeResearchExplorers() {
       const signal = root.querySelector<HTMLElement>("[data-lab-signal]");
       const reason = root.querySelector<HTMLElement>("[data-lab-reason]");
       const staticNote = root.querySelector<HTMLElement>("[data-lab-static]");
+      const resultPanel = root.querySelector<HTMLElement>(
+        ".research-explorer__result"
+      );
       if (
         !form ||
         !scenario ||
@@ -40,23 +44,35 @@ function initializeResearchExplorers() {
         "Terminate Session": "terminate",
       };
 
+      let previousResult = "";
       const render = () => {
         const result = evaluatePolicy({
           scenario: scenario.value,
           context: context.value,
           history: history.value,
         });
+        const nextResult = JSON.stringify([
+          result.action,
+          result.signal,
+          result.reason,
+        ]);
+        const changed = nextResult !== previousResult;
         // Text-only rendering: no input reaches HTML, storage or a network API.
-        reason.textContent = result.reason;
-        signal.textContent = result.signal;
-        action.dataset.decision = decisionStyles[result.action];
+        // Native selects emit input and change; don't replay the same result.
+        if (changed) {
+          reason.textContent = result.reason;
+          signal.textContent = result.signal;
+          action.dataset.decision = decisionStyles[result.action];
+          action.textContent = result.action;
+        }
         if (result.valid && result.input) {
           history.value = String(result.input.history);
           historyLabel.textContent = String(result.input.history);
         } else {
           historyLabel.textContent = "—";
         }
-        action.textContent = result.action;
+        if (changed && previousResult) acknowledgeUpdate(resultPanel);
+        previousResult = nextResult;
       };
 
       const reset = () => {

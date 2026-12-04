@@ -2,7 +2,7 @@ services:
   app:
     image: ghcr.io/pnpm/pnpm:11.3.0
     ports:
-      - 4321:4321
+      - "127.0.0.1:4321:4321"
     working_dir: /app
     command: >
       bash -c "

@@ -28,8 +28,10 @@ User supplied full About, Education, top skills, languages and causes plus five 
 
 ## Product Principles
 - Prioritize inspectable engineering reasoning over title lists or tool badges.
+- Keep the hiring-leader pitch consistent: lead with what Naren delivers and how, then named AI-product and research evidence; earlier career and academic work support that story. Match each link's promise to the depth of its destination and keep a clear path to a role conversation. See docs/hiring-leader-content-flow.md and docs/delivery-experience-revamp.md.
 - Clearly distinguish public experience, original educational demonstrations, research and production outcomes.
 - Credit teams; avoid unsupported claims and stale metrics.
+- Write public copy in Naren's own voice, without platform-branded source or import/export labels. Keep meaningful professional-profile, collaborator and credential links; preserve internal provenance, original recommendation wording and factual research/metric boundaries.
 - Use progressive enhancement: core content remains available without JavaScript.
 - Keep navigation conventional: Home, Work, Research, Experience, About and Contact. Work owns products and the project archive; Experience is a distinct chronological record; About consolidates the personal story and original profile. Use stable global navigation, explicit local indexes and ancestry breadcrumbs rather than ambiguous cross-page jumps. See docs/navigation-revision.md.
 - Personal identity leads the homepage; employer/role/location are secondary context. Project Explore actions open user-requested Material-inspired quick views with normal detail-page fallbacks. Native page fades and smooth anchor scrolling respect reduced motion and do not intercept wheel/touch input.

@@ -7,20 +7,20 @@
   }
   .story h1 {
     max-width: 20ch;
-    font-size: clamp(44px, 5.7vw, 72px);
+    font-size: clamp(2.75rem, 5.7vw, 4.5rem);
     font-weight: 580;
     line-height: 1.06;
     letter-spacing: -0.04em;
   }
   .story-identity {
     margin-top: 26px;
-    font-size: 16px;
+    font-size: 1rem;
     color: var(--muted);
   }
   .story-lead {
     max-width: 66ch;
     margin-top: 28px;
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.8;
   }
   .story-contents {
@@ -34,15 +34,15 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .story h2 {
-    font-size: clamp(30px, 3.2vw, 40px);
+    font-size: clamp(1.875rem, 3.2vw, 2.5rem);
     line-height: 1.16;
     max-width: 25ch;
   }
   .story h3 {
-    font-size: clamp(23px, 2.2vw, 28px);
+    font-size: clamp(1.4375rem, 2.2vw, 1.75rem);
     line-height: 1.22;
     letter-spacing: -0.025em;
   }
@@ -55,7 +55,7 @@
   }
   .story-prose {
     max-width: 72ch;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.85;
   }
   .story-prose p + p {
@@ -68,7 +68,7 @@
   .story-section-intro {
     max-width: 69ch;
     margin-top: 22px;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.8;
     color: var(--muted);
   }
@@ -88,21 +88,21 @@
   }
   .story-product-context,
   .story-chapter-period {
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.7;
     color: var(--muted);
     margin-top: 12px;
   }
   .story-product-record {
     max-width: 72ch;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.8;
   }
   .story-product-record p + p {
     margin-top: 16px;
   }
   .story-source {
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.75;
     color: var(--muted);
   }
@@ -138,7 +138,7 @@
     gap: 18px;
     align-items: center;
     min-height: 48px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     font-weight: 550;
   }
   .story-handover .story-action {
@@ -155,12 +155,12 @@
   }
   .story-sources h2 {
     max-width: none;
-    font-size: clamp(25px, 2.7vw, 32px);
+    font-size: clamp(1.5625rem, 2.7vw, 2rem);
   }
   .story-sources p {
     max-width: 74ch;
     margin-top: 18px;
-    font-size: 16px;
+    font-size: 1rem;
   }
   .story-sources nav {
     display: flex;

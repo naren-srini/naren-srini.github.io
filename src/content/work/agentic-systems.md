@@ -8,17 +8,17 @@ At Manulife, I design reasoning-centric agents that combine tools, memory, plann
 
 ## Connecting agents to real workflows
 
-In my AI Engineer role, I designed and deployed production-grade agentic AI systems using multi-step reasoning, long-term memory and retrieval-augmented generation (RAG). My LinkedIn experience reports a **20% improvement in automation accuracy** for this work.
+In my AI Engineer role, I designed and deployed production-grade agentic AI systems using multi-step reasoning, long-term memory and retrieval-augmented generation (RAG). This work had a reported **20% improvement in automation accuracy**.
 
-I also built and integrated AI agents with enterprise CRM, financial planning tools, onboarding systems and data platforms, **reducing manual operational effort by over 10%**. These outcomes belong to the AI Engineer role at Manulife, September 2024–April 2026; they are not general benchmarks for agent frameworks.
+I also built AI agents and integrated them with enterprise CRM, financial planning tools, onboarding systems and data platforms, **reducing manual operational effort by over 10%**. These outcomes belong to the AI Engineer role at Manulife, September 2024–April 2026; they are not general benchmarks for agent frameworks.
 
 ## From prototype to advisor-facing production
 
 As part of Applied AI Research, I contributed to the core architecture of the **Manulife Advisor AI Assistant**, alongside a cross-functional team. The Assistant gives advisors 24/7 access to underwriting guidance through natural-language questions.
 
-The work reinforced a practical lesson: the language model is only one part of a production GenAI system. Answer quality, grounding in trusted domain knowledge, observability, reliability, risk management and Responsible AI all serve the real user need.
+The work reinforced a practical lesson: the language model is only one part of a production GenAI system. Answer quality, grounding in trusted domain knowledge, observability, reliability, risk management and Responsible AI all need to serve the user.
 
-[Read my launch reflection on LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7517003354263179264/).
+[Read my launch reflection](https://www.linkedin.com/feed/update/urn:li:activity:7517003354263179264/).
 
 ## Architecture and engineering enablement
 
@@ -29,4 +29,4 @@ The work reinforced a practical lesson: the language model is only one part of a
 
 [View the full role descriptions and context](/experience/#manulife-ai-engineer).
 
-*Source: my LinkedIn experience and launch post. Figures are profile-reported outcomes; no proprietary prompts, internal diagrams or customer data are disclosed.*
+*Figures are reported outcomes for my AI Engineer role, not independent benchmarks. Proprietary prompts, internal diagrams and customer data are not included.*

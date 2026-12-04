@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "26.14.0"
+
+# These response headers apply to Netlify only, not GitHub Pages or nginx.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"

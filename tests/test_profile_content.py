@@ -81,7 +81,10 @@ class ProfileContentTests(unittest.TestCase):
         expect(self.page.locator('[data-project]')).to_have_count(10)
         first = self.page.locator('[data-project]').first
         first.locator('summary').click()
-        expect(first.get_by_text('Keywords—', exact=False)).to_be_visible()
+        keywords = first.get_by_text('Keywords:', exact=False)
+        expect(keywords).to_be_visible()
+        for keyword in ['Internet of Things (IoT)', 'Threat modeling', 'Cryptographic Standards for IoT']:
+            expect(keywords).to_contain_text(keyword)
         text = self.page.locator('main').text_content()
         for fragment in ['5G VANET', 'Harmful Algae Bloom', 'Arduino', 'ATmega8', 'LabVIEW', 'AICTE', 'Associated with', 'Sanjay', 'Vighnesh']:
             self.assertIn(fragment, text)
@@ -101,11 +104,27 @@ class ProfileContentTests(unittest.TestCase):
 
     def test_home_features_specific_research_and_engineering_evidence(self):
         self.page.goto(BASE, wait_until='networkidle')
-        text = self.page.locator('main').text_content()
-        for fragment in ['Small Language Models', 'Responsible AI', 'Safety signals. Product decisions.', '297', '0.415', '0.892', 'Submission', 'AI4Good']:
+        text = ' '.join(self.page.locator('main').inner_text().split())
+        for fragment in ['Responsible AI', 'Safety signals. Product decisions.', '297', '0.415', '0.892', 'Submission', 'AI4Good']:
             self.assertIn(fragment, text)
-        expect(self.page.get_by_role('link', name='Explore the research', exact=True)).to_have_attribute('href', '/research/safety-signals/')
+        stages = self.page.locator('[data-delivery-stage]')
+        expect(stages).to_have_count(7)
+        for stage in stages.all():
+            expect(stage.locator('h3')).to_be_visible()
+            self.assertTrue(stage.locator('.delivery-chapter__description').inner_text().strip())
+            self.assertTrue(stage.locator('.delivery-chapter__output span').inner_text().strip())
+        self.assertTrue(stages.evaluate_all("items => items.every(stage => Boolean(stage.compareDocumentPosition(document.getElementById('selected-work')) & Node.DOCUMENT_POSITION_FOLLOWING))"))
+        research = self.page.get_by_role('link', name='Explore the research', exact=True)
+        expect(research).to_have_attribute('href', '/research/safety-signals/')
         self.assertNotIn('not unsupported impact claims', text)
+        # SLM detail belongs to the linked role, not a second Home practice essay.
+        experience = self.page.get_by_role('link', name='Manulife research experience', exact=True)
+        expect(experience).to_have_attribute('href', '/experience/#manulife-senior-ai-research-engineer')
+        experience.click()
+        self.page.wait_for_url('**/experience/#manulife-senior-ai-research-engineer')
+        role = self.page.locator('[data-role-id="manulife-senior-ai-research-engineer"]')
+        expect(role).to_contain_text('Small Language Models (SLMs)')
+        expect(role.get_by_text('Perform foundation-model engineering', exact=False)).to_be_visible()
 
     def test_credentials_preserve_completion_expiry_courses_and_award(self):
         response = self.page.goto(BASE + '/credentials/', wait_until='networkidle')
@@ -120,7 +139,7 @@ class ProfileContentTests(unittest.TestCase):
     def test_about_preserves_biography_education_languages_and_top_skills(self):
         self.page.goto(BASE + '/about/', wait_until='networkidle')
         text = self.page.locator('main').text_content()
-        for fragment in ['I didn’t begin my career in Generative AI.', 'Small Language Models', 'Subject Matter Expert', 'pilot', 'electrical, electronics, and computer engineering', 'Master of Engineering', '3.7', 'First Class', 'Department Second Rank Holder', 'Data Engineering', 'Kannada', 'Full professional proficiency', 'Science and Technology']:
+        for fragment in ['I didn’t begin my career in Generative AI.', 'Small Language Models', 'subject matter expert', 'pilot', 'electrical, electronics, and computer engineering', 'Master of Engineering', '3.7', 'First Class', 'Department Second Rank Holder', 'Data Engineering', 'Kannada', 'Full professional proficiency', 'Science and Technology']:
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, text)
         expect(self.page.locator('[data-education]')).to_have_count(2)
@@ -140,7 +159,7 @@ class ProfileContentTests(unittest.TestCase):
         self.assertIn('80%', avo.text_content())
         self.assertIn('$2 million', avo.text_content())
         self.assertIn('10%', avo.text_content())
-        expect(self.page.get_by_role('link', name='LinkedIn experience', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/details/experience/')
+        expect(self.page.get_by_role('link', name='Professional experience', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/details/experience/')
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

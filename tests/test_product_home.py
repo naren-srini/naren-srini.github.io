@@ -40,17 +40,19 @@ class ProductHomeTests(unittest.TestCase):
         expect(self.page.locator('#search-results').get_by_role('link',name='VOICE Bot',exact=True)).to_have_attribute('href','/work/products/voice-bot/')
         self.assertEqual(self.errors,[])
 
-    def test_lifecycle_exploration_is_keyboard_operable_and_updates_evidence(self):
+    def test_delivery_index_is_native_keyboard_navigation_with_complete_evidence(self):
         self.page.goto(BASE,wait_until='networkidle')
-        expect(self.page.locator('#lifecycle-heading')).to_have_text('Understand the problem before proposing a model.')
-        self.page.get_by_role('button',name='Handover',exact=True).focus()
+        expect(self.page.locator('[data-delivery-stage]')).to_have_count(7)
+        link=self.page.get_by_role('navigation',name='Delivery stages').get_by_role('link',name='Handover',exact=True)
+        link.focus()
         self.page.keyboard.press('Enter')
-        expect(self.page.get_by_role('button',name='Handover',exact=True)).to_have_attribute('aria-pressed','true')
-        expect(self.page.locator('#lifecycle-heading')).to_have_text('Leave a product the next team can own.')
-        expect(self.page.locator('#lifecycle-description')).to_contain_text('document architecture')
-        self.page.get_by_role('button',name='Research',exact=True).click()
-        expect(self.page.locator('#lifecycle-heading')).to_have_text('Explore possibilities, then build evidence.')
-        expect(self.page.locator('[data-lifecycle][aria-pressed="true"]')).to_have_count(1)
+        self.page.wait_for_url('**/#delivery-handover')
+        expect(link).to_have_attribute('aria-current','step')
+        expect(self.page.locator('#delivery-handover')).to_contain_text('document architecture')
+        expect(self.page.locator('#delivery-handover')).to_contain_text('A product package with clear ownership')
+        self.page.get_by_role('navigation',name='Delivery stages').get_by_role('link',name='Research',exact=True).click()
+        expect(self.page.locator('#delivery-research')).to_contain_text('Explore possibilities, then build evidence.')
+        expect(self.page.locator('[data-delivery-link][aria-current="step"]')).to_have_count(1)
         self.assertEqual(self.errors,[])
 
 if __name__=='__main__':unittest.main(verbosity=2)

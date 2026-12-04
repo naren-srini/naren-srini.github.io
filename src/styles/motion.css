@@ -1,0 +1,66 @@
+/* A steady masthead frames a new reading viewport. Never morph the full,
+   many-screen main element when navigating from a scrolled document. */
+/* Feedback changes paint, never the link/button's pointer target. Keep
+   inverted lifecycle labels instantaneous so text does not fade into its fill. */
+a {
+  transition:
+    color 140ms ease-out,
+    filter 140ms ease-out,
+    text-decoration-color 140ms ease-out;
+}
+main button {
+  transition: border-color 140ms ease-out;
+}
+.menu-toggle {
+  transition:
+    background-color 140ms ease-out,
+    border-color 140ms ease-out;
+}
+
+html {
+  view-transition-name: root;
+}
+.site-header {
+  view-transition-name: portfolio-masthead;
+}
+main#main {
+  view-transition-name: none;
+}
+::view-transition-group(root),
+::view-transition-group(portfolio-masthead) {
+  animation: none;
+}
+::view-transition-old(portfolio-masthead) {
+  display: none;
+}
+::view-transition-new(portfolio-masthead) {
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Matching durations/easing keep the native image pair complementary. */
+  ::view-transition-old(root) {
+    animation: reading-page-out 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: reading-page-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes reading-page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes reading-page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

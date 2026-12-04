@@ -20,8 +20,8 @@ const initial = evaluatePolicy(DEFAULT_INPUT);
   <div class="research-explorer__intro">
     <p><strong>Illustrative policy model</strong></p>
     <p>
-      No real model is running. These synthetic educational scenarios are not
-      Manulife thresholds or a reproduction of the research. Data stays in your
+      No live AI model is running. These synthetic educational scenarios do not
+      use Manulife thresholds or reproduce the research. Data stays in your
       browser; nothing is sent or saved.
     </p>
   </div>
@@ -53,7 +53,7 @@ const initial = evaluatePolicy(DEFAULT_INPUT);
           <option value="review">Unresolved signal</option>
         </select>
         <p id={`${id}-scenario-note`} class="research-explorer__field-note">
-          A prewritten example, not a live safety detection.
+          A prewritten example, not a live safety assessment.
         </p>
       </div>
 
@@ -140,22 +140,23 @@ const initial = evaluatePolicy(DEFAULT_INPUT);
           ends the simulated session instead.
         </li>
         <li>
-          An unresolved signal goes to safety review. Any current concern with
-          three prior violations ends the simulated session.
+          An unresolved signal goes to safety review. Any current concern
+          combined with three prior violations ends the simulated session.
         </li>
         <li>
-          Unknown or malformed input never defaults to Allow. Reset returns to a
-          routine request, general context and zero prior violations.
+          Unknown or malformed input never defaults to Allow. Reset restores a
+          routine request, the general context and zero prior violations.
         </li>
       </ul>
     </details>
     <p class="research-explorer__source">
       <a href={`/research/#${publication.id}`}
-        >Read the related public abstract</a
+        >Read the related original abstract</a
       >
       <span>({publication.status})</span>. The abstract motivates separating
       safety signals from product-owned actions; the rules above are authored
-      only for this explanation. <a href={publication.source}>Profile source</a
+      only for this explanation. <a href={publication.source}
+        >Research details</a
       >.
     </p>
   </div>

@@ -7,5 +7,5 @@ const { Content } = await render(entry);
 ---
 <PortfolioLayout title={`${entry.data.title} — Naren Srini`} description={entry.data.description}>
   <section class="page-opening"><a class="back-link" href="/work/">Back to selected work</a><h1 data-pagefind-meta="title">{entry.data.title}</h1><p>{entry.data.description}</p></section>
-  <div class="reading-layout"><aside class="reading-meta"><dl><div><dt>Format</dt><dd>Public experience summary</dd></div><div><dt>Focus</dt><dd>{entry.data.discipline}</dd></div><div><dt>Practice</dt><dd>Research → Systems</dd></div></dl><a href={entry.data.source}>Public experience source</a></aside><article class="prose"><Content /></article></div>
+  <div class="reading-layout"><aside class="reading-meta"><dl><div><dt>Format</dt><dd>Public experience summary</dd></div><div><dt>Focus</dt><dd>{entry.data.discipline}</dd></div><div><dt>Practice</dt><dd>Research → Systems</dd></div></dl><a href={entry.data.source}>Professional experience</a></aside><article class="prose"><Content /></article></div>
 </PortfolioLayout>

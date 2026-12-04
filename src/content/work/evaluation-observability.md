@@ -4,7 +4,7 @@ description: MLflow 3+, OpenTelemetry and custom evaluation pipelines for multi-
 discipline: Reliability
 source: https://www.linkedin.com/in/snarayanan-dev/details/experience/
 ---
-I build the instrumentation and evaluation foundations that make conversational and agentic systems diagnosable—not just demonstrable.
+I build instrumentation and evaluation systems that help teams diagnose problems in conversational and agentic AI, beyond demonstrating that they work.
 
 ## Measuring the behavior that matters
 
@@ -13,13 +13,13 @@ At Manulife, I developed end-to-end evaluation and benchmarking pipelines coveri
 - Grounding accuracy and factual quality.
 - Reasoning robustness across multi-step workflows.
 - Tool-use correctness.
-- Success/failure classification.
+- Classification of successes and failures.
 
-Through continuous monitoring, error analysis, and iterative model and prompt optimization, my AI Engineer role reports **more than 30% improvement in agent reliability and factual accuracy**. This is a profile-reported outcome for that role, not an independently reproduced benchmark.
+Through continuous monitoring, error analysis and iterative model and prompt optimization, this work had a reported **improvement of more than 30% in agent reliability and factual accuracy**. This is an outcome for my AI Engineer role, not an independently reproduced benchmark.
 
 ## Production observability
 
-My Senior AI Research Engineer work includes **MLflow 3+** and **OTEL (OpenTelemetry)** for multi-turn conversational and multi-agent traces, logs, metrics and experiments. Custom evaluation pipelines within MLflow use libraries such as **DeepEval** to assess performance and diagnose failure modes.
+In my Senior AI Research Engineer role, I use **MLflow 3+** and **OTEL (OpenTelemetry)** for traces, logs, metrics and experiments across multi-turn conversations and multi-agent systems. Custom evaluation pipelines within MLflow use libraries such as **DeepEval** to assess performance and diagnose failure modes.
 
 ## Responsible AI research
 
@@ -31,6 +31,6 @@ The submission reports macro-F1 changing from **0.4150 to 0.8920** on Product A'
 
 ## Making the work reusable
 
-Shared retrieval-quality tests, orchestration utilities, prompt evaluation and technical guidance help connect individual experiments to team engineering reliability.
+Shared retrieval-quality tests, orchestration utilities, prompt evaluation and technical guidance help teams turn individual experiments into reliable systems.
 
 [See the role-specific contributions](/experience/#manulife-senior-ai-research-engineer).

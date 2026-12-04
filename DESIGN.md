@@ -28,51 +28,51 @@ colors:
 typography:
   display:
     fontFamily: '"Figtree Variable", sans-serif'
-    fontSize: "clamp(54px, 7vw, 92px)"
+    fontSize: "clamp(3.375rem, 7vw, 5.75rem)"
     fontWeight: 650
     lineHeight: 1.04
     letterSpacing: "-0.04em"
   display-reading:
     fontFamily: '"Figtree Variable", sans-serif'
-    fontSize: "clamp(44px, 6vw, 72px)"
+    fontSize: "clamp(2.75rem, 6vw, 4.5rem)"
     fontWeight: 600
     lineHeight: 1.04
     letterSpacing: "-0.035em"
   headline:
     fontFamily: '"Figtree Variable", sans-serif'
-    fontSize: "clamp(32px, 3.8vw, 48px)"
+    fontSize: "clamp(2rem, 3.8vw, 3rem)"
     fontWeight: 600
     lineHeight: 1.13
     letterSpacing: "-0.035em"
   title:
     fontFamily: '"Figtree Variable", sans-serif'
-    fontSize: "28px"
+    fontSize: "1.75rem"
     fontWeight: 600
     lineHeight: 1.13
     letterSpacing: "-0.035em"
   body:
     fontFamily: '"Figtree Variable", sans-serif'
-    fontSize: "16px"
+    fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.75
   body-reading:
     fontFamily: '"Figtree Variable", sans-serif'
-    fontSize: "17px"
+    fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.75
   label:
     fontFamily: '"Figtree Variable", sans-serif'
-    fontSize: "14px"
+    fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.75
   label-secondary:
     fontFamily: '"Figtree Variable", sans-serif'
-    fontSize: "13px"
+    fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.75
   data:
     fontFamily: '"JetBrains Mono Variable", monospace'
-    fontSize: "15px"
+    fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
 rounded:
@@ -201,9 +201,11 @@ Cool neutrals carry long reading; one blue family links typographic emphasis, ac
 
 **Character:** A single variable grotesk connects the large, closely tracked identity with calm sentence-case reading. Both font families are self-hosted through the shared layout. The hierarchy is observed, not an imposed modular ratio.
 
+Shared and reading styles use root-relative font sizes. Parenthetical pixel type sizes below are reference values at a (16px) browser default, not fixed reader sizing; spacing, borders and most breakpoints retain their existing units. Contact's text-led channels stack at (37.5em), equivalent to (600px) at the reference default, so the layout also responds to larger browser font preferences.
+
 ### Hierarchy
 - **Display** (`display`): home identity; becomes (68px) at the home compact breakpoint and (54px) at the narrow breakpoint. The adjacent statement uses (weight 500), fluid (32–48px) size and (1.14) leading, then (35px) on narrow screens.
-- **Reading display** (`display-reading`): research case opening. Story has a related local opening with `clamp(44px, 5.7vw, 72px)`, (weight 580), (1.06) leading and (-0.04em) tracking.
+- **Reading display** (`display-reading`): research case opening. Story has a related local opening with `clamp(2.75rem, 5.7vw, 4.5rem)`, (weight 580), (1.06) leading and (-0.04em) tracking.
 - **Headline** (`headline`): shared section baseline. Story narrows the range to (30–40px, 1.16); case section headings use (28–38px, weight 550, 1.14). These adaptations do not change the font roles.
 - **Title** (`title`): shared subsection baseline. Open product-index titles use (23px, 1.25), then (21px) at compact widths and (24px) on narrow screens.
 - **Body** (`body`): shared base. Story prose uses (16px, 1.85); the case uses `body-reading`, reducing to (16px) at its smallest breakpoint. Home lead copy uses (17px, 1.8), then (15px, 1.75).
@@ -211,6 +213,8 @@ Cool neutrals carry long reading; one blue family links typographic emphasis, ac
 - **Data** (`data`): case-table numerals; tabular figures align comparisons. The explorer history value uses (14px) monospace. General metadata remains Figtree.
 
 **The One Reading Voice Rule.** Keep Figtree across headings, prose and interface; reserve JetBrains Mono for code and data rather than decorative technical labeling.
+
+**The Relative Type Rule.** Use rem for authored font sizes and fluid clamp endpoints; preserve viewport terms, weights, unitless leading and tracking. Leave the root font size to the browser so reader preferences are not replaced with a fixed base.
 
 ## Layout
 
@@ -221,6 +225,8 @@ Open product indexes use three equal columns, then stack at (600px). Story rows 
 The solid full-width masthead stays sticky. Its inner container uses (76px) desktop minimum height and tightens spacing at (1100px). Navigation wraps below the identity at (900px), then becomes an explicit Menu disclosure at (760px) with a (64px) identity row. The same six links keep their order and destinations. Search and appearance are separate utilities inside the phone disclosure. Without JavaScript the phone index is expanded and nonsticky. A classic head bootstrap reserves the collapsed enhanced shell while modules initialize, preventing the expanded index from shifting the reading content. The pending state is released on window load, so a failed module exposes the native index rather than hiding navigation permanently. Scroll padding uses the (77px), (125px) or (65px) header allowance plus (16px).
 
 Native product dialogs take Escape priority over a still-expanded background menu. The first Escape dismisses the modal and returns to its product trigger; a later Escape can close the menu. The homepage's existing closing invitation and Contact introduction explicitly support role conversations without claiming availability. Math styling belongs to the math-rendering component and loads only on pages that use it; visual tokens and typography are unchanged.
+
+Long unbroken text inherits emergency wrapping (`overflow-wrap: anywhere`) from the body. The identity permits normal wrapping; in the phone masthead it takes available space (`flex: 1; min-width: 0`) so enlarged text can wrap beside Menu without changing the existing column ratios. The badge does not shrink or split its initials. Utilities and appearance fields may wrap as groups; the native appearance select's (6.75rem) width cap grows with reader preferences instead of clipping its short value.
 
 The lifecycle is seven columns, four at (850px), then two at (600px) with the final step spanning both; its panel stacks at (600px). The explorer has control/result tracks (`1fr / 1.35fr`), stacking at (700px) with controls above results. Its internal padding reduces from (28–36px) to (24px 20px). Case facts and compact table layout adapt at (480px). These are component-specific max-width breakpoints, not a single universal device scale.
 
@@ -250,7 +256,7 @@ Explorer selects use `select-policy` padding, muted borders, ground fill, (46px)
 
 ### Navigation
 
-The text-led sticky masthead uses normal-case Figtree, six ordered familiar page labels and (44px) minimum-height links. The current page or ancestor is accent-colored and underlined through `aria-current="page"` or `location`; hover changes text to accent. Phone Menu is a native button with explicit expanded/controlled state, Escape dismissal and resize recovery. Breadcrumbs use an ordered list of ancestors and an unlinked current item. Scoped Work/About navigation stays within its section; local indexes identify in-page anchors. Search is a separate accessibly named SVG utility. The skip link remains above the sticky header. Footer primary links mirror the main order.
+The text-led sticky masthead uses normal-case Figtree, six ordered familiar page labels and (44px) minimum-height links. The current page or ancestor is accent-colored and underlined through `aria-current="page"` or `location`; hover changes text to accent. Phone Menu is a native button with explicit expanded/controlled state, Escape dismissal and resize recovery. Breadcrumbs use an ordered list of ancestors and an unlinked current item. Scoped Work/About navigation stays within its section; local indexes identify in-page anchors. Search is a separate accessibly named SVG utility. The skip link remains above the sticky header on screen and is hidden only for print (`display: none` in the print media query). Footer primary links mirror the main order.
 
 ### Open Records and Tonal Panels
 
@@ -280,6 +286,8 @@ Case abstracts and explorer notes use semantic `details` / `summary`, retaining 
 - **Do** align open records, quiet rules and bounded explanatory panels to the shared container.
 - **Do** preserve native controls, explicit state text, visible focus and reduced-motion behavior.
 - **Do** retain static reading and explanations when interactive enhancements are unavailable.
+- **Do** allow long text to wrap and let the phone identity shrink beside Menu when readers enlarge text.
+- **Do** keep the skip link available for screen keyboard navigation and hide it only in print.
 
 ### Don't:
 - **Don't** blend superseded warm monograph or field-guide styling into this cool research-letter system.

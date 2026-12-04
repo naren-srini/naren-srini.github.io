@@ -13,13 +13,13 @@
     "bullets": [
       "Architect agentic systems for open-ended business problems, integrating tools, memory, planning, and guardrails for reliable outcomes.",
       "Convert applied-AI prototypes into robust services with attention to scalability, reliability, observability, and operational excellence.",
-      "Perform full-lifecycle foundation-model engineering: fine-tuning, distillation into efficient Small Language Models (SLMs), quantization and optimization for edge and cloud deployment, and real-world performance measurement.",
-      "Design production-grade GenAI observability using MLflow 3+ and OTEL (OpenTelemetry) for multi-turn conversations and multi-agent traces, logs, metrics, and experiments.",
-      "Design custom evaluation pipelines within MLflow using libraries such as DeepEval to assess evaluation performance results.",
+      "Perform foundation-model engineering across the full lifecycle: fine-tuning, distillation into efficient Small Language Models (SLMs), quantization and optimization for edge and cloud deployment, and real-world performance measurement.",
+      "Design production-grade GenAI observability using MLflow 3+ and OTEL (OpenTelemetry), covering multi-turn conversations, multi-agent traces, logs, metrics, and experiments.",
+      "Design custom evaluation pipelines in MLflow using libraries such as DeepEval to assess performance.",
       "Explore state-of-the-art techniques, contribute to open source, and publish technical content to strengthen the organization's technical brand and accelerate internal adoption."
     ],
     "skills": ["LangGraph", "Microsoft Azure", "Agentic Systems", "Foundation Models", "Small Language Models (SLMs)", "Fine-tuning", "Model Distillation", "Quantization", "Multimodal Systems", "MLflow 3+", "OpenTelemetry", "DeepEval", "GenAI Observability", "Evaluation Pipelines"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "manulife-ai-engineer",
@@ -28,7 +28,7 @@
     "dates": "Sep 2024 - Apr 2026 · 1 yr 8 mos",
     "location": "Toronto, Ontario, Canada · Hybrid",
     "employmentType": "Permanent Full-time",
-    "summary": "Developed scalable generative-AI products for insurance, combining agentic systems, MLOps, and advanced analytics.",
+    "summary": "Developed scalable generative AI products for insurance, combining agentic systems, MLOps, and advanced analytics.",
     "paragraphs": [
       "Worked within the Global Customer Advanced Analytics and AI team, collaborating across North America and Asia on Group Benefits, Individual Insurance, Life Insurance, and other insurance applications. Used advanced AI and data-driven insights to improve operational efficiency and support innovation."
     ],
@@ -42,7 +42,7 @@
       "Built internal tools and shared utilities for agent orchestration, retrieval quality testing, and prompt evaluation, improving experimentation speed and engineering reliability."
     ],
     "skills": ["LangGraph", "Microsoft Azure", "Generative AI Engineering", "MLOps", "Advanced Analytics", "Agentic AI", "Retrieval-Augmented Generation (RAG)", "Long-term Memory", "Agent Evaluation", "Benchmarking", "Prompt Optimization", "Agent Orchestration"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "avo-data-scientist",
@@ -54,19 +54,19 @@
     "summary": "Built executive-facing LLM applications, predictive-maintenance models, and real-time analytics pipelines for deep shaft mining operations worldwide.",
     "paragraphs": [],
     "bullets": [
-      "Engineered an efficient RAG system for an LLM-based chatbot used by C-suite executives, improving answer quality and accuracy above 92% for complex questions.",
-      "Performed chatbot user segmentation, profiling, sentiment analysis, failure analysis, and alerting. Improved reasoning capability and response relevance using similarity search algorithms and the Qdrant vector database.",
-      "Developed modular analytics applications with custom analytics, classification, and forecasting using Python, Pandas, PySpark, SQL, and Python-based ML libraries, increasing analytics delivery speed by 80%.",
+      "Engineered an efficient RAG system for an LLM-based chatbot used by C-suite executives, improving answer quality and accuracy to above 92% for complex questions.",
+      "Performed chatbot user segmentation, profiling, sentiment analysis, failure analysis, and alerting. Improved the chatbot’s reasoning capabilities and response relevance using similarity search algorithms and the Qdrant vector database.",
+      "Developed modular applications for custom analytics, classification, and forecasting using Python, Pandas, PySpark, SQL, and Python-based ML libraries, increasing analytics delivery speed by 80%.",
       "Analyzed historical sensor data with time series techniques and used XGBoost and Prophet to predict equipment health, prevent costly downtime, and save the client over $2 million in operational costs.",
-      "Led development and optimization of data models for mission-critical data pipelines, data engineering applications, and analytics pipelines; led a comprehensive migration from SQL 5 to SQL 8.",
-      "Led development of time series models to forecast delays and resource constraints, reducing project timelines by 10%.",
+      "Led the development and optimization of data models for mission-critical data pipelines, data engineering applications, and analytics pipelines, as well as a comprehensive migration from SQL 5 to SQL 8.",
+      "Led the development of time series models to forecast delays and resource constraints, reducing project timelines by 10%.",
       "Used Monte Carlo simulations to model project scenarios and assess risks associated with unplanned events.",
       "Designed and implemented scalable, real-time data and analytics pipelines to enhance deep shaft mining operations worldwide.",
       "Authored SQL queries using subqueries, window functions, complex joins, and recursive CTEs to support dashboards.",
-      "Applied advanced prompt engineering, including CoT (Chain of Thought) and prompt chaining with LangChain, for contextually relevant responses and improved conversational fluency."
+      "Applied advanced prompt engineering, including CoT (Chain of Thought) and prompt chaining with LangChain, to generate contextually relevant responses and improve conversational fluency."
     ],
     "skills": ["Query Optimization", "Kubernetes", "Python", "Pandas", "PySpark", "SQL", "SQL 5", "SQL 8", "XGBoost", "Prophet", "Qdrant", "LangChain", "Retrieval-Augmented Generation (RAG)", "LLM Chatbots", "Similarity Search", "Sentiment Analysis", "Time Series Analysis", "Predictive Maintenance", "Monte Carlo Simulation", "Data Modeling", "Data Pipelines", "Prompt Engineering", "Chain of Thought", "Recursive CTEs", "Window Functions"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "cbs-inc-software-engineer-data",
@@ -82,14 +82,14 @@
     "bullets": [
       "Designed software architecture and data infrastructure, integrated systems, and developed key platform systems for managing, monitoring, and enhancing security operations.",
       "Researched, tested, and deployed AI-based solutions and applications, integrating subsystems to solve engineering challenges.",
-      "Transformed data science prototypes into working systems by building infrastructure for data ingestion, pipelines, investigation, and transformation; applied preprocessing, cleansing, and feature engineering.",
-      "Integrated computer vision metadata, datasets, APIs, single-board-computer data acquisition, and IoT sensor data.",
+      "Transformed data science prototypes into working systems by building data pipelines and infrastructure for ingestion, investigation, and transformation; applied preprocessing, cleansing, and feature engineering.",
+      "Integrated computer vision metadata, datasets, APIs, data acquisition from single-board computers, and IoT sensor data.",
       "Conducted descriptive, exploratory, and predictive analysis using NumPy, Pandas, Matplotlib, and Flux Data Scripting and Query Language for ETL.",
-      "Performed statistical analysis and modeling, fine-tuned test results with appropriate datasets and modeling techniques, and selected data representations to support data-driven decisions.",
-      "Coordinated end-to-end engineering architecture and presented solutions for IoT, Clean Tech, Electric Vehicles, Smart Grid, Renewable Energy, and Smart Cities projects."
+      "Performed statistical analysis and modeling, used appropriate datasets and modeling techniques to improve test results, and selected data representations to support data-driven decisions.",
+      "Coordinated end-to-end engineering architecture work and presented solutions for IoT, Clean Tech, Electric Vehicles, Smart Grid, Renewable Energy, and Smart Cities projects."
     ],
     "skills": ["Query Optimization", "RabbitMQ", "Python", "Typescript", "JavaScript", "C++", "SQL", "Influx DB", "Flux Query", "NumPy", "Pandas", "Matplotlib", "OpenCV", "React", "Bolt", "Charts", "ECharts", "MQTT.js", "Node", "Express", "Prisma", "Kafka", "Node-Red", "Postman", "Docker", "ETL", "Feature Engineering", "Computer Vision", "IoT", "Statistical Modeling", "Systems Integration"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "cbs-inc-web-developer",
@@ -103,10 +103,10 @@
     "bullets": [
       "Developed and tested web applications for project and task management, data dashboards, Slack integration, and workflow management.",
       "Created interactive enterprise-level Slack applications for project management.",
-      "Built with Typescript and JavaScript (ES6+); React, Bolt.js, Chart js, and e charts js; Node, Next, and Express; and Material UI and React Bootstrap. Used Postman, Docker, and VS Code."
+      "Built applications using Typescript and JavaScript (ES6+); React, Bolt.js, Chart js, and e charts js; Node, Next, and Express; and Material UI and React Bootstrap. Used Postman, Docker, and VS Code."
     ],
     "skills": ["Query Optimization", "React.js", "Typescript", "JavaScript (ES6+)", "React", "Bolt.js", "Chart js", "e charts js", "Node", "Next", "Express", "Material UI", "React Bootstrap", "Postman", "Docker", "VS Code", "Slack Applications"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "cbs-japan-software-engineer",
@@ -115,11 +115,11 @@
     "dates": "May 2021 - Jul 2022 · 1 yr 3 mos",
     "location": "Tokyo, Tokyo, Japan · Remote",
     "employmentType": "Permanent Full-time",
-    "summary": "Software Engineer at CBS Japan; listed skills include data manipulation and Python.",
+    "summary": "Worked as a Software Engineer at CBS Japan. Skills included data manipulation and Python.",
     "paragraphs": [],
     "bullets": [],
     "skills": ["Data Manipulation", "Python (Programming Language)"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "assist-software-engineer",
@@ -128,17 +128,17 @@
     "dates": "May 2021 - Jul 2022 · 1 yr 3 mos",
     "location": "Canada",
     "employmentType": "Permanent Full-time",
-    "summary": "Worked as project architect and developer on a Smart City Software platform for managing, monitoring, and enhancing security operations.",
+    "summary": "Worked as a project architect and developer on a Smart City Software platform for managing, monitoring, and enhancing security operations.",
     "paragraphs": [],
     "bullets": [
-      "Designed software architecture, integrated systems, and built key systems for the Smart City Software platform.",
-      "Coordinated end-to-end engineering architecture and presented solutions for Internet of Things (IoT), sustainable technology, Electric Vehicles (EV), Smart Grid, Renewable Energy Tech, Distributed Generation, and Smart Cities projects.",
+      "Designed software architecture, integrated systems, and built core components of the Smart City Software platform.",
+      "Coordinated end-to-end engineering architecture work and presented solutions for Internet of Things (IoT), sustainable technology, Electric Vehicles (EV), Smart Grid, Renewable Energy Tech, Distributed Generation, and Smart Cities projects.",
       "Researched, tested, and deployed AI-based solutions and applications, integrating subsystems to solve engineering challenges.",
       "Worked with computer vision, machine learning, time series analysis, and data analytics; used Python, Typescript, JavaScript (ES6+), NumPy, and Pandas.",
       "Used InfluxDB and Prisma ORM; React, Bolt.js, Chart js, Apache ECharts.js, MQTT.js, Material UI, and React Bootstrap; Node and Express; and Kafka, Node-Red, Postman, Docker, and VS Code."
     ],
     "skills": ["Data Manipulation", "Python (Programming Language)", "Computer Vision", "Machine Learning", "Time Series Analysis", "Data Analytics", "Typescript", "JavaScript (ES6+)", "InfluxDB", "Prisma ORM", "React", "Bolt.js", "Chart js", "Apache ECharts.js", "MQTT.js", "Material UI", "NumPy", "Pandas", "Node", "Express", "React Bootstrap", "Kafka", "Node-Red", "Postman", "Docker", "VS Code", "Systems Integration", "IoT"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "walmart-omni-customer-fulfillment-associate",
@@ -151,7 +151,7 @@
     "paragraphs": [],
     "bullets": [],
     "skills": [],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "walmart-customer-value-associate",
@@ -160,13 +160,13 @@
     "dates": "Sep 2020 - Mar 2021 · 7 mos",
     "location": "Leamington, Ontario, Canada",
     "employmentType": "Permanent Part-time",
-    "summary": "Supported in-store customer experience through merchandising.",
+    "summary": "Supported the in-store customer experience through merchandising.",
     "paragraphs": [],
     "bullets": [
-      "Awarded Walmart Shining Star of the Month and best employee of the month for September 2020 at Walmart Store 3164, Leamington, Ontario."
+      "Received the Walmart Shining Star of the Month award and was named best employee of the month for September 2020 at Walmart Store 3164 in Leamington, Ontario."
     ],
     "skills": [],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "walmart-fulfillment-associate",
@@ -179,7 +179,7 @@
     "paragraphs": [],
     "bullets": [],
     "skills": [],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "business-setup-worldwide-frontend-web-developer",
@@ -190,20 +190,20 @@
     "employmentType": "Permanent Full-time",
     "summary": "Developed Drupal 8 web architecture and content operations, combining frontend development with SEO, digital marketing, and business-incorporation content.",
     "paragraphs": [
-      "Worked closely with the senior web developer to configure, create, and design web architecture and manage the Drupal 8 Content Management System (CMS). Participated in client-facing meetings to develop web content strategies aimed at increasing traffic.",
+      "Worked closely with the senior web developer on web architecture design, development, and configuration, and managed the Drupal 8 Content Management System (CMS). Participated in client-facing meetings to develop web content strategies aimed at increasing traffic.",
       "Worked with digital marketing platforms for business setup, legal, visa, and financial solutions for entrepreneurs and businesses. Developed knowledge of business setup, company incorporation, visas, and foreign investment in the UAE, Bahrain, Qatar, Singapore, and China."
     ],
     "bullets": [
       "Optimized web pages, reviewed code, proposed improvements, and identified and resolved issues in web architecture and CRM business logic.",
       "Created and published web content and supported SEO efforts.",
-      "Created internal process infrastructure spanning content process flow, task management, content development, SEO, and data management.",
-      "Trained new joiners on the business ecosystem, investment and visa structures in GCC countries, web content creation, and SEO copywriting.",
-      "Worked across Google and Yandex SEO, Google AdWords, PPC campaigns, email marketing campaigns, social media strategy, content creation and management, lead generation, international business incorporation, competitor analysis, user web experience analysis, and website structuring.",
+      "Created internal infrastructure for content workflows, task management, content development, SEO, and data management.",
+      "Trained new team members on the business ecosystem, investment and visa structures in GCC countries, web content creation, and SEO copywriting.",
+      "Worked on SEO for Google and Yandex, Google AdWords, PPC campaigns, email marketing campaigns, social media strategy, content creation and management, lead generation, international business incorporation, competitor analysis, web user experience analysis, and website structuring.",
       "Used JavaScript, Node.js, Drupal, HTML5, CSS3, GitHub, Trello, JIRA, and Adobe Illustrator.",
-      "Authored business-incorporation, visa, and investment blogs, including 'A Guide to Obtaining Restaurant License in Dubai', 'How to Register your Trademark in Singapore 2019', and 'Nominee Director Services in Qatar 2019', published by Business Setup Worldwide."
+      "Authored blog posts on business incorporation, visas, and investment that were published by Business Setup Worldwide, including 'A Guide to Obtaining Restaurant License in Dubai', 'How to Register your Trademark in Singapore 2019', and 'Nominee Director Services in Qatar 2019'."
     ],
     "skills": ["Business Requirements", "Web Development", "JavaScript", "Node.js", "Drupal 8", "HTML5", "CSS3", "GitHub", "Trello", "JIRA", "Adobe Illustrator", "CMS", "SEO", "SEO Copywriting", "Google", "Yandex", "Google AdWords", "PPC Campaigns", "Email Marketing", "Social Media Strategy", "Content Creation", "Content Management", "Lead Generation", "International Business Incorporation", "Competitor Analysis", "User Web Experience Analysis", "Website Structuring"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "forge-technical-intern-iot",
@@ -212,17 +212,17 @@
     "dates": "Nov 2017 - Mar 2018 · 5 mos",
     "location": "Coimbatore, Tamil Nadu, India",
     "employmentType": "Internship",
-    "summary": "Guided student tech-entrepreneur teams toward technically feasible products and supported Android, IoT, and hardware innovation programs.",
+    "summary": "Guided teams of student technology entrepreneurs toward technically feasible products and supported Android, IoT, and hardware innovation programs.",
     "paragraphs": [],
     "bullets": [
-      "Guided student tech-entrepreneur teams in turning innovative ideas into technically feasible products or services with business potential grounded in practical use cases.",
+      "Guided teams of student technology entrepreneurs in turning innovative ideas into technically feasible products or services with business potential grounded in practical use cases.",
       "Provided ongoing support to participants in innovation programs, training, and hackathons conducted by FORGE Accelerator.",
       "Collaborated with entrepreneurs to develop full-stack Android and IoT applications.",
       "Managed daily technical activities supporting students, professionals, and startups using Hardware Junction equipment, tools, and facilities, including connected devices, robotics, microprocessors, and sensor equipment.",
-      "Kept lab equipment and tools operational and ensured safe, appropriate use."
+      "Kept lab equipment and tools operational and ensured their safe, appropriate use."
     ],
     "skills": ["Business Requirements", "Git", "IoT", "Android", "Full-stack Development", "Connected Devices", "Robotics", "Microprocessors", "Sensors", "Hardware Lab Operations"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   },
   {
     "id": "best-engineers-technical-trainee-electrical",
@@ -231,15 +231,15 @@
     "dates": "Oct 2017 - Nov 2017 · 2 mos",
     "location": "Coimbatore North, Tamil Nadu, India",
     "employmentType": "Apprenticeship",
-    "summary": "Trained under the plant Electrical Engineer - Supervisor in pump and motor manufacturing, electrical and mechanical design basics, and production operations.",
+    "summary": "Trained under the plant’s Electrical Engineer - Supervisor in pump and motor manufacturing, the basics of electrical and mechanical design, and production operations.",
     "paragraphs": [],
     "bullets": [
-      "Trained in manufacturing SWJ, SUB, centrifugal, and mono-bloc pumps and motors.",
-      "Developed basic electrical and mechanical skills in designing SWJ and submersible pumps.",
-      "Gained broad knowledge of pump-spares supply chains, warehouse and inventory management, manufacturing and assembly lines, material coating and painting, production-line product testing, quality analysis, and packaging.",
-      "Visited foundries to understand cast iron manufacturing, iron moulding, motor shafts, stator stamping, and motor/pump spares manufacturing processes."
+      "Trained in the manufacture of SWJ, SUB, centrifugal, and mono-bloc pumps and motors.",
+      "Developed basic electrical and mechanical design skills for SWJ and submersible pumps.",
+      "Gained broad knowledge of supply chains for pump spares, warehouse and inventory management, manufacturing and assembly lines, material coating and painting, production-line product testing, quality analysis, and packaging.",
+      "Visited foundries to learn about cast iron manufacturing, iron molding, motor shafts, stator stamping, and manufacturing processes for motor and pump spares."
     ],
     "skills": ["Business Requirements", "Electrical Engineering", "Mechanical Design", "Pump Manufacturing", "Motor Manufacturing", "SWJ Pumps", "Submersible Pumps", "Centrifugal Pumps", "Mono-bloc Pumps", "Supply Chain Management", "Warehouse Management", "Inventory Management", "Assembly Lines", "Material Coating", "Product Testing", "Quality Analysis", "Packaging", "Foundry Processes"],
-    "links": [{"label": "LinkedIn Experience source", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
+    "links": [{"label": "Professional experience", "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"}]
   }
 ]

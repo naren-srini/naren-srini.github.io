@@ -10,15 +10,15 @@ import archive from "../data/portfolio-archive.json";
 >
   <section class="page-opening">
     <h1 data-pagefind-meta="title">Research & publications</h1><p>
-      From renewable-energy control systems to calibrated Responsible AI
-      decisions. Questions grounded in systems that have to work.
+      My Responsible AI research connects safety signals to product decisions.
+      Earlier publications explore renewable-energy control systems.
     </p>
   </section>
   <p class="source-note">
-    Titles, abstracts, dates and status are reproduced from my <a
-      href="https://www.linkedin.com/in/snarayanan-dev/">LinkedIn profile</a
-    > and supplied research details. The AAAI 2027 item is a submission; acceptance
-    has not been claimed. Results retain the evaluation scope described in the abstract.
+    The AAAI 2027 work is a submission, not an accepted paper. Reported results
+    retain the evaluation scope described in each abstract. <a
+      href="https://www.linkedin.com/in/snarayanan-dev/">Research profile</a
+    >.
   </p>
   <aside class="lab-bridge">
     <p>
@@ -35,7 +35,8 @@ import archive from "../data/portfolio-archive.json";
           fill="none"
           stroke="currentColor"
           stroke-width="1.6"></path></svg
-      ></a>
+      ></a
+    >
   </aside>
   <div class="publication-list">
     {
@@ -51,10 +52,20 @@ import archive from "../data/portfolio-archive.json";
               </>
             </p>
           </>
-          <p class="entry-intro">{item.summary}</p>
+          <p class="entry-intro">
+            {item.summary}
+            {item.id ===
+              "from-safety-signals-to-enterprise-actions-a-deployed-responsible-ai-policy-decision-layer-and-guardrail-calibration-method" && (
+              <>
+                {" "}
+                The reported macro-F1 values concern Product A's boundary-prompt
+                population. Product B provides complementary evidence.
+              </>
+            )}
+          </p>
           <details class="entry-details" open={index === 0}>
             <>
-              <summary>Read full abstract</summary>
+              <summary>Read original abstract</summary>
               <div class="detail-body">
                 {item.paragraphs.map(p => (
                   <p>
@@ -79,9 +90,9 @@ import archive from "../data/portfolio-archive.json";
             {item.url ? (
               <a href={item.url}>Read publication</a>
             ) : (
-              <span class="muted">No public paper link supplied.</span>
+              <span class="muted">Full paper not publicly linked.</span>
             )}
-            <a href={item.source}>LinkedIn publication listing</a>
+            <a href={item.source}>Publication details</a>
           </div>
         </article>
       ))

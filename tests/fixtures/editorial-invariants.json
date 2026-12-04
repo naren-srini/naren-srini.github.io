@@ -1,0 +1,98 @@
+{
+  "protected_sha256": {
+    "src/data/profile.json": "85ad8c3d09c81e802accd1a01066f348d9d47a1967be188b172b0a18d200b279",
+    "src/data/experience.json": "54c68882888adac90b444d1ef72be34aa65728838bc482a5cd9eb0ce55e6447b",
+    "src/data/portfolio-archive.json": "62f5e56394d93a31015b14135973397c34a1b1ce844defb82daf9bcf8795e635"
+  },
+  "role_shapes": {
+    "manulife-senior-ai-research-engineer": [
+      1,
+      6
+    ],
+    "manulife-ai-engineer": [
+      1,
+      7
+    ],
+    "avo-data-scientist": [
+      0,
+      10
+    ],
+    "cbs-inc-software-engineer-data": [
+      1,
+      7
+    ],
+    "cbs-inc-web-developer": [
+      0,
+      3
+    ],
+    "cbs-japan-software-engineer": [
+      0,
+      0
+    ],
+    "assist-software-engineer": [
+      0,
+      5
+    ],
+    "walmart-omni-customer-fulfillment-associate": [
+      0,
+      0
+    ],
+    "walmart-customer-value-associate": [
+      0,
+      1
+    ],
+    "walmart-fulfillment-associate": [
+      0,
+      0
+    ],
+    "business-setup-worldwide-frontend-web-developer": [
+      2,
+      7
+    ],
+    "forge-technical-intern-iot": [
+      0,
+      5
+    ],
+    "best-engineers-technical-trainee-electrical": [
+      0,
+      4
+    ]
+  },
+  "archive_shapes": {
+    "projects": {
+      "cyberphysical-security-iot-a-survey-of-the-internet-protocol-suite-for-internet-of-things-security": 2,
+      "design-of-adaptive-channel-equalizer": 3,
+      "integration-of-5g-vanet-vehicular-ad-hoc-networks": 2,
+      "dynamic-wireless-charging-of-electric-vehicles-ev": 3,
+      "mitigating-harmful-algae-bloom-in-the-great-lakes": 4,
+      "hybrid-renewable-energy-sources-based-controller-for-microgrid-applications": 3,
+      "one-point-student-verification-by-mobile-application-for-aicte-government-of-india": 1,
+      "automatic-forest-fire-detection-system-using-labview": 1,
+      "vehicle-safety-system-using-arduino-mini": 1,
+      "automatic-density-based-traffic-signal-system": 1
+    },
+    "volunteering": {
+      "ai4good-lab-technology-mentor": 4,
+      "github-beta-tester-ai-product": 3,
+      "city-of-toronto-digital-citizen-advisor": 1,
+      "mozilla-common-voice-contributor": 4,
+      "rotaract-international-service-director": 2,
+      "eee-students-association-president": 1
+    }
+  },
+  "protected_metrics": {
+    "manulife-ai-engineer": [
+      "20%",
+      "over 10%",
+      "more than 30%"
+    ],
+    "avo-data-scientist": [
+      "above 92%",
+      "80%",
+      "over $2 million",
+      "10%",
+      "SQL 5",
+      "SQL 8"
+    ]
+  }
+}

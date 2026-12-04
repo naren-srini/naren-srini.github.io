@@ -43,7 +43,7 @@ class PortfolioTests(unittest.TestCase):
         for width in [320, 390]:
             self.page.set_viewport_size({'width': width, 'height': 844})
             self.page.goto(BASE, wait_until='networkidle')
-            controls = self.page.locator('[data-lifecycle]')
+            controls = self.page.locator('[data-delivery-link]')
             expect(controls).to_have_count(7)
             sizes = controls.evaluate_all("items => items.map(el => parseFloat(getComputedStyle(el).fontSize))")
             self.assertGreaterEqual(min(sizes), 13)
@@ -110,7 +110,9 @@ class PortfolioTests(unittest.TestCase):
         response = self.page.goto(BASE + '/about/', wait_until='networkidle')
         self.assertEqual(response.status, 200)
         expect(self.page.get_by_role('heading', name='I think about the whole product.', exact=True)).to_be_visible()
-        expect(self.page.get_by_role('link', name='Connect on LinkedIn', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/')
+        expect(self.page.get_by_role('navigation', name='Profile next steps').get_by_role('link', name='Discuss a role', exact=True)).to_have_attribute('href', '/contact/')
+        self.page.locator('details.profile-record > summary').click()
+        expect(self.page.get_by_role('link', name='Connect', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/')
         self.assertNotIn('Full Stack Developer | MERN Stack', self.page.locator('main').inner_text())
 
     def test_work_summaries_have_real_routes_and_public_sources(self):
@@ -119,20 +121,22 @@ class PortfolioTests(unittest.TestCase):
                 response = self.page.goto(BASE + '/work/' + slug + '/', wait_until='networkidle')
                 self.assertEqual(response.status, 200)
                 expect(self.page.get_by_role('heading', name=title, exact=True).first).to_be_visible()
-                expect(self.page.get_by_role('link', name='Public experience source', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/details/experience/')
+                expect(self.page.get_by_role('link', name='Professional experience', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/details/experience/')
                 expected = {'agentic-systems': '20%', 'evaluation-observability': '30%', 'research-to-production': '$2 million'}
                 self.assertIn(expected[slug], self.page.locator('main').inner_text())
         self.assertEqual(self.errors, [])
 
-    def test_product_practice_changes_focus_with_keyboard(self):
+    def test_delivery_native_jump_is_keyboard_operable(self):
         self.page.goto(BASE, wait_until='networkidle')
-        control = self.page.get_by_role('button', name='Validate', exact=True)
+        control = self.page.get_by_role('navigation', name='Delivery stages').get_by_role('link', name='Validate', exact=True)
         expect(control).to_be_visible()
         control.focus()
         self.page.keyboard.press('Enter')
-        expect(control).to_have_attribute('aria-pressed', 'true')
-        expect(self.page.locator('#lifecycle-heading')).to_have_text('Review, evaluate, learn and iterate.')
-        expect(self.page.locator('#lifecycle-description')).to_contain_text('guardrails')
+        self.page.wait_for_url('**/#delivery-validate')
+        expect(control).to_have_attribute('aria-current', 'step')
+        expect(self.page.locator('#delivery-validate h3')).to_have_text('Review, evaluate, learn and iterate.')
+        expect(self.page.locator('#delivery-validate .delivery-chapter__description')).to_contain_text('guardrails')
+        expect(self.page.locator('[data-delivery-stage]')).to_have_count(7)
         self.assertEqual(self.errors, [])
 
     def test_theme_respects_system_and_persists_explicit_override(self):
