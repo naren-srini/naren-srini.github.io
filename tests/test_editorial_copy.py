@@ -1,0 +1,92 @@
+"""Public copy must read as a portfolio, not an imported-profile report."""
+import json
+import os
+import re
+import unittest
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import urlparse
+from urllib.request import urlopen
+
+from test_navigation import EXISTING_ROUTES
+
+BASE = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4325").rstrip("/")
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PublicCopy(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ignored = 0
+        self.copy = []
+        self.profile_links = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag in ("script", "style"):
+            self.ignored += 1
+        if self.ignored:
+            return
+        self.copy.extend(values[key] for key in ("aria-label", "alt", "title") if values.get(key))
+        if tag == "meta" and (values.get("name") or values.get("property")) in (
+            "description", "og:description", "twitter:description", "og:title", "twitter:title"
+        ):
+            self.copy.append(values.get("content", ""))
+        if tag == "a" and values.get("href"):
+            href = values.get("href") or ""
+            host = urlparse(href).hostname or ""
+            if host == "linkedin.com" or host.endswith(".linkedin.com"):
+                self.profile_links.append(href)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.ignored -= 1
+
+    def handle_data(self, data):
+        if not self.ignored:
+            self.copy.append(data)
+
+
+def pages():
+    result = {}
+    for route in [*EXISTING_ROUTES, "/404.html"]:
+        try:
+            response = urlopen(BASE + route, timeout=15)
+        except HTTPError as error:
+            if route != "/404.html" or error.code != 404:
+                raise
+            response = error
+        parser = PublicCopy()
+        parser.feed(response.read().decode("utf-8"))
+        result[route] = parser
+    return result
+
+
+class EditorialCopyTests(unittest.TestCase):
+    def test_public_copy_has_no_platform_source_labels_or_import_scaffolding(self):
+        forbidden = re.compile(
+            r"\blinkedin\b|\bsource boundary\b|\bproduct account supplied\b|"
+            r"\bmy supplied\b|\bsupplied profile\b|\breproduced from my\b|"
+            r"\bno public paper link supplied\b|\bsource:\s*first-person\b|"
+            r"\bfull supplied abstract\b", re.I
+        )
+        findings = []
+        for route, parsed in pages().items():
+            text = " ".join(" ".join(parsed.copy).split())
+            for match in forbidden.finditer(text):
+                findings.append({"route": route, "copy": text[max(0, match.start()-45):match.end()+65]})
+        self.assertEqual(findings, [], json.dumps(findings, indent=2, ensure_ascii=False))
+
+    def test_existing_professional_and_author_links_remain_intact(self):
+        baseline = json.loads((ROOT / "tests/fixtures/editorial-links.json").read_text())
+        current = pages()
+        self.assertEqual(set(current), set(baseline))
+        for route, expected in baseline.items():
+            with self.subTest(route=route):
+                self.assertEqual(Counter(current[route].profile_links), Counter(expected))
+
+
+if __name__ == "__main__":
+    unittest.main()

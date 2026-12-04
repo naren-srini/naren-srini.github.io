@@ -1,15 +1,14 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 import Arrow from "../components/Arrow.astro";
-import { lifecycle } from "../data/product-practice";
+import DeliveryJourney from "../components/DeliveryJourney.astro";
 import ProductPreviews from "../components/ProductPreviews.astro";
 import "../styles/studio.css";
-const first = lifecycle[0];
 ---
 
 <PortfolioLayout
   title="Naren Srini — Research, design & AI product engineering"
-  description="Senior AI Research Engineer taking business problems through exploratory research, product design, engineering, evaluation, production and a maintainable handover."
+  description="Senior AI Research Engineer connecting business needs with exploratory research, product design, engineering, evaluation, production and a maintainable handover."
 >
   <section class="product-intro" aria-labelledby="intro-name">
     <div class="identity-line">
@@ -21,9 +20,9 @@ const first = lifecycle[0];
       I research, design <br />and <span>build AI products.</span>
     </p>
     <p class="product-intro-copy">
-      From the first business question to production and handover. I connect
-      exploratory research with customer needs, product design and the
-      engineering that makes an AI system useful beyond a demo.
+      I connect exploratory research with customer needs, product design and
+      engineering, from the first business question to production and handover.
+      I build AI systems to be useful beyond a demo.
     </p>
     <p class="role-line">
       Senior AI Research Engineer · Manulife · Applied AI Research · Greater
@@ -35,6 +34,8 @@ const first = lifecycle[0];
     </div>
   </section>
 
+  <DeliveryJourney />
+
   <section
     class="product-work"
     id="selected-work"
@@ -42,8 +43,8 @@ const first = lifecycle[0];
   >
     <div class="section-heading">
       <h2 id="work-heading">Selected work</h2><p>
-        Products I’ve built at Manulife, working from business context toward an
-        engineered solution.
+        At Manulife, I’ve helped build these products, starting with the
+        business context and developing an engineered solution.
       </p>
     </div>
     <ProductPreviews idPrefix="home" />
@@ -54,167 +55,14 @@ const first = lifecycle[0];
     </p>
   </section>
 
-  <section
-    class="lifecycle-section"
-    id="how-i-work"
-    aria-labelledby="lifecycle-title"
-  >
-    <div class="section-heading">
-      <h2 id="lifecycle-title">
-        The whole product. <br />Not just the model.
-      </h2><p>
-        Research-led, forward-deployed in approach: understand the domain, shape
-        the product, engineer it, and leave a stable foundation for the next
-        team.
-      </p>
-    </div>
-    <div class="lifecycle" data-lifecycle-root>
-      <div
-        class="lifecycle-controls"
-        role="group"
-        aria-label="Explore my product-building practice"
-      >
-        {
-          lifecycle.map((step, index) => (
-            <button
-              type="button"
-              data-lifecycle={step.id}
-              aria-label={step.title}
-              aria-controls="lifecycle-panel"
-              aria-pressed={index === 0}
-            >
-              <>
-                <span class="step-number" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <span>{step.title}</span>
-              </>
-            </button>
-          ))
-        }
-      </div>
-      <div
-        class="lifecycle-panel"
-        id="lifecycle-panel"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        <h3 id="lifecycle-heading">{first.heading}</h3><div>
-          <p id="lifecycle-description">{first.description}</p><p
-            class="lifecycle-output"
-          >
-            <strong>What this creates</strong><span id="lifecycle-output"
-              >{first.output}</span
-            >
-          </p>
-        </div>
-      </div>
-      <noscript
-        ><div class="lifecycle-static">
-          {
-            lifecycle.slice(1).map(step => (
-              <article>
-                <>
-                  <h3>{step.heading}</h3>
-                  <p>{step.description}</p>
-                </>
-              </article>
-            ))
-          }
-        </div></noscript
-      >
-    </div>
-    <p class="process-note">
-      A way to explore the work, not a waterfall. Feedback and evaluation
-      continually feed back into research, design and engineering.
-    </p>
-  </section>
-
-  <section class="practice-section" aria-labelledby="practice-title">
-    <div class="section-heading">
-      <h2 id="practice-title">Depth across the work.</h2><p>
-        The tools change. Thinking across the customer, the system and the team
-        remains the through-line.
-      </p>
-    </div>
-    <div class="practice-list">
-      <article>
-        <h3>Customer & product</h3><div>
-          <p>
-            I start with the domain and the people using the product.
-            Stakeholder baselines, user experience, interface design and
-            business outcomes shape what gets built—not just what a model makes
-            possible.
-          </p><p>
-            That perspective predates AI: client-facing web strategy and
-            user-experience analysis at Business Setup Worldwide, then
-            smart-city architecture and solution demonstrations at CBS and
-            @Assist.
-          </p><a
-            href="/experience/#business-setup-worldwide-frontend-web-developer"
-            >Business Setup Worldwide experience <Arrow /></a
-          >
-        </div>
-      </article>
-      <article>
-        <h3>Research & models</h3><div>
-          <p>
-            Exploratory research helps me find new approaches rather than apply
-            the same pattern to every problem. In Applied AI Research, my work
-            includes reasoning-centric agents and Small Language
-            Models—fine-tuning, distillation, quantization and measuring
-            performance in real use.
-          </p><p>
-            I connect the investigation to readiness, practical constraints and
-            an implementation roadmap.
-          </p><a href="/experience/#manulife-senior-ai-research-engineer"
-            >Manulife research experience <Arrow /></a
-          >
-        </div>
-      </article>
-      <article>
-        <h3>Engineering & evidence</h3><div>
-          <p>
-            Production needs more than a capable model. My work spans scalable
-            services, deployment, GenAI observability with MLflow 3+ and
-            OpenTelemetry, and custom evaluation pipelines using DeepEval.
-          </p><p>
-            Earlier Manulife work covered grounding, reasoning robustness,
-            tool-use correctness and failure analysis. At AVO, the same systems
-            discipline connected executive RAG applications, real-time
-            industrial data and predictive-maintenance models.
-          </p><a href="/work/evaluation-observability/"
-            >Read the evaluation case study <Arrow /></a
-          >
-        </div>
-      </article>
-      <article>
-        <h3>Delivery & handover</h3><div>
-          <p>
-            I use presentations and working demos to explain the idea, invite
-            feedback and build stakeholder confidence. I continue owning the
-            product design and engineering through delivery—not just the first
-            convincing demonstration.
-          </p><p>
-            The handover includes professional documentation of architecture,
-            product decisions, processes and interaction history, so other AI
-            engineers can maintain and extend the product on a stable base.
-          </p><a href="/about/#practice"
-            >Read about my product-building approach <Arrow /></a
-          >
-        </div>
-      </article>
-    </div>
-  </section>
-
   <section class="research-letter" aria-labelledby="research-title">
     <div>
       <h2 id="research-title">Safety signals. <br />Product decisions.</h2><p>
-        One question behind my Responsible AI research: when a service detects a
-        concern, what should the product actually do?
+        My Responsible AI research asks what a product should do when a service
+        detects a concern.
       </p><p>
         Explore a policy-decision layer that separates detection from
-        product-owned actions, and a calibration method informed by two
+        product-owned actions and a calibration method informed by two
         financial-services assistants.
       </p><a class="button primary" href="/research/safety-signals/"
         >Explore the research <Arrow /></a
@@ -232,9 +80,9 @@ const first = lifecycle[0];
           >297 labeled prompts</strong
         > and 178 evaluated configurations.
       </p><p class="source-note">
-        Reported boundary-case results, not a general performance claim. The
-        case study includes the evaluation scope, full supplied abstract and a
-        clearly labeled illustrative exploration.
+        These are reported boundary-case results, not a general performance
+        claim. The case study includes the evaluation scope, original research
+        abstract and a clearly labeled illustrative exploration.
       </p><a class="text-action" href="/research/">All publications <Arrow /></a
       >
     </div>
@@ -271,20 +119,17 @@ const first = lifecycle[0];
     <div>
       <h2>Start with a problem <br />worth understanding.</h2><p>
         Have a role that connects research, product thinking and production
-        engineering? Connect with me on LinkedIn to discuss the team, the
-        problem and what I could help build.
+        engineering? Connect with me to discuss the team, the problem and what I
+        could help build.
       </p>
     </div><div class="contact-actions">
       <a
         class="button primary"
         href="https://www.linkedin.com/in/snarayanan-dev/"
-        >Connect on LinkedIn <Arrow /></a
+        >Discuss a role <Arrow /></a
       ><a class="text-action" href="https://github.com/naren-srini"
         >Explore my GitHub <Arrow /></a
       >
     </div>
   </section>
-  <script>
-    import "../scripts/product-lifecycle";
-  </script>
 </PortfolioLayout>

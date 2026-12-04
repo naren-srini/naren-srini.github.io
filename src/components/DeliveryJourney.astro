@@ -1,0 +1,125 @@
+---
+import { lifecycle } from "../data/product-practice";
+import Arrow from "./Arrow.astro";
+import "../styles/delivery-journey.css";
+const reading = {
+  research: {
+    href: "/experience/#manulife-senior-ai-research-engineer",
+    label: "Manulife research experience",
+  },
+  validate: {
+    href: "/work/evaluation-observability/",
+    label: "Explore evaluation work",
+  },
+  handover: {
+    href: "/about/#practice",
+    label: "Read about my product-building approach",
+  },
+};
+---
+
+<section
+  class="delivery-journey"
+  id="how-i-work"
+  aria-labelledby="delivery-title"
+  data-delivery-journey
+>
+  <div class="section-heading">
+    <h2 id="delivery-title">How I deliver AI products.</h2>
+    <p>
+      My approach is research-led and forward-deployed: I understand the domain,
+      shape the product, engineer it and leave a stable foundation for the next
+      team.
+    </p>
+  </div>
+  <div class="delivery-layout">
+    <nav
+      class="delivery-guide"
+      aria-label="Delivery stages"
+      data-delivery-guide
+    >
+      <p class="delivery-guide__position">
+        Stage <span data-delivery-position>01</span>{" "}
+        <span>of 07</span>
+      </p>
+      <div class="delivery-guide__progress" aria-hidden="true">
+        <span></span>
+      </div>
+      <div class="delivery-guide__scroller" data-delivery-scroller>
+        <ol>
+          {
+            lifecycle.map((step, index) => (
+              <li>
+                <a href={`#delivery-${step.id}`} data-delivery-link={step.id}>
+                  <span class="delivery-guide__number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{step.title}</span>
+                  <svg
+                    class="delivery-guide__pointer"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 12h14m-5-5 5 5-5 5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </nav>
+    <div class="delivery-chapters">
+      {
+        lifecycle.map((step, index) => {
+          const link = reading[step.id as keyof typeof reading];
+          return (
+            <article
+              class="delivery-chapter"
+              id={`delivery-${step.id}`}
+              data-delivery-stage={step.id}
+              aria-labelledby={`delivery-heading-${step.id}`}
+            >
+              <span class="delivery-chapter__number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div class="delivery-chapter__body">
+                <h3 id={`delivery-heading-${step.id}`}>{step.heading}</h3>
+                <p class="delivery-chapter__description">{step.description}</p>
+                <p class="delivery-chapter__output">
+                  <>
+                    <strong>What this creates</strong>
+                    <span>{step.output}</span>
+                  </>
+                </p>
+                {link && (
+                  <a class="delivery-chapter__reading" href={link.href}>
+                    {link.label}
+                    <Arrow />
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+  <p class="delivery-note">
+    These stages are a way to explore the work, not a rigid sequence. Feedback
+    and evaluation continually inform research, design and engineering.
+  </p>
+</section>
+
+<script>
+  import "../scripts/product-lifecycle";
+</script>

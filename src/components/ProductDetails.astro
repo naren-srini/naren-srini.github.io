@@ -11,9 +11,9 @@ const Heading = variant === "page" ? "h2" : "h3";
 const sections = [
   ["Business context", product.details.businessContext],
   ["What I contributed", product.details.contribution],
-  ["Delivery & available evidence", product.details.delivery],
+  ["Delivery", product.details.delivery],
   ["Broader role context", product.details.broaderRoleContext],
-  ["Source boundary", product.details.sourceBoundary],
+  ["Scope of this overview", product.details.sourceBoundary],
 ];
 ---
 
@@ -42,7 +42,7 @@ const sections = [
       ))
     }
     <div class="product-detail-sources">
-      <p>Product account supplied by Naren Srini. Broader role sources:</p>
+      <p>More about my work:</p>
       <ul>
         {
           product.details.sources.map(source => (

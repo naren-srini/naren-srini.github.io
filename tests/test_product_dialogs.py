@@ -137,7 +137,7 @@ class ProductDialogTests(unittest.TestCase):
                     body = dialog.locator(".product-dialog-body")
                     body.evaluate("el => el.scrollTop = el.scrollHeight")
                     self.assertGreater(body.evaluate("el => el.scrollTop"), 0)
-                    expect(dialog.get_by_role("link", name="LinkedIn Experience source", exact=True)).to_be_in_viewport()
+                    expect(dialog.get_by_role("link", name="Professional experience", exact=True)).to_be_in_viewport()
                     expect(dialog.get_by_role("button", name="Close product details", exact=True)).to_be_in_viewport()
                     expect(dialog.get_by_role("button", name="Close", exact=True)).to_be_in_viewport()
                     page.keyboard.press("Escape")
@@ -201,9 +201,9 @@ class ProductDialogTests(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                     expect(page.locator("main h1")).to_have_text(name)
                     expect(page.locator("main")).to_contain_text(business)
-                    for heading in ["Business context", "What I contributed", "Delivery & available evidence", "Broader role context", "Source boundary"]:
+                    for heading in ["Business context", "What I contributed", "Delivery", "Broader role context", "Scope of this overview"]:
                         expect(page.get_by_role("heading", name=heading, exact=True)).to_be_visible()
-                    expect(page.get_by_role("link", name="LinkedIn Experience source", exact=True)).to_have_attribute("href", "https://www.linkedin.com/in/snarayanan-dev/details/experience/")
+                    expect(page.get_by_role("link", name="Professional experience", exact=True)).to_have_attribute("href", "https://www.linkedin.com/in/snarayanan-dev/details/experience/")
                     expect(page.locator("main")).not_to_contain_text("20%")
             page.set_default_timeout(5000)
             page.goto(BASE + "/work/")

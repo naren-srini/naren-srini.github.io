@@ -1,8 +1,37 @@
-# Ignore Astro files
-*.astro
-
-# Ignore node_modules directory
+# Keep required Astro source; exclude generated and local-only material.
 node_modules/
-
-# Ignore build output
 dist/
+.astro/
+.git
+.git/**
+.github/
+.hermes/
+.impeccable/
+.venv/
+__pycache__/
+.pnpm-store/
+test-results/
+public/pagefind/
+.DS_Store
+*.log
+
+# Never upload local environment files or credentials to a build context.
+.env
+.env.*
+**/.env
+**/.env.*
+.ssh/
+.aws/
+.azure/
+**/.ssh/**
+**/.aws/**
+**/.azure/**
+*.pem
+*.key
+*.p12
+*.pfx
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+compose.override.yaml

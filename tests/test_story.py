@@ -48,7 +48,7 @@ class StoryTests(unittest.TestCase):
             expect(item.get_by_role("heading", level=3)).to_have_text(name)
             expect(item).to_contain_text(context)
             expect(item.locator("[data-product-contribution-text]")).not_to_be_empty()
-            expect(item.locator("[data-product-source]")).to_contain_text("first-person")
+            self.assertNotIn("Source:", item.inner_text())
             self.assertNotRegex(item.inner_text(), r"\d+%|MLflow|DeepEval|Qdrant|RAG|sole|single-handed")
         expect(self.page.locator("#advisor-underwriting")).to_contain_text("cross-functional team")
         expect(self.page.locator("#advisor-underwriting")).to_contain_text("handed")
@@ -57,15 +57,18 @@ class StoryTests(unittest.TestCase):
         for evidence in ["Forge", "Best Engineers", "Business Setup Worldwide", "CBS Japan", "@Assist", "overlap", "RabbitMQ", "TypeScript", "AVO", "Qdrant", "XGBoost", "Prophet", "Monte Carlo", "MLflow 3+", "OpenTelemetry", "DeepEval", "Responsible AI", "architecture", "handover"]:
             self.assertIn(evidence, main)
         self.assertNotRegex(main, r"\bsole (author|builder|owner)\b|single-handed")
-        self.assertGreaterEqual(len(main.split()), 900)
+        # The editorial pass removes repeated source labels; retain a depth
+        # guard without padding the personal story to meet the old word floor.
+        self.assertGreaterEqual(len(main.split()), 850)
         self.assertLessEqual(len(main.split()), 1200)
         links = {
-            "LinkedIn experience": "https://www.linkedin.com/in/snarayanan-dev/details/experience/",
+            "Professional experience": "https://www.linkedin.com/in/snarayanan-dev/details/experience/",
             "Explore the research": "/research/safety-signals/",
-            "Back to work": "/work/",
+            "career record": "/experience/",
         }
         for label, href in links.items():
             expect(self.page.locator(".story").get_by_role("link", name=label, exact=True)).to_have_attribute("href", href)
+        expect(self.page.get_by_role("navigation", name="Profile next steps").get_by_role("link", name="Discuss a role", exact=True)).to_have_attribute("href", "/contact/")
 
     def test_story_reading_layout_adapts_without_hidden_content(self):
         self.page.goto(BASE + "/about/", wait_until="networkidle")

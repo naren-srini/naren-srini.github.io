@@ -224,7 +224,7 @@ class NavigationTests(unittest.TestCase):
         finally:
             context.close()
 
-    def test_native_transitions_fade_only_main_and_respect_reduced_motion(self):
+    def test_native_transitions_keep_the_masthead_steady_and_respect_reduced_motion(self):
         self.page.add_init_script("window.addEventListener('pagereveal', e => window.__nativePageTransition = Boolean(e.viewTransition))")
         for reduced, navigation, scroll in [("no-preference", "auto", "smooth"), ("reduce", "none", "auto")]:
             with self.subTest(reduced=reduced):
@@ -243,15 +243,15 @@ class NavigationTests(unittest.TestCase):
                 self.assertTrue(rules, "No browser-native cross-document transition opt-in")
                 self.assertIn("navigation: " + navigation, rules[-1])
                 self.assertEqual(self.page.locator("html").evaluate("e => getComputedStyle(e).scrollBehavior"), scroll)
-                self.assertEqual(self.page.locator("html").evaluate("e => getComputedStyle(e).viewTransitionName"), "none")
-                self.assertEqual(self.page.locator(".site-header").evaluate("e => getComputedStyle(e).viewTransitionName"), "none")
-                self.assertEqual(self.page.locator("main").evaluate("e => getComputedStyle(e).viewTransitionName"), "page-content")
-                duration = self.page.evaluate("getComputedStyle(document.documentElement,'::view-transition-new(page-content)').animationDuration")
+                self.assertEqual(self.page.locator("html").evaluate("e => getComputedStyle(e).viewTransitionName"), "root")
+                self.assertEqual(self.page.locator(".site-header").evaluate("e => getComputedStyle(e).viewTransitionName"), "portfolio-masthead")
+                self.assertEqual(self.page.locator("main").evaluate("e => getComputedStyle(e).viewTransitionName"), "none")
+                duration = self.page.evaluate("getComputedStyle(document.documentElement,'::view-transition-new(root)').animationDuration")
                 if reduced == "no-preference":
                     self.assertGreaterEqual(float(duration.rstrip("s")), 0.16)
-                    self.assertLessEqual(float(duration.rstrip("s")), 0.2)
+                    self.assertLessEqual(float(duration.rstrip("s")), 0.28)
                 else:
-                    animation = self.page.evaluate("getComputedStyle(document.documentElement,'::view-transition-new(page-content)').animationName")
+                    animation = self.page.evaluate("getComputedStyle(document.documentElement,'::view-transition-new(root)').animationName")
                     self.assertEqual(animation, "none")
                 self.page.evaluate("window.__documentMarker='old-document'")
                 self.page.locator("#primary-navigation").get_by_role("link", name="Experience", exact=True).click()
@@ -282,7 +282,7 @@ class NavigationTests(unittest.TestCase):
             page.goto(BASE + "/", wait_until="networkidle")
             page.locator("#primary-navigation").get_by_role("link", name="Contact", exact=True).click()
             expect(page.locator("main h1")).to_have_text("Contact")
-            expect(page.locator("main").get_by_role("link", name="LinkedIn", exact=True)).to_be_visible()
+            expect(page.locator("main").get_by_role("link", name="Connect", exact=True)).to_be_visible()
             expect(page.locator("main").get_by_role("link", name="GitHub", exact=True)).to_be_visible()
         finally:
             context.close()

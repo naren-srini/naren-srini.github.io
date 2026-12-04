@@ -53,7 +53,7 @@ class ResearchCaseTest(unittest.TestCase):
                 abstract.locator("summary").click()
                 expect(abstract).to_contain_text("178 unique configurations")
                 expect(abstract.locator(".katex")).to_have_count(4)
-                expect(main.get_by_role("link", name="Source: LinkedIn", exact=True)).to_have_attribute("href", "https://www.linkedin.com/in/snarayanan-dev/")
+                expect(main.get_by_role("link", name="Research record", exact=True)).to_have_attribute("href", "https://www.linkedin.com/in/snarayanan-dev/")
                 for name, href in [
                     ("Back to research", "/research/"),
                 ]:

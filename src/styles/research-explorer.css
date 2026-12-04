@@ -5,7 +5,7 @@
   background: var(--surface);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.65;
 }
 
@@ -25,7 +25,7 @@
 }
 
 .research-explorer__intro strong {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 650;
 }
 
@@ -57,7 +57,7 @@
 
 .research-explorer__hint {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .research-explorer__field {
@@ -69,7 +69,7 @@
 .research-explorer__decision-label,
 .research-explorer__signal dt {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 550;
   line-height: 1.5;
 }
@@ -85,7 +85,7 @@
   background: var(--ground);
   color: var(--ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 0.9375rem;
   cursor: pointer;
   transition: border-color 150ms ease-out;
 }
@@ -96,7 +96,7 @@
 
 .research-explorer__field-note {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.6;
 }
 
@@ -110,7 +110,7 @@
 .research-explorer [data-lab-history] {
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -131,7 +131,7 @@
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -157,7 +157,7 @@
 .research-explorer__signal dd {
   margin-top: 6px;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 550;
 }
 
@@ -169,7 +169,7 @@
   margin-top: 10px;
   color: var(--accent);
   font-family: var(--display);
-  font-size: clamp(30px, 3.8vw, 48px);
+  font-size: clamp(1.875rem, 3.8vw, 3rem);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.12;
@@ -194,7 +194,7 @@
   max-width: 52ch;
   min-height: 5em;
   margin-top: 20px;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .research-explorer .research-explorer__separation,
@@ -202,7 +202,7 @@
   max-width: 55ch;
   margin-top: 24px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .research-explorer__notes {
@@ -214,7 +214,7 @@
   width: fit-content;
   min-height: 44px;
   padding: 12px 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   cursor: pointer;
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -240,7 +240,7 @@
   max-width: 95ch;
   margin-top: 8px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.7;
 }
 
@@ -282,7 +282,7 @@
   }
 
   .research-explorer .research-explorer__action {
-    font-size: clamp(30px, 8vw, 40px);
+    font-size: clamp(1.875rem, 8vw, 2.5rem);
   }
 
   .research-explorer .research-explorer__decision-label {
@@ -303,6 +303,5 @@
   .research-explorer *::before,
   .research-explorer *::after {
     animation: none !important;
-    transition: none !important;
   }
 }

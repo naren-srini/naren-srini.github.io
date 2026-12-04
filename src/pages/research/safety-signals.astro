@@ -21,6 +21,11 @@ const publication = archive.publications[0];
         product should do next. This research examines the layer between those
         two jobs.
       </p>
+      <p class="source-note" data-research-collaboration>
+        This research is a collaboration with {
+          publication.authors.map(author => author.name).join(", and ")
+        }. Reported results reflect the team's work.
+      </p>
       <dl class="rcase-facts" aria-label="Research submission details">
         <div><dt>Status</dt><dd>{publication.status}</dd></div>
         <div><dt>Submitted to</dt><dd>{publication.venue}</dd></div>
@@ -93,8 +98,8 @@ const publication = archive.publications[0];
         <p>
           This separation makes the policy itself inspectable: the decision can
           be calibrated for a product rather than treated as an inseparable part
-          of the detector. It also makes session history an explicit input,
-          rather than judging each request in isolation.
+          of the detector. The policy also treats session history as an explicit
+          input instead of judging each request in isolation.
         </p>
       </div>
     </section>
@@ -163,15 +168,15 @@ const publication = archive.publications[0];
         <p class="rcase-scope" id="results-scope">
           <strong>Scope matters.</strong> These are reported results for Product A’s
           boundary-case population, not general performance across products, users
-          or all prompts. The table describes selected policy tuning, not a benchmark
+          or all prompts. The table reports the results of policy tuning, not a benchmark
           run on this website.
         </p>
         <p>
           The abstract also describes comparisons with zero-shot Llama Guard~3
           and HarmBench, alongside Product B feedback, diagnostics and load
-          testing. Those are complementary evidence about moderation, scope
-          refusals, cross-product diagnosis and operations—not a basis for
-          extending the table’s numbers to a second product.
+          testing. Together, these provide complementary evidence about
+          moderation, scope refusals, cross-product diagnosis and operations—not
+          a basis for extending the table’s numbers to a second product.
         </p>
       </div>
     </section>
@@ -208,8 +213,8 @@ const publication = archive.publications[0];
           The explorer illustrates the idea with authored synthetic rules. It
           does not reproduce the search, prompts, thresholds or evaluation, and
           its decisions are not research results. This case is based on the
-          public-profile abstract. A full paper PDF and implementation are not
-          linked here. The work is a submission, not an accepted paper.
+          research abstract. A full paper PDF and implementation are not linked
+          here. The work is a submission, not an accepted paper.
         </p>
       </div>
     </section>
@@ -218,8 +223,8 @@ const publication = archive.publications[0];
       <h2 id="research-title">The research behind the case.</h2>
       <p class="rcase-paper-title">{publication.title}</p>
       <p class="rcase-source-note">
-        Methods and results are summarized from the public-profile abstract.
-        <a href={publication.source}>Source: LinkedIn</a>.
+        Methods and reported results are summarized from the original abstract.
+        <a href={publication.source}>Research record</a>.
       </p>
       <details class="rcase-abstract" id="abstract">
         <summary>Read the original abstract</summary>
@@ -237,6 +242,7 @@ const publication = archive.publications[0];
 
     <nav class="rcase-next" aria-label="Research navigation">
       <a class="rcase-link" href="/research/">Back to research <Arrow /></a>
+      <a class="rcase-link" href="/contact/">Discuss a role <Arrow /></a>
     </nav>
   </article>
 </PortfolioLayout>

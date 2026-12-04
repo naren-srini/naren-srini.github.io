@@ -7,6 +7,11 @@ html {
 .skip-link {
   z-index: 100;
 }
+@media print {
+  .skip-link {
+    display: none;
+  }
+}
 .site-header {
   position: sticky;
   top: 0;
@@ -52,11 +57,12 @@ html {
 .site-header .primary-navigation a {
   min-height: 44px;
   min-width: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 .header-utilities {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
 }
@@ -87,7 +93,7 @@ html {
 }
 .page-context {
   padding-top: 20px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .breadcrumbs ol,
 .context-navigation ul {
@@ -166,7 +172,7 @@ html {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 @media (max-width: 1100px) {
@@ -225,6 +231,8 @@ html {
     padding-block: 0;
   }
   .site-header .wordmark {
+    flex: 1;
+    min-width: 0;
     min-height: 64px;
   }
   .menu-toggle:not([hidden]) {
@@ -239,7 +247,7 @@ html {
     border-radius: 6px;
     background: var(--ground);
     color: var(--ink);
-    font: 500 14px/1.4 var(--body);
+    font: 500 0.875rem/1.4 var(--body);
     cursor: pointer;
   }
   .menu-toggle:hover,
@@ -278,7 +286,7 @@ html {
   .site-header .primary-navigation a {
     display: flex;
     justify-content: flex-start;
-    font-size: 16px;
+    font-size: 1rem;
   }
   .header-utilities {
     margin: 0;
@@ -289,7 +297,7 @@ html {
   .search-utility {
     justify-content: flex-start;
     gap: 8px;
-    font-size: 14px;
+    font-size: 0.875rem;
     text-underline-offset: 4px;
   }
   .search-utility-label {
@@ -297,50 +305,6 @@ html {
   }
   .site-header .theme-field label {
     display: inline;
-  }
-}
-/* Native MPA animation: no route interception or script lifecycle changes.
-   https://docs.astro.build/en/guides/view-transitions/#differences-between-browser-native-view-transitions-and-astros-clientrouter */
-@view-transition {
-  navigation: auto;
-}
-html,
-.site-header {
-  view-transition-name: none;
-}
-main#main {
-  view-transition-name: page-content;
-}
-::view-transition-group(page-content) {
-  animation-duration: 180ms;
-}
-::view-transition-old(page-content) {
-  animation: content-fade-out 180ms ease-out both;
-}
-::view-transition-new(page-content) {
-  animation: content-fade-in 180ms ease-out both;
-}
-@keyframes content-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes content-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-  ::view-transition-group(page-content),
-  ::view-transition-old(page-content),
-  ::view-transition-new(page-content) {
-    animation: none;
   }
 }
 @media (max-width: 600px) {

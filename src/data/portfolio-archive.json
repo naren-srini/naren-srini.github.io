@@ -61,10 +61,10 @@
       "title": "Cyberphysical Security (IoT): A Survey of the Internet Protocol Suite for Internet of Things Security",
       "dates": "Oct 2020 – Dec 2020",
       "association": "University of Windsor",
-      "summary": "Detailed survey of Internet of Things Security (IoT Sec) primarily by analyzing the Internet Protocol Suite in the Cyberphysical systems.",
+      "summary": "I surveyed Internet of Things Security (IoT Sec), focusing on the Internet Protocol Suite in cyberphysical systems.",
       "paragraphs": [
-        "Detailed survey of Internet of Things Security (IoT Sec) primarily by analyzing the Internet Protocol Suite in the Cyberphysical systems.",
-        "Keywords—Internet of Things (IoT), Cyber Physical Systems (CPS), IETF, Network security, Software security, Security Standards, Wireless Security, Authentication and Communication Security, Access Control, Key Management, Threat modelling, Firmware, Cryptography, E.U. Agency for Network and Information Security (ENISA), Cryptographic Standards for IoT."
+        "I conducted a detailed survey of Internet of Things Security (IoT Sec), focusing on the Internet Protocol Suite in cyberphysical systems.",
+        "Keywords: Internet of Things (IoT), Cyber Physical Systems (CPS), IETF, Network security, Software security, Security Standards, Wireless Security, Authentication and Communication Security, Access Control, Key Management, Threat modeling, Firmware, Cryptography, E.U. Agency for Network and Information Security (ENISA), Cryptographic Standards for IoT."
       ],
       "contributors": [],
       "url": "https://github.com/naren-srini/naren9997/blob/main/Cyberphysical%20System%20Security%20105192312.pdf",
@@ -75,11 +75,11 @@
       "title": "Design of Adaptive Channel Equalizer",
       "dates": "Aug 2020 – Dec 2020",
       "association": "University of Windsor",
-      "summary": "Design of an adaptive channel equalizer with training and blind modes to reduce inter-symbol interference, addressing multipath fading and Additive White Gaussian Noise (AWGN).",
+      "summary": "I studied the design of an adaptive channel equalizer with training and blind modes to reduce inter-symbol interference, addressing multipath fading and Additive White Gaussian Noise (AWGN).",
       "paragraphs": [
-        "The main aim of the project is to design an equalizer for the two modes one with training mode and another with blind mode. To design this, first we should have some knowledge about equalizer and their needs in communication.",
-        "Generally, Equalizer is a device that removes distortion incurred by signal when transmitted through channel [1]. When a signal is passed through multi-path fading scattering environment, the receiver receives a signal which are all constantly changing and delayed versions of the original signal. These symbols with delayed versions and overlapped version of original signal leads to Inter-symbol Interference.",
-        "In digital communication, Inter-symbol Interference is a serious problem as when the signals are distorted it will be difficult for the receiver to create original signal. The main purpose of the Equalizer is to reduce Inter-symbol Interference allowing fast recovery of the transmitted signals or symbols in communication and it also improves receiver’s performance. There are numerous signal delays before the process of equalization, this includes signal pre-processing activities such as Additive White Gaussian Noise (AWGN), the respective co-efficients are added into the system to tackle the noise before moving forward to suppressing the Inter-symbol Interference."
+        "I focused on designing an equalizer with two operating modes: training and blind. I first examined equalizers and their role in communication systems.",
+        "An equalizer removes distortion introduced when a signal passes through a communication channel [1]. In a multipath fading and scattering environment, the receiver receives delayed, constantly changing versions of the original signal. When these delayed versions overlap with the original signal, they cause inter-symbol interference.",
+        "In digital communication, inter-symbol interference makes it difficult for a receiver to reconstruct the original signal. Equalization aims to reduce this interference, support rapid recovery of transmitted signals or symbols, and improve receiver performance. I also considered signal delays and preprocessing, including Additive White Gaussian Noise (AWGN), with corresponding coefficients incorporated into the system to address noise before suppressing inter-symbol interference."
       ],
       "contributors": [],
       "url": "https://github.com/naren-srini/naren9997/blob/main/Final%20Project%20Report%20105192312.pdf",
@@ -90,10 +90,10 @@
       "title": "Integration of 5G VANET (Vehicular Ad-hoc Networks)",
       "dates": "Aug 2020 – Dec 2020",
       "association": "University of Windsor",
-      "summary": "Survey of integrating 5G with existing VANET standards for faster handovers, security, and safety, covering V2V, V2I, ProSe, mobile edge computing, network slicing, and traffic management.",
+      "summary": "I surveyed how 5G could integrate with existing VANET standards to support faster handovers and improve security and safety, covering V2V, V2I, ProSe, mobile edge computing, network slicing, and traffic management.",
       "paragraphs": [
-        "Network-based security is a becoming essential in the field of automobiles. In recent times, many automobile manufacturers are facing the huge pressure of converting ordinary vehicles into intelligent ones. Currently, Vehicular Ad Hoc Networks (VANET's) are the preferred choice for designing Intelligent Transport System (ITS). With a day to day advancements in the field of wireless communication have triggered interest in the development of VANET. In which, Vehicle-to-vehicle (V2V) and vehicle-to infrastructure (V2I) are the two features supported by VANET which uses wireless technologies like IEEE\n802.11p [1]. With the existing standards of VANET, it is difficult for the manufactures to exploit its full\npotential. For that purpose, researchers are opting for the 5G technology to be integrated with it. With this integration, there can be an improvement over faster handovers, security, and safety. This paper provides a brief overview of how 5G can be integrated with VANET and explains how it can be compatible with the existing VANET.",
-        "Keywords—Ad hoc networks, VANET, Intelligent Transportation System, 5G Networks, 5G Proximity Service (ProSe), Mobile Edge Computing (MEC), Network Slicing, Massive Machine Type Communication, 5G and IoT Gateways, Traffic Management, Vehicle to Cloud (V2C), Vehicle to Infrastructure (V2I), , Security Attacks in VANET, Applications of VANET,"
+        "Network-based security was becoming essential in the automotive industry as manufacturers faced pressure to make ordinary vehicles more intelligent. Vehicular Ad Hoc Networks (VANETs) were a preferred approach to designing an Intelligent Transport System (ITS). Advances in wireless communication had increased interest in VANET development. VANETs supported vehicle-to-vehicle (V2V) and vehicle-to-infrastructure (V2I) communication using wireless technologies such as IEEE 802.11p [1]. Existing VANET standards limited manufacturers' ability to realize the networks' full potential. I surveyed how integrating 5G could support faster handovers and improve security and safety while remaining compatible with existing VANETs.",
+        "Keywords: Ad hoc networks, VANET, Intelligent Transportation System, 5G Networks, 5G Proximity Service (ProSe), Mobile Edge Computing (MEC), Network Slicing, Massive Machine Type Communication, 5G and IoT Gateways, Traffic Management, Vehicle to Cloud (V2C), Vehicle to Infrastructure (V2I), Security Attacks in VANET, Applications of VANET."
       ],
       "contributors": [],
       "url": "https://github.com/naren-srini/naren9997/blob/main/FINAL%20Integration%20of%205G%20VANET-A%20Survey.pdf",
@@ -104,11 +104,11 @@
       "title": "Dynamic Wireless Charging of Electric Vehicles (EV)",
       "dates": "May 2020 – Sep 2020",
       "association": "University of Windsor",
-      "summary": "Analyze and design wireless charging technology standards for Electric Vehicles {EV} dynamically on the move.",
+      "summary": "I analyzed wireless charging technology standards and designed an approach to charging electric vehicles (EV) in motion.",
       "paragraphs": [
-        "Analyze and design wireless charging technology standards for Electric Vehicles {EV} dynamically on the move.",
-        "Project Brief:\nAdvancement in the battery technology and control systems has led to the rapid development of electric vehicles (EV). It has revolutionized the automotive industry by becoming a significant game-changer in the path towards reducing carbon emissions, and reliance on fossil fuels. In fact, electric vehicles with sophisticated electric power train offers impressive energy conversion rates when compared to conventional Internal Combustion (IC) engines. Offering a significant edge over IC engines, the electric vehicles have astonishing performance, high efficiency and provides an ideal platform for integrating future technologies.",
-        "Even though, numerous improvements in the battery system of the electric vehicles which has enabled the usage of electric vehicles in the recent years. At this stage, the major concern with electric vehicles is the 'Range Anxiety' that is created by limitations of the on-board battery pack. To address the issue, this project concentrates on power transfer to the electric vehicle while on the road by designing integrated wireless charging pads that are embedded inside the road network. Presenting the opportunity to conveniently charge the EV even when driving on these road network. This method not only increases the range, but also charges the battery pack when the vehicle is on the road. Greatly, reducing the charging time of the electric vehicles. Furthermore, accelerates the development of electric vehicle mobility solutions, fleet electrification and bi-directional charging leading to Vehicle to Grid (V2G) adoption."
+        "I analyzed wireless charging technology standards and designed an approach to charging electric vehicles (EV) in motion.",
+        "Project Brief:\nAdvances in battery technology and control systems had accelerated the development of electric vehicles (EV), supporting efforts to reduce carbon emissions and reliance on fossil fuels. Compared with conventional Internal Combustion (IC) engines, sophisticated electric powertrains offered higher energy conversion efficiency, strong performance, and a platform for integrating future technologies.",
+        "Despite improvements in battery systems and wider EV adoption, onboard battery capacity remained a source of range anxiety. I focused on designing integrated wireless charging pads embedded in road networks to transfer power to vehicles in motion. The proposed approach was intended to extend vehicle range, recharge battery packs while driving, and reduce charging time. It also aimed to support EV mobility solutions, fleet electrification, and bi-directional charging that could contribute to Vehicle to Grid (V2G) adoption."
       ],
       "contributors": [
         "Abhishek Lakshminarayanan",
@@ -123,12 +123,12 @@
       "title": "Mitigating Harmful Algae Bloom in the Great Lakes",
       "dates": "Sep 2019 – Dec 2019",
       "association": "University of Windsor",
-      "summary": "Multi-stage Windsor-Essex proposal to mitigate harmful algae blooms through farm water management that prevents nutrient-rich runoff and custom pipe-based water aeration systems.",
+      "summary": "I contributed to a multi-stage Windsor-Essex proposal to mitigate harmful algae blooms through farm water management that prevents nutrient-rich runoff and custom pipe-based water aeration systems.",
       "paragraphs": [
-        "The Great Lakes have contributed numerous resources to the areas surrounding it while sustaining a significant population of nearly 56 million in and around the shores. The Great Lakes such as Lake Erie, Lake Ontario, and Lake Michigan play a major role in the quality of life of the people living and businesses operating in this region. Considering Lake Erie, has a population of nearly 12 million around its watershed, offering countless opportunities to the communities living in the region.",
-        "Rapid industrialization around the lakeshores in recent years has impaired Lake Erie’s diverse ecosystem, contributing to the pollution in the form of Harmful Algae Bloom (HAB). Meanwhile, the pollutants entering Lake Erie in the form of run-off water, sewage, and industrial effluents have consistently increased, creating disastrous effects on the communities living in the region.",
-        "Our proposal encompass simple yet effective methods to control the effects of eutrophication in the Windsor-Essex region. Our project proposal is a multi-stage process to reduce the harmful effects of eutrophication in lakes.\nFirst, we prevent the sources (i.e., nutrient-rich water) that cause eutrophication from entering into the lakes or river streams by practising effective farm water management practices.\nSecondly, we introduce custom-built systems that aerate water via pipes. The water aeration system can be beneficial for stagnant water resources as aeration of water discourages the formation of harmful algae.",
-        "According to the current climate change situation, any insufficiency of water can cause serious irreparable damage to the environment such as drought, famine, disease, poverty, loss of flora and fauna. In the long run, it is important to understand the vulnerability of freshwater resources by protecting it. By adapting innovative engineering solutions to tackle the problem of eutrophication, we as engineers believe that the effects of climate change can be reduced significantly."
+        "The Great Lakes sustain a population of nearly 56 million people in and around their shores and provide resources to the surrounding region. Lakes such as Lake Erie, Lake Ontario, and Lake Michigan support residents' quality of life and regional businesses. Lake Erie's watershed is home to nearly 12 million people, with the lake supporting community life and economic opportunities.",
+        "Rapid industrialization around the lakeshores had damaged Lake Erie's diverse ecosystem and contributed to pollution, including harmful algae blooms (HAB). Increasing runoff, sewage, and industrial effluents entering the lake had also harmed communities in the region.",
+        "I contributed to a multi-stage proposal to control eutrophication and reduce its harmful effects in the Windsor-Essex region.\nFirst, we proposed effective farm water management to prevent nutrient-rich runoff from entering lakes and river streams.\nSecond, we proposed custom-built pipe-based systems to aerate water. This approach could benefit stagnant water bodies, where aeration can discourage harmful algae formation.",
+        "Water shortages can cause irreversible environmental and social harm, including drought, famine, disease, poverty, and loss of flora and fauna. Our proposal emphasized understanding and protecting vulnerable freshwater resources. We viewed engineering solutions to eutrophication as one way to reduce the effects of climate change over the long term."
       ],
       "contributors": [
         "Jasmeet Kaur Dhindsa",
@@ -143,11 +143,11 @@
       "title": "Hybrid Renewable Energy Sources based Controller for Microgrid Applications",
       "dates": "Jan 2018 – Mar 2018",
       "association": "Forge Innovation & Ventures",
-      "summary": "Prototype hybrid renewable energy microgrid integrating distributed generation and storage, solar panels, DC-to-AC conversion, LabVIEW control simulation, and solar micro-inverter power electronics.",
+      "summary": "I designed a prototype hybrid renewable energy microgrid integrating distributed generation and storage, solar panels, DC-to-AC conversion, LabVIEW control simulation, and solar micro-inverter power electronics.",
       "paragraphs": [
-        "Designed a prototype Hybrid Renewable Energy Microgrid. Microgrid prototype consists of a Distributed renewable energy source, Distributed Energy storage. This project was designed to formulate a better way to integrate renewable energy systems into the main energy system. Solar Panel is used to simulate to renewable characteristics, the Inverter circuit is used to convert DC energy into AC for Loads. This project serves as a prototype for the development of microgrid and identify the difficulties in integrating the microgrid into to power system.",
-        "Designing control strategies and architecture microgrid system with hybrid renewable energy systems that are cleaner and more efficient, reliable and responsive.",
-        "1. Simulation using LabVIEW for Control Architecture.\n2. Architecture using Solar Micro Inverter, and Power electronics interfaces."
+        "I designed a prototype hybrid renewable energy microgrid with a distributed renewable energy source and distributed energy storage. The project explored how to integrate renewable energy systems into the main power system. A solar panel represented the renewable energy source, and an inverter circuit converted DC energy to AC for loads. The prototype was intended to support microgrid development and identify integration challenges.",
+        "I designed control strategies and a microgrid architecture for hybrid renewable energy systems, with the goals of cleaner generation and greater efficiency, reliability, and responsiveness.",
+        "1. I simulated the control architecture using LabVIEW.\n2. I designed the architecture using a Solar Micro Inverter and power electronics interfaces."
       ],
       "contributors": [],
       "url": null,
@@ -158,9 +158,9 @@
       "title": "One Point Student Verification by Mobile Application for AICTE Government of India",
       "dates": "Jan 2017 – Apr 2017",
       "association": "Anna University",
-      "summary": "Portable verification and validation of AICTE student documents, connecting government and cloud servers to an Android application using MySQL and Java.",
+      "summary": "I worked on a portable solution for verifying and validating AICTE student documents, connecting government and cloud servers to an Android application using MySQL and Java.",
       "paragraphs": [
-        "Solution for the portable verification and validation of student documents from AICTE by connecting the data from government server to cloud server and delivering the necessary information to the user via Android. \nPlatform: MySQL, Android Operating System, Java."
+        "I worked on a portable solution to verify and validate AICTE student documents by connecting data from a government server to a cloud server and delivering the required information through an Android application.\nPlatform: MySQL, Android Operating System, Java."
       ],
       "contributors": [
         "Sanjay Sakthivel",
@@ -174,9 +174,9 @@
       "title": "Automatic Forest fire detection system using LabVIEW",
       "dates": "Feb 2017 – Mar 2017",
       "association": "Anna University",
-      "summary": "LabVIEW forest-fire detection and wireless alerting using flame sensors, a myRIO FGPA board with Wi-Fi, and laptop-based monitoring.",
+      "summary": "I worked on a LabVIEW forest-fire detection and wireless alerting system using flame sensors, a myRIO FGPA board with Wi-Fi, and laptop-based monitoring.",
       "paragraphs": [
-        "Automatic forest fire detection and alarm system using LabVIEW. H/W used flame sensors, myRIO FGPA board with Wi-Fi, Laptop for monitoring. Independent monitoring system which alerts during forest fire scenarios wireless to the control center."
+        "I worked on an automatic forest-fire detection and alarm system using LabVIEW. The hardware included flame sensors, a myRIO FGPA board with Wi-Fi, and a laptop for monitoring. The independent monitoring system was designed to send wireless alerts to a control center during forest fires."
       ],
       "contributors": [
         "Benedict Joy",
@@ -190,9 +190,9 @@
       "title": "Vehicle Safety System using Arduino Mini",
       "dates": "Dec 2016 – Jan 2017",
       "association": "Anna University",
-      "summary": "Two-wheeler safety system using Arduino BLE Mini, accelerometer and gyroscope inputs, and a Bluetooth-connected Emergency First Responder application.",
+      "summary": "I designed a two-wheeler safety system using Arduino BLE Mini, accelerometer and gyroscope inputs, and a Bluetooth-connected Emergency First Responder application.",
       "paragraphs": [
-        "A Two-wheeler vehicle safety system design using Arduino BLE Mini. Accelerometer and Gyroscope are used to sense the vehicle acceleration and gyro-position according to a relative position set by the algorithm. The Arduino Mini is programmed to sense these i/p values and operate according to the algorithm. Emergency First Responder application is designed to receive the information via Bluetooth."
+        "I designed a two-wheeler vehicle safety system using Arduino BLE Mini. An accelerometer and gyroscope sensed the vehicle's acceleration and gyro-position relative to a position set by the algorithm. The Arduino Mini was programmed to read these input (i/p) values and respond according to the algorithm. An Emergency First Responder application was designed to receive the information via Bluetooth."
       ],
       "contributors": [],
       "url": null,
@@ -203,9 +203,9 @@
       "title": "Automatic Density based Traffic Signal system",
       "dates": "Mar 2016 – Apr 2016",
       "association": "Anna University",
-      "summary": "Traffic-density detection and signal control using an ATmega8 micro-controller and IR sensors as an alternative to timer-based traffic signals.",
+      "summary": "I worked on traffic-density detection and signal control using an ATmega8 micro-controller and IR sensors as an alternative to timer-based traffic signals.",
       "paragraphs": [
-        "Detecting the traffic density automatically and operate the traffic light system more efficiently than the existing timer based solution. Project based on ATmega8 micro-controller, IR sensors."
+        "I worked on an automatic traffic-density detection and signal-control system using an ATmega8 micro-controller and IR sensors. The goal was to operate traffic lights more efficiently than existing timer-based systems."
       ],
       "contributors": [],
       "url": null,
@@ -220,10 +220,10 @@
       "dates": "May 2025 - Jul 2025 · 3 mos",
       "cause": "Education",
       "paragraphs": [
-        "Mentored women and gender-diverse undergraduate students during an intensive AI prototyping sprint during the ninth cohort of the AI4Good Lab.",
-        "- Offered technical guidance and help team choose appropriate machine learning models, debug code, and optimize algorithms using tools like Python and PyTorch.",
-        "- Scope the capstone project while keeping project ideas realistic for a three-week development sprint while aligning them with AI-for-good principles.",
-        "- Provided industry insights to foster the next generation of diverse AI talent."
+        "I mentored women and gender-diverse undergraduate students during an intensive AI prototyping sprint in the ninth cohort of the AI4Good Lab.",
+        "- I offered technical guidance and helped the team choose appropriate machine learning models, debug code, and optimize algorithms using tools such as Python and PyTorch.",
+        "- I helped scope the capstone project, keeping ideas realistic for a three-week development sprint and aligned with AI-for-good principles.",
+        "- I shared industry insights to support the next generation of diverse AI talent."
       ],
       "source": "https://www.linkedin.com/in/snarayanan-dev/"
     },
@@ -234,9 +234,9 @@
       "dates": "Jan 2021 - Dec 2021 · 1 yr",
       "cause": "Science and Technology",
       "paragraphs": [
-        "Volunteered as a AI beta tester for GitHub Copilot Code during its technical preview phase in 2021, gaining early access to this generative AI code completion tool in its nascent stages. This experience was inspiring and instrumental in placing me at the forefront of the Generative AI field, well ahead of broader advancements such as the launch of ChatGPT. My contributions included:",
-        "- Engaging in meaningful discussions and knowledge sharing with fellow beta testers, which facilitated the identification and formulation of new features.\n- Exploring and identifying innovative use cases for generative AI in code completion, enhancing the tool's applicability and effectiveness.\n- Participating in an exclusive, closed-source preview project, which provided a unique opportunity to understand and influence the development process of a cutting-edge AI technology.\n- Providing valuable feedback through Pull Requests and emails, contributing to the overall improvement and user experience of GitHub Copilot.",
-        "This opportunity fueled my passion for AI-driven development tools and significantly advanced my expertise in the field, allowing me to stay ahead of the curve in Generative AI technologies."
+        "I volunteered as an AI beta tester for GitHub Copilot Code during its technical preview in 2021, gaining early access to the generative AI code completion tool. This gave me experience with generative AI before broader developments such as the launch of ChatGPT. My contributions included:",
+        "- I discussed ideas and shared knowledge with fellow beta testers to help identify and formulate new features.\n- I explored and identified new use cases for generative AI in code completion to improve the tool's applicability and effectiveness.\n- I participated in a closed-source preview project to understand the development process and provide input.\n- I provided feedback through Pull Requests and emails to help improve GitHub Copilot and its user experience.",
+        "The experience deepened my interest in AI-driven development tools and expanded my expertise in generative AI."
       ],
       "source": "https://www.linkedin.com/in/snarayanan-dev/"
     },
@@ -247,7 +247,7 @@
       "dates": "Feb 2021 - Jan 2022 · 1 yr",
       "cause": "Science and Technology",
       "paragraphs": [
-        "Volunteered with the City of Toronto to help develop new or changing digital services that are used by millions of residents. Mainly by participating in various activities such as surveys, focus groups, interactive online consultations, individual interviews."
+        "I volunteered with the City of Toronto to help develop new and updated digital services used by millions of residents. I participated in surveys, focus groups, interactive online consultations, and individual interviews."
       ],
       "source": "https://www.linkedin.com/in/snarayanan-dev/"
     },
@@ -258,10 +258,10 @@
       "dates": "Apr 2021 - Dec 2021 · 9 mos",
       "cause": "Science and Technology",
       "paragraphs": [
-        "A voice can be as unique as a fingerprint. That is the wonder and one of the greatest challenges of virtual assistants.",
-        "I contribute by donating my voice to help Mozilla build an open-source voice database that anyone can use to make innovative apps for devices and the web.",
-        "Reading in English and other Indian languages to help machines learn how real people speak. Check the work of other contributors to improve the quality.",
-        "The Common Voice Project seeks to be a part of the solution. It’s a platform where anyone can donate their voice to an open source data bank. Creators can use it make VR assistants sound robotic more natural and help smart machines learn how real people speak."
+        "A voice can be as distinctive as a fingerprint. This variety is both a strength and a challenge for virtual assistants.",
+        "I contributed by donating my voice to help Mozilla build an open-source voice database that anyone could use to create apps for devices and the web.",
+        "I read aloud in English and Indian languages to help machines learn how people speak. I also reviewed other contributors' work to improve its quality.",
+        "The Common Voice Project offers a platform where anyone can donate their voice to an open-source data bank. Creators can use it to make VR assistants sound less robotic and more natural. It can also help smart machines learn how people speak."
       ],
       "source": "https://www.linkedin.com/in/snarayanan-dev/"
     },
@@ -272,8 +272,8 @@
       "dates": "Jul 2016 - Jul 2017 · 1 yr 1 mo",
       "cause": "Civil Rights and Social Action",
       "paragraphs": [
-        "At the Rotaract Club of Info (District 3201), Narayanan Srinivasan was responsible for the club's relations with other Rotaract clubs, organizing events that promote understanding of international culture and maintain friendly relations between them.",
-        "His functions also included improving members' knowledge about understanding international opportunities around the world, while providing assistance to the needs of communities and helping them live better lives."
+        "At the Rotaract Club of Info (District 3201), I managed relationships with other Rotaract clubs and organized events to promote understanding of international cultures and maintain friendly relations between clubs.",
+        "I also helped members learn about international opportunities and supported efforts to meet community needs and improve quality of life."
       ],
       "source": "https://www.linkedin.com/in/snarayanan-dev/"
     },
@@ -284,7 +284,7 @@
       "dates": "Jul 2017 - Jun 2018 · 1 yr",
       "cause": "Science and Technology",
       "paragraphs": [
-        "Narayanan was in charge of organizing workshops, seminars and guest lectures that enhance the visibility of student members. In addition, operated as a liaison between institutional management and students, he had the opportunity to work with industry professionals and acquire multiple skills."
+        "I organized workshops, seminars, and guest lectures to raise the visibility of student members. I also served as a liaison between institutional management and students, worked with industry professionals, and developed a range of skills."
       ],
       "source": "https://www.linkedin.com/in/snarayanan-dev/"
     }

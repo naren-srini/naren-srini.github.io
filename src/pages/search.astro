@@ -1,7 +1,7 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 ---
-<PortfolioLayout searchable={false} title="Search — Naren Srini" description="Search public work summaries on agentic systems, evaluation, observability and research-to-production engineering.">
+<PortfolioLayout searchable={false} noindex={true} title="Search — Naren Srini" description="Search public work summaries on agentic systems, evaluation, observability and research-to-production engineering.">
   <section class="page-opening"><h1>Find a thread.</h1><p>Search research, experience, projects and the full professional profile. Try “HarmBench”, “observability” or “microgrid”.</p></section>
   <form id="work-search" class="search-form" role="search"><label for="search-query">Search public work</label><div><input id="search-query" name="q" type="search" maxlength="200" autocomplete="off" placeholder="What are you interested in?" /><button type="submit">Search</button></div></form>
   <p id="search-status" class="search-status" role="status" aria-live="polite">Enter a topic to begin.</p>

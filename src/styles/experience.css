@@ -1,0 +1,276 @@
+/* Experience is an open chronological record, not a duration-proportional chart.
+   Keep this unlayered and scoped so the shared profile archive stays unchanged. */
+.experience-page {
+  min-width: 0;
+}
+.experience-note {
+  max-width: 88ch;
+  margin-block: -0.5rem 2.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+.experience-layout {
+  display: grid;
+  align-items: start;
+  gap: 2.5rem;
+  min-width: 0;
+}
+.experience-index {
+  min-width: 0;
+}
+.experience-index-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.experience-index-heading > span {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.experience-index-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--muted) var(--ground);
+  scrollbar-width: thin;
+  padding: 0.375rem 0.375rem 0.75rem;
+  margin-inline: -0.375rem;
+}
+.experience-index ol {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.experience-index li {
+  flex: 0 0 min(22rem, 90%);
+  min-width: 0;
+  position: relative;
+  border-top: 1px solid var(--rule);
+}
+.experience-index a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  height: 100%;
+  padding: 1rem 0.25rem 0.375rem;
+  color: var(--muted);
+  text-decoration: none;
+  line-height: 1.45;
+  transition: color 180ms ease-out;
+}
+.experience-index a::before {
+  content: "";
+  position: absolute;
+  top: -0.25rem;
+  left: 0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ground);
+  border: 1px solid var(--muted);
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    transform 180ms ease-out;
+}
+.experience-index a:hover,
+.experience-index a[aria-current="location"] {
+  color: var(--ink);
+}
+.experience-index a:hover .index-title,
+.experience-index a:focus-visible .index-title,
+.experience-index a[aria-current="location"] .index-title {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.1em;
+}
+.experience-index a[aria-current="location"]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.35);
+}
+.index-company {
+  font-size: 0.8125rem;
+}
+.index-title {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  transition: color 180ms ease-out;
+}
+.index-dates {
+  margin-top: 0.375rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.index-overlap {
+  font-size: 0.75rem;
+}
+.experience-page .career-list {
+  display: grid;
+  gap: 3rem;
+  min-width: 0;
+}
+.experience-page .career-entry {
+  display: block;
+  min-width: 0;
+  padding: 0 0 3rem;
+  border-bottom: 1px solid var(--rule);
+  /* The shared document already supplies sticky-masthead scroll padding. */
+  scroll-margin-top: 1rem;
+}
+.experience-page .career-entry:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.experience-page .career-body {
+  max-width: 72ch;
+  min-width: 0;
+}
+.role-header {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  transition: border-color 180ms ease-out;
+}
+.career-entry[data-active-role] .role-header {
+  border-top-color: var(--accent);
+}
+.experience-page .career-body h2 {
+  max-width: 28ch;
+  font-size: clamp(1.75rem, 2.4vw, 2.375rem);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.role-company {
+  margin: 0.75rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 550;
+  line-height: 1.45;
+}
+.role-dates {
+  margin: 1.25rem 0 0;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.65;
+}
+.role-duration {
+  white-space: nowrap;
+}
+.role-context {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.role-overlap {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+.experience-page .entry-intro {
+  margin-top: 1.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.experience-page .entry-details {
+  margin-top: 1rem;
+}
+.experience-page .entry-details summary {
+  font-size: 0.9375rem;
+  padding-block: 0.75rem;
+}
+.experience-page .detail-body {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+.experience-page .skill-list {
+  font-size: 0.8125rem;
+  gap: 0.5rem 1.125rem;
+}
+/* Reserve 30em of height for the masthead, index heading and multiple records.
+   Shorter windows reuse the uncropped horizontal index in document flow. */
+@media (min-width: 70em) and (min-height: 30em) {
+  .experience-layout {
+    grid-template-columns: minmax(16rem, 19rem) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .experience-index {
+    position: sticky;
+    top: calc(var(--site-header-height) + 1.5rem);
+  }
+  .experience-index-heading {
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .experience-index-heading > span {
+    display: block;
+    margin-top: 0.25rem;
+  }
+  .experience-index-scroll {
+    max-height: calc(100svh - var(--site-header-height) - 8rem);
+    scrollbar-gutter: stable;
+  }
+  .experience-index ol {
+    display: block;
+  }
+  .experience-index li {
+    border-top: 0;
+    padding-left: 1.25rem;
+  }
+  .experience-index li::before {
+    content: "";
+    position: absolute;
+    left: 0.25rem;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid var(--rule);
+  }
+  .experience-index a {
+    padding: 0.75rem 0.25rem 1.25rem;
+  }
+  .experience-index a::before {
+    top: 1.125rem;
+    left: -1.25rem;
+  }
+  .experience-index li:first-child a {
+    padding-top: 0;
+  }
+  .experience-index li:first-child a::before {
+    top: 0.375rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-index a,
+  .experience-index a::before,
+  .index-title,
+  .role-header {
+    transition: none;
+  }
+  .experience-index a[aria-current="location"]::before {
+    transform: none;
+  }
+}
+@media print {
+  .experience-index {
+    display: none;
+  }
+  .experience-layout {
+    display: block;
+  }
+}

@@ -60,7 +60,8 @@
     margin: 0;
     color: var(--ink);
     background: var(--ground);
-    font: 400 16px/1.75 var(--body);
+    font: 400 1rem/1.75 var(--body);
+    overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
@@ -116,10 +117,10 @@
     text-wrap: balance;
   }
   h2 {
-    font-size: clamp(32px, 3.8vw, 48px);
+    font-size: clamp(2rem, 3.8vw, 3rem);
   }
   h3 {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
   p {
     text-wrap: pretty;
@@ -155,20 +156,22 @@
     display: flex;
     align-items: center;
     gap: 11px;
-    font: 600 19px/1 var(--display);
+    font: 600 1.1875rem/1 var(--display);
     letter-spacing: -0.02em;
     text-decoration: none;
-    white-space: nowrap;
+    white-space: normal;
   }
   .brand-mark {
     display: grid;
+    flex-shrink: 0;
+    white-space: nowrap;
     place-items: center;
     width: 34px;
     height: 34px;
     border: 1px solid var(--accent);
     border-radius: 6px;
     color: var(--accent);
-    font-size: 17px;
+    font-size: 1.0625rem;
     font-weight: 650;
     letter-spacing: -0.06em;
   }
@@ -184,7 +187,7 @@
     justify-content: center;
     min-width: 36px;
     min-height: 44px;
-    font-size: 14px;
+    font-size: 0.875rem;
     text-decoration: none;
   }
   .site-header nav a[aria-current="page"] {
@@ -194,21 +197,22 @@
   }
   .theme-field {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
   }
   .theme-field label {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--muted);
   }
   .theme-field select {
     min-height: 44px;
-    max-width: 108px;
+    max-width: 6.75rem;
     border: 1px solid var(--muted);
     border-radius: 6px;
     background: var(--ground);
     padding: 7px 10px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .intro {
     padding-block: 68px 58px;
@@ -220,7 +224,7 @@
     gap: 32px;
   }
   .intro h1 {
-    font-size: clamp(56px, 8.4vw, 96px);
+    font-size: clamp(3.5rem, 8.4vw, 6rem);
     font-weight: 600;
     line-height: 1.05;
     letter-spacing: -0.04em;
@@ -230,7 +234,7 @@
   }
   .role-line {
     min-width: 230px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.8;
     color: var(--muted);
   }
@@ -246,7 +250,7 @@
     margin-top: 42px;
   }
   .intro-thesis {
-    font: 500 clamp(32px, 3.6vw, 46px)/1.16 var(--display);
+    font: 500 clamp(2rem, 3.6vw, 2.875rem)/1.16 var(--display);
     letter-spacing: -0.035em;
     text-wrap: balance;
   }
@@ -274,7 +278,7 @@
     padding: 12px 20px;
     border: 1px solid var(--accent);
     border-radius: 6px;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 550;
     text-decoration: none;
   }
@@ -299,7 +303,7 @@
     align-items: center;
     gap: 14px;
     min-height: 44px;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
   }
@@ -320,14 +324,14 @@
   .section-heading > p {
     max-width: 40ch;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .journey-section {
     border-top: 1px solid var(--rule);
     padding-top: 42px;
   }
   .journey-section .section-heading h2 {
-    font-size: clamp(26px, 2.7vw, 34px);
+    font-size: clamp(1.625rem, 2.7vw, 2.125rem);
   }
   .journey-controls {
     display: none;
@@ -350,12 +354,12 @@
     background: transparent;
   }
   .journey-controls button > span {
-    font: 550 19px/1.25 var(--display);
+    font: 550 1.1875rem/1.25 var(--display);
     letter-spacing: -0.02em;
   }
   .journey-controls small {
     grid-column: 1;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.6;
   }
   .journey-controls svg {
@@ -382,17 +386,17 @@
     min-height: 206px;
   }
   .journey-panel h3 {
-    font-size: 25px;
+    font-size: 1.5625rem;
   }
   #journey-proof {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
     margin-top: 12px;
     max-width: 30ch;
   }
   #journey-story {
     max-width: 65ch;
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .journey-panel .text-action {
     margin-top: 14px;
@@ -435,7 +439,7 @@
     margin-bottom: 24px;
   }
   .work-feature-top h3 {
-    font-size: clamp(30px, 3.2vw, 40px);
+    font-size: clamp(1.875rem, 3.2vw, 2.5rem);
   }
   .round-link {
     display: grid;
@@ -455,13 +459,13 @@
     transform: rotate(-40deg);
   }
   .work-feature > p {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .contribution-list {
     list-style: none;
     margin: 24px 0 30px;
     padding: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .contribution-list li {
     padding-block: 10px;
@@ -474,7 +478,7 @@
     align-items: center;
     margin-top: auto;
     padding-top: 12px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .work-feature-footer > span {
     color: var(--muted);
@@ -494,7 +498,7 @@
   .research-result span {
     display: block;
     margin-top: 8px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--muted);
   }
   .work-feature-research .text-action {
@@ -509,18 +513,18 @@
     border-bottom: 1px solid var(--rule);
   }
   .work-feature-wide h3 {
-    font-size: 32px;
+    font-size: 2rem;
     margin-bottom: 18px;
   }
   .work-feature-wide p {
-    font-size: 15px;
+    font-size: 0.9375rem;
     max-width: 55ch;
   }
   .work-feature-wide .text-action {
     margin-top: 18px;
   }
   .source-note {
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.8;
     color: var(--muted);
     max-width: 84ch;
@@ -550,7 +554,7 @@
     margin: 0 !important;
     padding-block: 12px;
     border-bottom: 1px solid var(--rule);
-    font: 500 25px/1.25 var(--display);
+    font: 500 1.5625rem/1.25 var(--display);
     letter-spacing: -0.025em;
     color: var(--muted);
   }
@@ -560,7 +564,7 @@
   }
   .research-preview > span {
     margin-top: 24px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--muted);
   }
   .people-section {
@@ -571,7 +575,7 @@
   }
   .people-section > div > p {
     margin-top: 22px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     max-width: 58ch;
   }
   .people-section .text-action {
@@ -585,14 +589,14 @@
   }
   .colleague-quote blockquote {
     margin: 0;
-    font: 450 24px/1.55 var(--display);
+    font: 450 1.5rem/1.55 var(--display);
     letter-spacing: -0.015em;
   }
   .colleague-quote figcaption {
     display: flex;
     flex-direction: column;
     margin-top: 26px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .colleague-quote figcaption > span {
     color: var(--muted);
@@ -622,14 +626,14 @@
     padding-block: 64px 40px;
   }
   .page-opening h1 {
-    font-size: clamp(44px, 6vw, 72px);
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
     max-width: 22ch;
   }
   .page-opening > p {
     max-width: 65ch;
     margin-top: 24px;
     color: var(--muted);
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .work-row {
     display: grid;
@@ -640,19 +644,19 @@
     border-bottom: 1px solid var(--rule);
   }
   .work-row h3 {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
   .work-subtitle {
     margin-top: 14px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .work-row > p {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .work-meta {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
     text-align: right;
   }
   .work-meta svg {
@@ -669,7 +673,7 @@
     min-height: 44px;
     align-items: center;
     margin-bottom: 20px;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .reading-layout {
     display: grid;
@@ -680,7 +684,7 @@
   }
   .reading-meta {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .reading-meta dl {
     margin: 0 0 28px;
@@ -691,11 +695,11 @@
   .reading-meta dd {
     margin: 6px 0 0;
     color: var(--ink);
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .prose {
     max-width: 70ch;
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.9;
     min-width: 0;
   }
@@ -704,11 +708,11 @@
   }
   .prose h2 {
     margin: 44px 0 20px;
-    font-size: 32px;
+    font-size: 2rem;
   }
   .prose h3 {
     margin: 30px 0 16px;
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .prose ul {
     padding-left: 22px;
@@ -724,7 +728,7 @@
     border-radius: 6px;
     overflow-x: auto;
     background: var(--surface);
-    font: 13px/1.8 var(--mono);
+    font: 0.8125rem/1.8 var(--mono);
   }
   .prose code {
     font-family: var(--mono);
@@ -740,7 +744,7 @@
   .search-form label {
     display: block;
     margin-bottom: 12px;
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .search-form > div {
     display: flex;
@@ -769,7 +773,7 @@
   .search-status {
     margin-block: 12px 24px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .search-results {
     list-style: none;
@@ -782,7 +786,7 @@
     padding-block: 24px;
   }
   .search-results a {
-    font: 550 26px/1.3 var(--display);
+    font: 550 1.625rem/1.3 var(--display);
     letter-spacing: -0.02em;
   }
   .site-footer {
@@ -795,28 +799,28 @@
     gap: 40px;
   }
   .footer-name {
-    font: 600 24px/1.2 var(--display);
+    font: 600 1.5rem/1.2 var(--display);
     text-decoration: none;
     letter-spacing: -0.03em;
   }
   .site-footer p {
     margin-top: 10px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .footer-index {
     display: flex;
     flex-wrap: wrap;
     align-content: start;
     gap: 10px 24px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .footer-links {
     display: flex;
     flex-direction: column;
     align-items: end;
     gap: 12px;
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .footer-note {
     margin-top: 38px;
@@ -826,7 +830,7 @@
     justify-content: space-between;
     gap: 20px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   @media (max-width: 1050px) {
     .site-header {
@@ -873,10 +877,10 @@
       align-items: start;
     }
     .intro h1 {
-      font-size: 64px;
+      font-size: 4rem;
     }
     .role-line {
-      font-size: 12px;
+      font-size: 0.75rem;
     }
     .intro-story {
       grid-template-columns: 1fr 1fr;
@@ -884,10 +888,10 @@
       margin-top: 32px;
     }
     .intro-thesis {
-      font-size: 36px;
+      font-size: 2.25rem;
     }
     .intro-story > div {
-      font-size: 15px;
+      font-size: 0.9375rem;
     }
     .section-heading {
       align-items: start;
@@ -898,10 +902,10 @@
       min-height: 120px;
     }
     .journey-controls button > span {
-      font-size: 17px;
+      font-size: 1.0625rem;
     }
     .journey-controls small {
-      font-size: 12px;
+      font-size: 0.75rem;
     }
     .journey-panel {
       grid-template-columns: 0.9fr 1.4fr;
@@ -914,7 +918,7 @@
       padding: 24px;
     }
     .work-feature-top h3 {
-      font-size: 30px;
+      font-size: 1.875rem;
     }
     .work-feature-footer {
       flex-wrap: wrap;
@@ -935,7 +939,7 @@
       padding: 24px;
     }
     .colleague-quote blockquote {
-      font-size: 21px;
+      font-size: 1.3125rem;
     }
     .reading-layout {
       grid-template-columns: 1fr;
@@ -969,10 +973,10 @@
       padding-inline: 24px;
     }
     .wordmark {
-      font-size: 18px;
+      font-size: 1.125rem;
     }
     .site-header nav a {
-      font-size: 13px;
+      font-size: 0.8125rem;
     }
     .intro {
       padding-block: 36px 40px;
@@ -981,11 +985,11 @@
       display: block;
     }
     .intro h1 {
-      font-size: 56px;
+      font-size: 3.5rem;
     }
     .role-line {
       margin-top: 18px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       line-height: 1.65;
     }
     .role-line br:last-of-type {
@@ -1001,10 +1005,10 @@
       margin-top: 28px;
     }
     .intro-thesis {
-      font-size: 36px;
+      font-size: 2.25rem;
     }
     .intro-story > div {
-      font-size: 15px;
+      font-size: 0.9375rem;
     }
     .intro-story > div p + p {
       margin-top: 12px;
@@ -1018,7 +1022,7 @@
       gap: 14px;
     }
     .intro-actions .text-action {
-      font-size: 13px;
+      font-size: 0.8125rem;
     }
     .section-heading {
       display: block;
@@ -1032,7 +1036,7 @@
       padding-top: 32px;
     }
     .journey-section .section-heading h2 {
-      font-size: 28px;
+      font-size: 1.75rem;
     }
     .journey-controls {
       grid-template-columns: 1fr;
@@ -1044,10 +1048,10 @@
       gap: 4px 12px;
     }
     .journey-controls button > span {
-      font-size: 18px;
+      font-size: 1.125rem;
     }
     .journey-controls small {
-      font-size: 12px;
+      font-size: 0.75rem;
     }
     .journey-controls button svg {
       grid-row: 1/3;
@@ -1075,7 +1079,7 @@
       padding: 24px;
     }
     .work-feature-top h3 {
-      font-size: 34px;
+      font-size: 2.125rem;
     }
     .work-feature-wide {
       grid-template-columns: 1fr;
@@ -1083,7 +1087,7 @@
       padding-block: 24px;
     }
     .work-feature-wide h3 {
-      font-size: 30px;
+      font-size: 1.875rem;
     }
     .work-feature-footer {
       flex-wrap: nowrap;
@@ -1094,7 +1098,7 @@
       padding-block: 40px;
     }
     .research-preview > p {
-      font-size: 25px;
+      font-size: 1.5625rem;
     }
     .people-section {
       grid-template-columns: 1fr;
@@ -1102,7 +1106,7 @@
       padding-block: 50px;
     }
     .colleague-quote blockquote {
-      font-size: 23px;
+      font-size: 1.4375rem;
     }
     .contact-section {
       grid-template-columns: 1fr;
@@ -1116,10 +1120,10 @@
       padding-block: 40px 30px;
     }
     .page-opening h1 {
-      font-size: 44px;
+      font-size: 2.75rem;
     }
     .page-opening > p {
-      font-size: 16px;
+      font-size: 1rem;
       margin-top: 20px;
     }
     .work-row {
@@ -1130,13 +1134,13 @@
       grid-column: auto;
     }
     .work-row h3 {
-      font-size: 29px;
+      font-size: 1.8125rem;
     }
     .prose {
-      font-size: 16px;
+      font-size: 1rem;
     }
     .prose h2 {
-      font-size: 28px;
+      font-size: 1.75rem;
     }
     .reading-meta dl {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1148,7 +1152,7 @@
       min-height: 48px;
     }
     .search-results a {
-      font-size: 23px;
+      font-size: 1.4375rem;
     }
     .footer-top {
       grid-template-columns: 1fr auto;
@@ -1175,7 +1179,6 @@
     *::before,
     *::after {
       animation: none !important;
-      transition: none !important;
     }
   }
 }
