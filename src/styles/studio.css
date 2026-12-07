@@ -15,7 +15,7 @@
     color: var(--muted);
   }
   .product-intro h1 {
-    font-size: clamp(3.375rem, 7vw, 5.75rem);
+    font-size: clamp(3rem, 6.4vw, 5.25rem);
     font-weight: 650;
     letter-spacing: -0.04em;
     line-height: 1.04;
@@ -24,9 +24,9 @@
     color: var(--accent);
   }
   .product-thesis {
-    font: 500 clamp(2rem, 3.8vw, 3rem)/1.14 var(--display);
+    font: 500 clamp(1.875rem, 3vw, 2.5rem)/1.14 var(--display);
     letter-spacing: -0.035em;
-    margin-top: 32px;
+    margin-top: 24px;
   }
   .product-thesis > span {
     color: var(--accent);
@@ -35,7 +35,7 @@
     max-width: 67ch;
     font-size: 1.0625rem;
     line-height: 1.8;
-    margin-top: 24px;
+    margin-bottom: 36px;
     color: var(--muted);
   }
   .intro-actions {
@@ -43,7 +43,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 14px 28px;
-    margin-top: 26px;
+    margin-top: 24px;
   }
   .product-work {
     padding-block: 32px 18px;
@@ -55,6 +55,12 @@
   }
   .product-work .section-heading h2 {
     font-size: 1.875rem;
+  }
+  .product-work .section-heading > p {
+    font-size: 1rem;
+  }
+  .product-work .product-index p:not(.product-context) {
+    font-size: 1rem;
   }
   .product-index {
     display: grid;
@@ -315,9 +321,6 @@
     .identity-line {
       gap: 28px;
     }
-    .product-intro h1 {
-      font-size: 4.25rem;
-    }
     .product-index {
       gap: 24px;
     }
@@ -354,17 +357,14 @@
     .identity-line {
       display: block;
     }
-    .product-intro h1 {
-      font-size: 3.375rem;
-    }
     .product-thesis {
-      font-size: 2.1875rem;
-      margin-top: 26px;
+      margin-top: 20px;
+    }
+    .product-thesis br {
+      display: none;
     }
     .product-intro-copy {
-      font-size: 0.9375rem;
-      line-height: 1.75;
-      margin-top: 20px;
+      margin-bottom: 28px;
     }
     .intro-actions {
       margin-top: 22px;
@@ -445,7 +445,7 @@
       font-size: 2.1875rem;
     }
     .research-letter > div > p {
-      font-size: 0.9375rem;
+      font-size: 1rem;
       margin-top: 18px;
     }
     .research-evidence h3 {
@@ -457,10 +457,33 @@
       padding-block: 48px;
     }
     .personal-bridge > div > p {
-      font-size: 0.9375rem;
+      font-size: 1rem;
     }
     .personal-bridge blockquote {
       font-size: 1.5625rem;
+    }
+    .product-work .product-index .product-context,
+    .product-work > .source-note,
+    .product-intro ~ .delivery-journey .section-heading > p,
+    .product-intro ~ .delivery-journey .delivery-chapter__description,
+    .product-intro ~ .delivery-journey .delivery-chapter__output,
+    .product-intro ~ .delivery-journey .delivery-note,
+    .research-evidence .research-status,
+    .research-evidence .source-note,
+    .product-intro ~ .contact-section p {
+      font-size: 1rem;
+    }
+  }
+  @media (max-height: 36rem) {
+    .product-intro {
+      padding-block: 28px;
+    }
+    .product-thesis {
+      margin-top: 16px;
+    }
+    .product-intro .role-line,
+    .intro-actions {
+      margin-top: 16px;
     }
   }
 }
