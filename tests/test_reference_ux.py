@@ -86,6 +86,103 @@ class ReferenceUXTests(unittest.TestCase):
         cls.browser.close()
         cls.runtime.stop()
 
+    def test_eligible_desktop_wheel_has_bounded_interpolation(self):
+        context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="no-preference")
+        try:
+            page = context.new_page()
+            page.goto(BASE + "/", wait_until="networkidle")
+            self.assertTrue(page.evaluate("matchMedia('(hover:hover) and (pointer:fine)').matches"))
+            self.assertEqual(page.evaluate("document.visibilityState"), "visible")
+            before_behavior = page.evaluate("getComputedStyle(document.documentElement).scrollBehavior")
+            page.evaluate("scrollTo({top:1000,behavior:'instant'})")
+            page.wait_for_function("Math.abs(scrollY-1000)<1")
+            page.evaluate("""() => {
+              const state=window.__referenceWheel={initial:scrollY,frames:[],input:null,done:false,timedOut:false};
+              const overallTimer=setTimeout(()=>{state.timedOut=true;state.done=true;},5000);
+              addEventListener('wheel',event=>{
+                const time=performance.now();
+                queueMicrotask(()=>{
+                  state.input={time,trusted:event.isTrusted,
+                    prevented:event.defaultPrevented,cancelable:event.cancelable,deltaY:event.deltaY};
+                });
+              },{passive:true,once:true});
+              function sample(){
+                if(state.done)return;
+                const now=performance.now();
+                state.frames.push({time:now,y:scrollY,
+                  scrollBehavior:getComputedStyle(document.documentElement).scrollBehavior,
+                  bodyTransform:getComputedStyle(document.body).transform,
+                  mainTransform:getComputedStyle(document.querySelector('main')).transform});
+                // Observe beyond the wheel-relative 1800ms settlement deadline.
+                if(state.input&&now-state.input.time>=2000){
+                  clearTimeout(overallTimer);
+                  state.done=true;
+                }else requestAnimationFrame(sample);
+              }
+              requestAnimationFrame(sample);
+            }""")
+            # Keep the pointer outside the nested delivery guide/native islands.
+            page.mouse.move(1000, 700)
+            page.mouse.wheel(0, 600)
+            page.wait_for_function("window.__referenceWheel.done", timeout=6000)
+            state = page.evaluate("window.__referenceWheel")
+            self.assertIsNotNone(state["input"])
+            self.assertFalse(state["timedOut"], "Wheel observation exceeded the overall timeout")
+            self.assertTrue(state["input"]["trusted"])
+            self.assertTrue(state["input"]["cancelable"])
+            self.assertEqual(state["input"]["deltaY"], 600)
+            self.assertTrue(state["input"]["prevented"], "Eligible wheel input must use the guarded interpolation path")
+            self.assertAlmostEqual(state["initial"], 1000, delta=1)
+            self.assertAlmostEqual(state["frames"][-1]["y"], state["initial"] + 600, delta=2)
+            wheel_frames = [frame for frame in state["frames"] if frame["time"] >= state["input"]["time"]]
+            self.assertTrue(wheel_frames, "Need rendered frames after the wheel event")
+            # Permit at most 50ms scheduling jitter, never an unobserved long gap.
+            frame_tolerance = 50
+            self.assertLessEqual(wheel_frames[0]["time"] - state["input"]["time"], frame_tolerance)
+            self.assertTrue(all(0 < later["time"] - earlier["time"] <= frame_tolerance
+                                for earlier, later in zip(wheel_frames, wheel_frames[1:])),
+                            "Wheel frames must continuously cover the motion and settlement")
+            self.assertGreaterEqual(wheel_frames[-1]["time"] - state["input"]["time"], 2000)
+            self.assertLessEqual(wheel_frames[-1]["time"] - state["input"]["time"], 2000 + frame_tolerance)
+            # Only the final uninterrupted in-tolerance run can establish settlement.
+            settled = []
+            for frame in wheel_frames:
+                if abs(frame["y"] - (state["initial"] + 600)) <= 2:
+                    settled.append(frame)
+                else:
+                    settled.clear()
+            settled_by_deadline = [frame for frame in settled
+                                   if frame["time"] - state["input"]["time"] <= 1800]
+            self.assertGreaterEqual(len(settled_by_deadline), 3,
+                                    "Need multiple target samples by 1800ms, remaining settled through observation end")
+            self.assertGreaterEqual(settled_by_deadline[-1]["time"] - settled_by_deadline[0]["time"], 100,
+                                    "Settlement must be sustained for 100ms by the 1800ms wheel deadline")
+            intermediate = [
+                frame for frame in state["frames"]
+                if state["initial"] + 2 < frame["y"] < state["initial"] + 598
+                and frame["time"] >= state["input"]["time"]
+            ]
+            self.assertGreaterEqual(len({round(frame["y"], 2) for frame in intermediate}), 3,
+                                    "Need actual intermediate document positions, not a class or instant jump")
+            self.assertTrue(any(
+                state["initial"] + 2 < earlier["y"] < later["y"] < state["initial"] + 598
+                and later["time"] - state["input"]["time"] >= 300
+                for earlier, later in zip(wheel_frames, wheel_frames[1:])
+            ), "The wheel must still make positional progress outside settlement bands at or after 300ms")
+            running_max = state["initial"]
+            for frame in state["frames"]:
+                self.assertGreaterEqual(frame["y"], running_max - 1,
+                                        "One downward wheel must not retreat more than 1px from its running maximum")
+                running_max = max(running_max, frame["y"])
+                self.assertEqual(frame["scrollBehavior"], before_behavior)
+                self.assertEqual(frame["bodyTransform"], "none")
+                self.assertEqual(frame["mainTransform"], "none")
+            self.assertEqual(page.evaluate("getComputedStyle(document.documentElement).scrollBehavior"), before_behavior)
+            self.assertEqual(page.locator("body").evaluate("e=>getComputedStyle(e).transform"), "none")
+            self.assertEqual(page.locator("main").evaluate("e=>getComputedStyle(e).transform"), "none")
+        finally:
+            context.close()
+
     def test_scrolled_evidence_arrives_once(self):
         context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="no-preference")
         try:
