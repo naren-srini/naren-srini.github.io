@@ -43,6 +43,38 @@ HERO_PROBE = """(() => {
 })();"""
 
 
+EVIDENCE_PROBE = """({selector}) => {
+  const target=document.querySelector(selector);
+  if(!target)throw new Error('Missing evidence probe target');
+  const state=window.__referenceEvidence={animations:[],samples:[],done:false,stop:false,
+    phase:'arrival',phaseStarted:performance.now()};
+  const seen=new Map();
+  function sample(now){
+    const style=getComputedStyle(target),rect=target.getBoundingClientRect();
+    const intersection={width:Math.max(0,Math.min(rect.right,innerWidth)-Math.max(rect.left,0)),
+      height:Math.max(0,Math.min(rect.bottom,innerHeight)-Math.max(rect.top,0))};
+    const row={time:now,phase:state.phase,intersection,opacity:Number(style.opacity),active:[]};
+    for(const animation of target.getAnimations()){
+      if(animation.effect?.target!==target||animation.effect.pseudoElement||seen.has(animation))continue;
+      const id=seen.size,timing=animation.effect.getComputedTiming();
+      seen.set(animation,id);
+      state.animations.push({id,duration:timing.duration,iterations:timing.iterations,frames:animation.effect.getKeyframes()});
+    }
+    for(const [animation,id]of seen){
+      const timing=animation.effect.getComputedTiming();
+      row.active.push({id,currentTime:animation.currentTime,startTime:animation.startTime,
+        delay:timing.delay,activeDuration:timing.activeDuration,progress:timing.progress,
+        playState:animation.playState});
+    }
+    state.samples.push(row);
+    if(now-state.phaseStarted>=1800)state.done=true;
+    // Observe continuously across exit/reentry, including reused Animation objects.
+    if(!state.stop)requestAnimationFrame(sample);
+  }
+  requestAnimationFrame(sample);
+}"""
+
+
 class ReferenceUXTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -53,6 +85,106 @@ class ReferenceUXTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.browser.close()
         cls.runtime.stop()
+
+    def test_scrolled_evidence_arrives_once(self):
+        context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="no-preference")
+        try:
+            page = context.new_page()
+            page.goto(BASE + "/", wait_until="networkidle")
+            target = page.locator("main .research-letter")
+            self.assertEqual(target.count(), 1)
+            self.assertGreater(target.bounding_box()["y"], 1000, "The test needs initially below-fold evidence")
+            page.evaluate(EVIDENCE_PROBE, {"selector": ".research-letter"})
+            page.mouse.move(700, 700)
+            page.mouse.wheel(0, target.bounding_box()["y"] - 180)
+            page.wait_for_function("window.__referenceEvidence.done", timeout=6000)
+            first = page.evaluate("window.__referenceEvidence")
+            effects = [a for a in first["animations"] if any("opacity" in f for f in a["frames"])]
+            self.assertEqual(len(effects), 1, "One actual group-opacity arrival must be generated: " + str(first["animations"]))
+            entrance = effects[0]
+            self.assertTrue(isinstance(entrance["duration"], (int, float)) and 300 <= entrance["duration"] <= 450)
+            self.assertEqual(entrance["iterations"], 1)
+            keyframe_opacities = []
+            for frame in entrance["frames"]:
+                if "opacity" not in frame:
+                    continue
+                value = str(frame["opacity"]).strip()
+                try:
+                    opacity = float(value[:-1]) / 100 if value.endswith("%") else float(value)
+                except ValueError:
+                    continue
+                if math.isfinite(opacity):
+                    keyframe_opacities.append(opacity)
+            self.assertGreaterEqual(len(keyframe_opacities), 2)
+            self.assertGreater(keyframe_opacities[-1], keyframe_opacities[0],
+                               "The qualifying effect must fade in, not fade out and revert")
+            self.assertTrue(all(later >= earlier for earlier, later
+                                in zip(keyframe_opacities, keyframe_opacities[1:])),
+                            "Entrance opacity keyframes must not decrease")
+            intermediate = [
+                (sample, timing)
+                for sample in first["samples"] for timing in sample["active"]
+                if timing["id"] == entrance["id"] and timing["playState"] == "running"
+                and isinstance(timing["currentTime"], (int, float))
+                and timing["delay"] <= timing["currentTime"] < timing["delay"] + timing["activeDuration"]
+                and timing["progress"] is not None and 0 < timing["progress"] < 1
+                and sample["intersection"]["width"] > 0 and sample["intersection"]["height"] > 0
+                and 0.01 < sample["opacity"] < 0.98
+            ]
+            self.assertGreaterEqual(len({round(sample["opacity"], 3) for sample, _ in intermediate}), 2,
+                                    "Need visible intermediate opacity during this exact arrival")
+            self.assertTrue(any(
+                later["opacity"] > earlier["opacity"] + 0.001
+                and later_timing["currentTime"] > earlier_timing["currentTime"]
+                and later_timing["progress"] > earlier_timing["progress"]
+                for (earlier, earlier_timing), (later, later_timing)
+                in zip(intermediate, intermediate[1:])
+            ), "Rendered opacity must increase as that same 300–450ms entrance advances")
+            self.assertAlmostEqual(first["samples"][-1]["opacity"], 1, delta=0.01)
+            page.evaluate("scrollTo({top:0,behavior:'instant'})")
+            page.wait_for_function("""() => {
+              const last=window.__referenceEvidence.samples.at(-1);
+              return document.querySelector('.research-letter').getBoundingClientRect().top>innerHeight
+                && last.intersection.height===0;
+            }""")
+            page.evaluate("""() => {
+              const state=window.__referenceEvidence;
+              state.phase='reentry';state.phaseStarted=performance.now();state.done=false;
+            }""")
+            page.mouse.wheel(0, target.bounding_box()["y"] - 180)
+            page.wait_for_function("window.__referenceEvidence.done", timeout=6000)
+            repeat = page.evaluate("() => {window.__referenceEvidence.stop=true;return window.__referenceEvidence;}")
+            self.assertEqual(repeat["animations"], first["animations"], "Evidence must not generate new effects on reentry")
+            reentry = [sample for sample in repeat["samples"] if sample["phase"] == "reentry"]
+            self.assertTrue(reentry)
+            self.assertGreater(reentry[-1]["intersection"]["width"], 0, "The second wheel must really reenter the viewport")
+            self.assertGreater(reentry[-1]["intersection"]["height"], 0, "The second wheel must really reenter the viewport")
+            for sample in reentry:
+                self.assertAlmostEqual(sample["opacity"], 1, delta=0.01)
+
+            # Object identity is not run identity: retain and check its entire clock.
+            playback = [timing for sample in repeat["samples"] for timing in sample["active"]
+                        if timing["id"] == entrance["id"]]
+            active = [
+                timing["playState"] in ("running", "paused")
+                and isinstance(timing["currentTime"], (int, float))
+                and timing["delay"] <= timing["currentTime"] < timing["delay"] + timing["activeDuration"]
+                and timing["progress"] is not None
+                for timing in playback
+            ]
+            self.assertEqual(sum(running and (i == 0 or not active[i - 1])
+                                 for i, running in enumerate(active)), 1,
+                             "The same Animation object must not enter another active run")
+            for earlier, later in zip(playback, playback[1:]):
+                for clock in ("currentTime", "progress"):
+                    if isinstance(earlier[clock], (int, float)) and isinstance(later[clock], (int, float)):
+                        self.assertGreaterEqual(later[clock], earlier[clock] - 0.000001,
+                                                "The entrance must not rewind its " + clock)
+                if earlier["startTime"] is not None and later["startTime"] is not None:
+                    self.assertAlmostEqual(later["startTime"], earlier["startTime"], delta=0.001,
+                                           msg="The entrance must not restart on a new timeline origin")
+        finally:
+            context.close()
 
     def test_home_evidence_precedes_the_complete_delivery_walkthrough(self):
         context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="reduce")
