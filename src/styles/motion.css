@@ -67,6 +67,22 @@ main#main {
     opacity: 0;
   }
 }
+/* A finite, first-visit-only introduction; base markup never starts hidden. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-home-entry="first"] [data-home-intro] {
+    animation: home-intro-in 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes home-intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 /* Intrinsic-size disclosure motion is a progressive enhancement of native
    details, not a capped-height accordion. No script delays its open state. */
 @supports (interpolate-size: allow-keywords) and selector(details::details-content) {

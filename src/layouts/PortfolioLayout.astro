@@ -68,6 +68,37 @@ const navigation = getNavigation(active, title);
             : preference;
       })();
     </script>
+    {active === "/" && (
+      <script is:inline>
+        (() => {
+          const root = document.documentElement;
+          try {
+            const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+            const navigation = performance.getEntriesByType("navigation")[0];
+            const key = "naren-portfolio-home-seen:v1";
+            if (!motion.matches || location.hash || navigation?.type === "back_forward") return;
+            if (sessionStorage.getItem(key)) return;
+            // If storage is unavailable, keep the fully readable default.
+            sessionStorage.setItem(key, "true");
+            root.dataset.homeEntry = "first";
+            const settle = () => delete root.dataset.homeEntry;
+            document.addEventListener("focusin", settle, { once: true });
+            window.addEventListener("pageshow", event => {
+              if (event.persisted) settle();
+            });
+            // Do not compose a cold entrance behind a native incoming snapshot.
+            window.addEventListener("pagereveal", event => {
+              if (event.viewTransition) settle();
+            }, { once: true });
+            motion.addEventListener("change", () => {
+              if (!motion.matches) settle();
+            });
+          } catch {
+            delete root.dataset.homeEntry;
+          }
+        })();
+      </script>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
