@@ -70,6 +70,7 @@ jobs:
             sleep 1
           done
           curl --silent --fail --output /dev/null "$PORTFOLIO_URL/"
+          PYTHONPATH=tests "$RUNNER_TEMP/portfolio-browser/bin/python" -m unittest test_reference_ux -v
           PYTHONPATH=tests "$RUNNER_TEMP/portfolio-browser/bin/python" -m unittest test_motion_system_v2 -v
           PYTHONPATH=tests "$RUNNER_TEMP/portfolio-browser/bin/python" -m unittest test_product_dialogs.ProductDialogTests.test_modified_and_middle_clicks_keep_the_dedicated_link_behavior -v
           "$RUNNER_TEMP/portfolio-browser/bin/python" -m unittest discover -s tests -p 'test_*.py' -v 2>&1 | tee "$RUNNER_TEMP/portfolio-browser.log"
