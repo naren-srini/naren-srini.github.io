@@ -54,6 +54,22 @@ class ReferenceUXTests(unittest.TestCase):
         cls.browser.close()
         cls.runtime.stop()
 
+    def test_home_evidence_precedes_the_complete_delivery_walkthrough(self):
+        context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="reduce")
+        try:
+            page = context.new_page()
+            page.goto(BASE + "/", wait_until="networkidle")
+            work = page.locator("main #selected-work")
+            self.assertEqual(work.count(), 1)
+            self.assertEqual(page.locator("main [data-delivery-journey]").count(), 1)
+            self.assertTrue(
+                work.evaluate("e => Boolean(e.compareDocumentPosition(document.querySelector('[data-delivery-journey]')) & Node.DOCUMENT_POSITION_FOLLOWING)"),
+                "Selected evidence must lead into the full delivery explanation, not follow it",
+            )
+            self.assertEqual(page.locator("[data-delivery-stage]").count(), 7)
+        finally:
+            context.close()
+
     def test_first_home_arrival_has_a_bounded_visible_fade(self):
         context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="no-preference")
         try:
