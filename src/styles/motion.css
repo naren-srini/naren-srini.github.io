@@ -83,6 +83,13 @@ main#main {
     transform: none;
   }
 }
+/* Only JS-observed, initially below-viewport evidence can become pending.
+   Default, reduced-motion and print reading never depend on an arrival. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-motion-reveal][data-motion-pending] {
+    opacity: 0;
+  }
+}
 /* Intrinsic-size disclosure motion is a progressive enhancement of native
    details, not a capped-height accordion. No script delays its open state. */
 @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
