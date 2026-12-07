@@ -63,7 +63,7 @@ EVIDENCE_PROBE = """({selector}) => {
     for(const [animation,id]of seen){
       const timing=animation.effect.getComputedTiming();
       row.active.push({id,currentTime:animation.currentTime,startTime:animation.startTime,
-        delay:timing.delay,activeDuration:timing.activeDuration,progress:timing.progress,
+        pending:animation.pending,delay:timing.delay,activeDuration:timing.activeDuration,progress:timing.progress,
         playState:animation.playState});
     }
     state.samples.push(row);
@@ -259,7 +259,7 @@ class ReferenceUXTests(unittest.TestCase):
             for sample in reentry:
                 self.assertAlmostEqual(sample["opacity"], 1, delta=0.01)
 
-            # Object identity is not run identity: retain and check its entire clock.
+            # Object identity is not run identity: check its clock after resolved onset.
             playback = [timing for sample in repeat["samples"] for timing in sample["active"]
                         if timing["id"] == entrance["id"]]
             active = [
@@ -269,6 +269,13 @@ class ReferenceUXTests(unittest.TestCase):
                 and timing["progress"] is not None
                 for timing in playback
             ]
+            first_active = next((i for i, timing in enumerate(playback)
+                                 if active[i] and timing["startTime"] is not None
+                                 and not timing["pending"] and timing["progress"] > 0), None)
+            self.assertIsNotNone(first_active, "Need a resolved, positive-progress entrance sample")
+            # Ignore only prestart bookkeeping; retain every later zero/pending/cancel sample.
+            playback = playback[first_active:]
+            active = active[first_active:]
             self.assertEqual(sum(running and (i == 0 or not active[i - 1])
                                  for i, running in enumerate(active)), 1,
                              "The same Animation object must not enter another active run")
