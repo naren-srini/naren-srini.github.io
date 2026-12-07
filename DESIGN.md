@@ -232,7 +232,7 @@ The lifecycle is seven columns, four at (850px), then two at (600px) with the fi
 
 ## Elevation & Depth
 
-Editorial surfaces remain flat: ground, surface, soft tones and quiet rules organize reading, while saturated feature ground anchors the lifecycle. The explicitly requested Material-inspired product dialog is the exception: a scrim and two soft offset shadows separate it from inert background content. Primary actions do not lift. Lifecycle changes remain immediate; explorer feedback uses (150ms ease-out). Native cross-document page-content fades use (180ms ease-out), leaving the header unanimated. Reduced motion disables native page transitions and returns smooth anchor scrolling to auto. Wheel and touch scrolling remain browser-controlled.
+Editorial surfaces remain flat: ground, surface, soft tones and quiet rules organize reading, while saturated feature ground anchors the lifecycle. The explicitly requested Material-inspired product dialog is the exception: a scrim and two soft offset shadows separate it from inert background content. Primary actions do not lift. Lifecycle changes remain immediate; explorer feedback uses (150ms ease-out). Native cross-document page-content dissolves use (220ms, cubic-bezier(0.16, 1, 0.3, 1)), leaving the masthead and navigation hit areas steady. Only the small current-section rule travels between navigation labels over the same interval; never morph long-document geometry or replay section entrances. Reduced motion disables native page transitions and returns smooth anchor scrolling to auto. Wheel and touch scrolling remain browser-controlled.
 
 **The Rule and Tone Rule.** Separate and group with semantic tones, quiet borders and whitespace rather than lifting editorial content into floating cards.
 
@@ -256,7 +256,7 @@ Explorer selects use `select-policy` padding, muted borders, ground fill, (46px)
 
 ### Navigation
 
-The text-led sticky masthead uses normal-case Figtree, six ordered familiar page labels and (44px) minimum-height links. The current page or ancestor is accent-colored and underlined through `aria-current="page"` or `location`; hover changes text to accent. Phone Menu is a native button with explicit expanded/controlled state, Escape dismissal and resize recovery. Breadcrumbs use an ordered list of ancestors and an unlinked current item. Scoped Work/About navigation stays within its section; local indexes identify in-page anchors. Search is a separate accessibly named SVG utility. The skip link remains above the sticky header on screen and is hidden only for print (`display: none` in the print media query). Footer primary links mirror the main order.
+The text-led sticky masthead uses normal-case Figtree, six ordered familiar page labels and (44px) minimum-height links. The current page or ancestor is accent-colored through `aria-current="page"` or `location`, with a (2px) rule bounded to its label; hover changes text to accent. The decorative rule is hidden from the accessibility tree and is the only shared navigation element allowed to travel between positions. Selected same-site header/footer links opt into Astro hover/focus prefetch with its data-saver/slow-network handling; there is no client router, automatic archive crawl or prerender. Phone Menu is a native button with explicit expanded/controlled state, Escape dismissal and resize recovery. Breadcrumbs use an ordered list of ancestors and an unlinked current item. Scoped Work/About navigation stays within its section; local indexes identify in-page anchors. Search is a separate accessibly named SVG utility. The skip link remains above the sticky header on screen and is hidden only for print (`display: none` in the print media query). Footer primary links mirror the main order.
 
 ### Open Records and Tonal Panels
 
@@ -276,7 +276,7 @@ Explore enhances a real product-page link into a native modal dialog only for an
 
 ### Native Disclosures
 
-Case abstracts and explorer notes use semantic `details` / `summary`, retaining the native marker and keyboard toggle. The case variant has top/bottom rules, `native-disclosure` padding, (16px, weight 600) accent text and underline on hover. Explorer and archive variants use smaller local type/padding. Content remains in the document; no scripted exclusive accordion is required. The sidecar previews demonstrate real native controls and static selected/unselected samples, not a reimplementation of application scripts.
+Case abstracts and explorer notes use semantic `details` / `summary`, retaining the native marker and keyboard toggle. The case variant has top/bottom rules, `native-disclosure` padding, (16px, weight 600) accent text and underline on hover. Explorer and archive variants use smaller local type/padding. Experience role details progressively interpolate intrinsic content size over (220ms, cubic-bezier(0.2, 0, 0.2, 1)) where supported, while native open state updates immediately; focused content, reduced motion and print settle without this interpolation. There is no capped height, delayed semantic state or scripted exclusive accordion. Content remains in the document. The sidecar previews demonstrate real native controls and static selected/unselected samples, not a reimplementation of application scripts.
 
 ## Do's and Don'ts
 

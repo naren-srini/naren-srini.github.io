@@ -27,6 +27,25 @@ class MotionSystemV2Tests(unittest.TestCase):
         cls.browser.close()
         cls.runtime.stop()
 
+    def test_current_section_rule_survives_forced_colors(self):
+        context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, forced_colors="active")
+        try:
+            page = context.new_page()
+            page.goto(BASE + "/", wait_until="networkidle")
+            self.assertTrue(page.evaluate("matchMedia('(forced-colors: active)').matches"))
+            marker = page.locator("header .current-section-indicator")
+            self.assertEqual(marker.count(), 1)
+            state = marker.evaluate("""e => {const s=getComputedStyle(e);return {
+              border:s.borderBottomStyle,width:parseFloat(s.borderBottomWidth),
+              color:s.borderBottomColor,ground:getComputedStyle(e.closest('header')).backgroundColor,
+              height:e.getBoundingClientRect().height};}""")
+            self.assertEqual(state["border"], "solid", state)
+            self.assertGreaterEqual(state["width"], 1, state)
+            self.assertNotEqual(state["color"], state["ground"], state)
+            self.assertLessEqual(state["height"], 3, state)
+        finally:
+            context.close()
+
     def test_native_navigation_carries_only_the_current_section_rule_across_the_masthead(self):
         context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="no-preference")
         try:

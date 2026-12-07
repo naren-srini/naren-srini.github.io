@@ -157,7 +157,12 @@ const navigation = getNavigation(active, title);
                           : undefined
                       }
                     >
-                      {link.label}
+                      <span class="navigation-label">
+                        {link.label}
+                        {navigation.activeHref === link.href && (
+                          <span class="current-section-indicator" aria-hidden="true" />
+                        )}
+                      </span>
                     </a>
                   </li>
                 ))

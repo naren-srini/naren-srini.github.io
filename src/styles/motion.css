@@ -36,7 +36,19 @@ main#main {
 ::view-transition-new(portfolio-masthead) {
   animation: none;
 }
+/* Move only the existing current-section rule, never the navigation's text or
+   hit areas. The new solid rule fills the interpolated box without a ghost. */
+::view-transition-old(portfolio-current-section) {
+  display: none;
+}
+::view-transition-new(portfolio-current-section) {
+  animation: none;
+}
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(portfolio-current-section) {
+    animation-duration: 220ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
   /* Matching durations/easing keep the native image pair complementary. */
   ::view-transition-old(root) {
     animation: reading-page-out 220ms cubic-bezier(0.16, 1, 0.3, 1) both;

@@ -32,15 +32,15 @@ Nonessential interaction motion must remain controllable through the user's moti
 
 ## Selected motion thesis
 
-**Steady frame, decisive page hand-off, continuous in-page expansion.**
+**Steady frame, a traveling section rule, continuous in-page expansion.**
 
-- **Focal continuity:** retain the masthead as a stable reading frame. Give departing and arriving reading surfaces distinct timing rather than merely extending the current symmetric cross-fade. Do not morph a many-screen `main` between unrelated document geometries.
+- **Focal continuity:** retain the masthead as a stable reading frame. Carry its small cobalt current-section rule between the familiar navigation labels, not the labels or hit targets themselves. Retain the complementary root dissolve: asymmetric image timing is not worth introducing brightness dips or orphaned page content. Do not morph a many-screen `main` between unrelated document geometries.
 - **In-page continuity:** allow user-requested disclosures to open/close continuously where the browser supports intrinsic-size interpolation. Native open state updates immediately, all supplied content remains in the document, rapid reversal stays interruptible, and moving focus into content must never leave it clipped.
 - **Responsiveness:** opt selected same-origin reading links into intent-based prefetch. Do not prefetch external profiles, download links or every possible archive destination on load. Do not prerender or add synthetic delays.
 - **Feedback:** keep link/control hit targets still; use a coherent small timing/easing vocabulary. Retain the existing correct modal, index-follow interruption, anchor/history and research-state semantics unless measurements establish a specific defect.
 - **No choreography debt:** no parallax, scroll hijacking, repeated section entrances, forced loading screens, first-render content hiding or animation library.
 
-Proposed prototype budgets are design choices, not research-derived performance claims: feedback around 100–150ms; bounded content changes around 180–260ms; page hand-off around 260–320ms with exit faster than entrance. Final values require frame review, not just authored CSS.
+Budgets are design choices, not research-derived performance claims: existing paint feedback is 140ms; the section rule and native root dissolve share 220ms; supported intrinsic disclosure interpolation is 220ms. The rule uses only the incoming solid image while its bounded geometry travels, avoiding a second fading underline. Unsupported engines retain native links/details and the static current-section cue. Reduced motion disables native page transitions and leaves disclosure changes immediate. Final craft claims require frame review, not just authored CSS.
 
 ## Vertical test and validation plan
 
