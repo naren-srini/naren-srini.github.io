@@ -1,7 +1,7 @@
 """Behavioral motion contracts for the built portfolio, not CSS declarations alone."""
 import os
 import unittest
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
 BASE = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4325").rstrip("/")
 
@@ -16,6 +16,28 @@ class MotionSystemV2Tests(unittest.TestCase):
     def tearDownClass(cls):
         cls.browser.close()
         cls.runtime.stop()
+
+    def test_navigation_intent_prefetch_preserves_real_document_navigation(self):
+        context = self.browser.new_context(viewport={"width": 1440, "height": 1000})
+        try:
+            page = context.new_page()
+            page.goto(BASE + "/", wait_until="networkidle")
+            link = page.locator('header nav a[href="/work/"]')
+            self.assertEqual(link.count(), 1)
+            page.evaluate("window.__motionOriginalDocument=true")
+            try:
+                with page.expect_request(lambda request: request.url.rstrip('/') == (BASE + '/work/').rstrip('/'), timeout=2500) as pending:
+                    link.hover()
+                request = pending.value
+            except PlaywrightTimeoutError:
+                self.fail("A deliberate primary-navigation hover did not prefetch its same-site destination")
+            self.assertFalse(request.is_navigation_request(), "Intent must not navigate before activation")
+            self.assertEqual(page.url.rstrip('/'), BASE)
+            link.click()
+            page.wait_for_url("**/work/")
+            self.assertTrue(page.evaluate("window.__motionOriginalDocument === undefined"), "Prefetch must not replace native documents with a client router")
+        finally:
+            context.close()
 
     def test_role_disclosure_interpolates_real_geometry_without_delaying_open_state(self):
         context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="no-preference")
