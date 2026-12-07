@@ -148,6 +148,7 @@ const navigation = getNavigation(active, title);
                   <li>
                     <a
                       href={link.href}
+                      data-astro-prefetch="hover"
                       aria-current={
                         navigation.activeHref === link.href
                           ? navigation.canonicalPath === link.href
@@ -167,6 +168,7 @@ const navigation = getNavigation(active, title);
             <a
               class="search-utility"
               href="/search/"
+              data-astro-prefetch="hover"
               aria-label="Search"
               aria-current={active === "/search/" ? "page" : undefined}
             >
@@ -269,7 +271,7 @@ const navigation = getNavigation(active, title);
               {
                 primaryNavigation.map(link => (
                   <li>
-                    <a href={link.href}>{link.label}</a>
+                    <a href={link.href} data-astro-prefetch="hover">{link.label}</a>
                   </li>
                 ))
               }
