@@ -63,7 +63,8 @@ class ReaderPreferenceTests(unittest.TestCase):
             ("/about/", ".prose p", 17),
             ("/research/safety-signals/", ".rcase-brief p", 17),
             ("/research/safety-signals/", ".research-explorer select", 15),
-            ("/", ".product-index p:not(.product-context)", 14),
+            # Approved composition raises contribution prose to 1rem; scaling stays strict.
+            ("/", ".product-index p:not(.product-context)", 16),
             ("/", ".primary-navigation a", 14),
         ]
         for size in [16, 24, 32]:
