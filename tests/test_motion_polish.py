@@ -41,6 +41,18 @@ class MotionPolishTests(unittest.TestCase):
             for animation in motion["animations"]:
                 if not (animation.get("pseudo") or "").startswith("::view-transition-group("):
                     continue
+                if animation.get("pseudo") == "::view-transition-group(portfolio-current-section)":
+                    # The explicitly named small navigation rule may travel;
+                    # document/masthead group geometry must still never morph.
+                    marker = page.locator("header .current-section-indicator")
+                    self.assertEqual(marker.count(), 1)
+                    box = marker.bounding_box()
+                    header_box = page.locator(".site-header").bounding_box()
+                    self.assertLessEqual(box["height"], 3)
+                    self.assertLessEqual(box["width"], 140)
+                    self.assertGreaterEqual(box["y"], header_box["y"])
+                    self.assertLessEqual(box["y"] + box["height"], header_box["y"] + header_box["height"])
+                    continue
                 for property_name in ["transform", "width", "height"]:
                     values = {frame[property_name] for frame in animation["frames"] if property_name in frame}
                     self.assertLessEqual(len(values), 1, f"Navigation morphs a long document's {property_name}: {animation}")

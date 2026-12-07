@@ -5,6 +5,16 @@ from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeo
 
 BASE = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4325").rstrip("/")
 
+NAV_PROBE = """window.__readingNavigation={seen:false,finished:false,animations:[]};
+addEventListener('pagereveal',event=>{
+ const state=window.__readingNavigation={seen:!!event.viewTransition,finished:false,animations:[]};
+ if(!event.viewTransition){state.finished=true;return;}
+ event.viewTransition.ready.then(()=>{state.animations=document.getAnimations().map(a=>({
+  pseudo:a.effect?.pseudoElement,frames:a.effect?.getKeyframes(),duration:a.effect?.getComputedTiming().duration
+ }));},error=>state.error=String(error));
+ event.viewTransition.finished.then(()=>state.finished=true);
+});"""
+
 
 class MotionSystemV2Tests(unittest.TestCase):
     @classmethod
@@ -16,6 +26,36 @@ class MotionSystemV2Tests(unittest.TestCase):
     def tearDownClass(cls):
         cls.browser.close()
         cls.runtime.stop()
+
+    def test_native_navigation_carries_only_the_current_section_rule_across_the_masthead(self):
+        context = self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="no-preference")
+        try:
+            page = context.new_page()
+            page.add_init_script(NAV_PROBE)
+            page.goto(BASE + "/", wait_until="networkidle")
+            marker = page.locator("header .current-section-indicator")
+            self.assertEqual(marker.count(), 1, "A bounded section rule should connect navigation states")
+            before_header = page.locator(".site-header").bounding_box()
+            page.locator('header nav a[href="/work/"]').click()
+            page.wait_for_url("**/work/")
+            page.wait_for_function("window.__readingNavigation.finished")
+            state = page.evaluate("window.__readingNavigation")
+            self.assertTrue(state["seen"])
+            self.assertNotIn("error", state)
+            groups = [animation for animation in state["animations"] if animation.get("pseudo") == "::view-transition-group(portfolio-current-section)"]
+            self.assertEqual(len(groups), 1, state)
+            positions = {frame["transform"] for frame in groups[0]["frames"] if "transform" in frame}
+            self.assertGreater(len(positions), 1, "The active rule must actually connect the old and new section positions")
+            after_header = page.locator(".site-header").bounding_box()
+            for key in ["x", "y", "width", "height"]:
+                self.assertAlmostEqual(before_header[key], after_header[key], delta=0.25)
+            rect = marker.bounding_box()
+            self.assertLessEqual(rect["height"], 3)
+            self.assertLessEqual(rect["width"], 140)
+            self.assertGreaterEqual(rect["y"], after_header["y"])
+            self.assertLessEqual(rect["y"] + rect["height"], after_header["y"] + after_header["height"])
+        finally:
+            context.close()
 
     def test_navigation_intent_prefetch_preserves_real_document_navigation(self):
         context = self.browser.new_context(viewport={"width": 1440, "height": 1000})
