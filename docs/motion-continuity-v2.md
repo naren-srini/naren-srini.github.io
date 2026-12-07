@@ -44,7 +44,7 @@ Proposed prototype budgets are design choices, not research-derived performance 
 
 ## Vertical test and validation plan
 
-1. First demonstrate RED for a real Experience disclosure geometry transition while native open state updates immediately. Use the actual generated animation at a deterministic midpoint; do not make a declaration-only assertion or claim that paused sampling proves smooth paint.
+1. First demonstrate RED for a real Experience disclosure geometry transition while native open state updates immediately. Measure visible, in-viewport geometry frames: the local Chrome probe showed that native `::details-content` can interpolate even when `Element.getAnimations()` exposes no transition. Do not substitute animation enumeration or a declaration-only assertion for rendered geometry, and do not call this a field-performance measurement.
 2. Implement only that disclosure slice; prove normal, reduced, rapid reversal, keyboard/focus, no-JavaScript and unsupported-feature behavior.
 3. Add a separate native-navigation regression before altering the page hand-off. Keep long-page group geometry bounded and exercise real links, Back/Forward, modified clicks, mobile navigation, cold/warm destinations and incoming controller initialization.
 4. Add and observe intent-prefetch coverage separately, including no external/fragment/download speculation and preference fallbacks.

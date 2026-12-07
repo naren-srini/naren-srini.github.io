@@ -24,27 +24,25 @@ class MotionSystemV2Tests(unittest.TestCase):
             page.goto(BASE + "/experience/", wait_until="networkidle")
             target = page.locator(".entry-details:not([open])").first
             self.assertEqual(target.count(), 1)
-            result = target.evaluate("""element => {
-              // Force the actual closed style before the user-activation seam.
-              getComputedStyle(element, '::details-content').blockSize;
+            target.scroll_into_view_if_needed()
+            result = target.evaluate("""async element => {
               const before=element.getBoundingClientRect().height;
               element.querySelector('summary').click();
-              const opened=element.open;
-              getComputedStyle(element, '::details-content').blockSize;
-              const animations=element.getAnimations({subtree:true});
-              for(const animation of animations){
-                animation.pause();
-                animation.currentTime=Number(animation.effect.getComputedTiming().duration)*0.5;
-              }
-              const middle=element.getBoundingClientRect().height;
-              for(const animation of animations)animation.finish();
+              const opened=element.open, frames=[], start=performance.now();
+              // Chromium's native details pseudo can animate without exposing
+              // its transition through Element.getAnimations(). Measure the
+              // rendered geometry in the visible document instead.
+              await new Promise(resolve=>{function sample(now){
+                frames.push(element.getBoundingClientRect().height);
+                if(now-start<360)requestAnimationFrame(sample);else resolve();
+              }requestAnimationFrame(sample)});
               const after=element.getBoundingClientRect().height;
-              return {before,middle,after,opened,generated:animations.length};
+              return {before,after,opened,frames,
+                intermediate:frames.filter(height=>height>before+1&&height<after-1).length};
             }""")
             self.assertTrue(result["opened"], "Native open/accessible state must update immediately")
-            self.assertGreater(result["generated"], 0, "Role disclosure currently jumps instantly; it needs a real interruptible transition")
-            self.assertGreater(result["middle"], result["before"] + 1, result)
-            self.assertLess(result["middle"], result["after"] - 1, result)
+            self.assertGreater(result["after"], result["before"] + 1, result)
+            self.assertGreater(result["intermediate"], 0, "Role disclosure jumps instantly rather than interpolating visible geometry: " + str(result))
         finally:
             context.close()
 
