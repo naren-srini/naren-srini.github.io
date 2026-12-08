@@ -1,8 +1,11 @@
+import { acquireScrollMotionHold } from "./scroll-motion";
+
 let activeProductCleanup: (() => void) | undefined;
 window.addEventListener("pagehide", () => activeProductCleanup?.());
 document.addEventListener("astro:before-swap", () => activeProductCleanup?.());
 
 function lockProductScroll() {
+  const releaseMotion = acquireScrollMotionHold();
   const body = document.body;
   const html = document.documentElement;
   const x = window.scrollX;
@@ -36,6 +39,7 @@ function lockProductScroll() {
     html.style.setProperty("overflow", overflow, overflowPriority);
     window.scrollTo({ left: x, top: y, behavior: "instant" });
     html.style.setProperty("scroll-behavior", behavior, behaviorPriority);
+    releaseMotion();
   };
 }
 

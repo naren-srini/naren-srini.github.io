@@ -27,6 +27,9 @@ export default defineConfig({
   site: config.site.url,
   output: "static",
   trailingSlash: "always",
+  // Warm only explicitly opted-in reading links after hover/focus intent.
+  // Keep Astro's data-saver/slow-network checks; never prerender or route-swap.
+  prefetch: { prefetchAll: false, defaultStrategy: "hover" },
   integrations: [
     mdx(),
     sitemap({

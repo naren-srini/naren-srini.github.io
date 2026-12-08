@@ -113,7 +113,7 @@ class ProfileContentTests(unittest.TestCase):
             expect(stage.locator('h3')).to_be_visible()
             self.assertTrue(stage.locator('.delivery-chapter__description').inner_text().strip())
             self.assertTrue(stage.locator('.delivery-chapter__output span').inner_text().strip())
-        self.assertTrue(stages.evaluate_all("items => items.every(stage => Boolean(stage.compareDocumentPosition(document.getElementById('selected-work')) & Node.DOCUMENT_POSITION_FOLLOWING))"))
+        self.assertTrue(stages.evaluate_all("items => items.every(stage => Boolean(stage.compareDocumentPosition(document.getElementById('selected-work')) & Node.DOCUMENT_POSITION_PRECEDING))"))
         research = self.page.get_by_role('link', name='Explore the research', exact=True)
         expect(research).to_have_attribute('href', '/research/safety-signals/')
         self.assertNotIn('not unsupported impact claims', text)

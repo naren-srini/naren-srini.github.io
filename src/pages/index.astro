@@ -10,7 +10,7 @@ import "../styles/studio.css";
   title="Naren Srini — Research, design & AI product engineering"
   description="Senior AI Research Engineer connecting business needs with exploratory research, product design, engineering, evaluation, production and a maintainable handover."
 >
-  <section class="product-intro" aria-labelledby="intro-name">
+  <section class="product-intro" aria-labelledby="intro-name" data-home-intro>
     <div class="identity-line">
       <h1 id="intro-name" data-pagefind-meta="title">
         Naren Srini<span>.</span>
@@ -18,11 +18,6 @@ import "../styles/studio.css";
     </div>
     <p class="product-thesis">
       I research, design <br />and <span>build AI products.</span>
-    </p>
-    <p class="product-intro-copy">
-      I connect exploratory research with customer needs, product design and
-      engineering, from the first business question to production and handover.
-      I build AI systems to be useful beyond a demo.
     </p>
     <p class="role-line">
       Senior AI Research Engineer · Manulife · Applied AI Research · Greater
@@ -34,14 +29,12 @@ import "../styles/studio.css";
     </div>
   </section>
 
-  <DeliveryJourney />
-
   <section
     class="product-work"
     id="selected-work"
     aria-labelledby="work-heading"
   >
-    <div class="section-heading">
+    <div class="section-heading" data-motion-reveal>
       <h2 id="work-heading">Selected work</h2><p>
         At Manulife, I’ve helped build these products, starting with the
         business context and developing an engineered solution.
@@ -55,7 +48,19 @@ import "../styles/studio.css";
     </p>
   </section>
 
-  <section class="research-letter" aria-labelledby="research-title">
+  <DeliveryJourney>
+    <p class="product-intro-copy" slot="intro">
+      I connect exploratory research with customer needs, product design and
+      engineering, from the first business question to production and handover.
+      I build AI systems to be useful beyond a demo.
+    </p>
+  </DeliveryJourney>
+
+  <section
+    class="research-letter"
+    aria-labelledby="research-title"
+    data-motion-reveal
+  >
     <div>
       <h2 id="research-title">Safety signals. <br />Product decisions.</h2><p>
         My Responsible AI research asks what a product should do when a service
@@ -88,7 +93,7 @@ import "../styles/studio.css";
     </div>
   </section>
 
-  <section class="personal-bridge">
+  <section class="personal-bridge" data-motion-reveal>
     <div>
       <h2>I didn’t start <br />with Generative AI.</h2><p>
         My path runs through electrical and computer engineering, IoT, digital
@@ -115,7 +120,7 @@ import "../styles/studio.css";
     </figure>
   </section>
 
-  <section class="contact-section" id="connect">
+  <section class="contact-section" id="connect" data-motion-reveal>
     <div>
       <h2>Start with a problem <br />worth understanding.</h2><p>
         Have a role that connects research, product thinking and production

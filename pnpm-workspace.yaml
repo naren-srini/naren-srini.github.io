@@ -10,6 +10,8 @@ overrides:
   fflate@0.7.3: 0.7.5
   fast-xml-parser@5.12.0: 5.12.1
   postcss-selector-parser@6.0.10: 6.1.5
+  # CI prerequisite: GHSA-3924-r96c-gp9w in the lint-only dependency chain.
+  minimatch@11.0.9: 11.0.10
   # Explicit compatibility exception: both parents declare ^0.16.0.
   # Align with the existing direct renderer/CSS; runtime math checks remain required.
   rehype-katex@7.0.1>katex: 0.19.1
