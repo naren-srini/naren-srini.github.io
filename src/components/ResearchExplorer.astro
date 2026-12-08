@@ -153,9 +153,9 @@ const initial = evaluatePolicy(DEFAULT_INPUT);
       <a href={`/research/#${publication.id}`}
         >Read the related original abstract</a
       >
-      <span>({publication.status})</span>. The abstract motivates separating
+      {" "}<span>({publication.status})</span>. The abstract motivates separating
       safety signals from product-owned actions; the rules above are authored
-      only for this explanation. <a href={publication.source}
+      only for this explanation. <a href={publication.url ?? publication.source}
         >Research details</a
       >.
     </p>

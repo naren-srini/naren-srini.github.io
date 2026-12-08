@@ -100,12 +100,12 @@ class ProfileContentTests(unittest.TestCase):
         for fragment in ['297', '178', 'Five-fold', 'Product A', '0.4150', '0.8920']:
             self.assertIn(fragment, text)
         self.assertGreater(self.page.locator('.katex').count(), 0)
-        expect(self.page.get_by_role('link', name='Read publication', exact=True)).to_have_count(2)
+        expect(self.page.get_by_role('link', name='Read publication', exact=True)).to_have_count(3)
 
     def test_home_features_specific_research_and_engineering_evidence(self):
         self.page.goto(BASE, wait_until='networkidle')
         text = ' '.join(self.page.locator('main').inner_text().split())
-        for fragment in ['Responsible AI', 'Safety signals. Product decisions.', '297', '0.415', '0.892', 'Submission', 'AI4Good']:
+        for fragment in ['Responsible AI', 'One signal. Two product decisions.', '297', '0.415', '0.892', 'Submission', 'AI4Good']:
             self.assertIn(fragment, text)
         stages = self.page.locator('[data-delivery-stage]')
         expect(stages).to_have_count(7)

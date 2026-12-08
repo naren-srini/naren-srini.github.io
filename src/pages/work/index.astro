@@ -11,8 +11,8 @@ import { work } from "../../data/work";
   <section class="page-opening">
     <h1>Work</h1>
     <p>
-      Explore AI products I’ve helped build for real business contexts, alongside
-      overviews of my broader work in architecture, evaluation and delivery.
+      AI products I’ve helped build, alongside engineering overviews of
+      architecture, evaluation and delivery.
     </p>
   </section>
   <nav class="section-nav" aria-label="Work sections">
@@ -35,11 +35,7 @@ import { work } from "../../data/work";
     data-motion-reveal
   >
     <h2 id="engineering-heading">Engineering themes</h2>
-    <p class="work-section-intro">
-      These overviews cover architecture, reliability and the work of turning
-      research into useful systems. They describe my broader engineering
-      practice, not additional product-specific claims.
-    </p>
+
     {
       work.map(item => (
         <a class="work-row" href={`/work/${item.slug}/`}>

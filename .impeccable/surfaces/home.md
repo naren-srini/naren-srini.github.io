@@ -1,5 +1,12 @@
 # Three connected pages — a research-led product builder
 
+## Active local extension
+The user now authorizes an all-page editorial/reading-flow pass and production release of the reviewed candidate. The approved bio must appear verbatim immediately after the homepage thesis. Previous local-only/no-publish statements below are historical and superseded for this release. Keep the existing visual identity, native navigation and interaction safeguards; validate factual integrity and public deployment.
+
+The latest typography correction removes decorative hard breaks from the homepage statement and authored headings; let available width determine wrapping while retaining fluid relative type and readable phone text. Verification and manual browser coverage are in `docs/responsive-copy-corrections.md`. This supersedes any earlier fixed line-composition assumption for those headings, not the identity or information architecture.
+
+The user approved a first prototype covering both project previews and the research feature with a bounded, more expressive variation. The local extension contract is in `docs/memorable-evidence-prototype.md`; its local composition and comparison behavior supersede earlier instructions for those regions only. Existing identity, navigation, full record and lifecycle remain intact. No push or publication is authorized by this prototype request.
+
 ## Scope and approval
 Experience homepage, Read story and research case, with an Operate educational exploration. User explicitly said “Build these three connected pages” and supplied detailed full-lifecycle contributions, then directed us to use his previously supplied LinkedIn Experience for richer content. Earlier request explicitly delegated a finished first version to review later. Build-first design selection is delegated; do not interrupt with another visual questionnaire. Local prototype only, no push/deployment. Previous visual identities are superseded, not constraints. Shared source content remains intact.
 

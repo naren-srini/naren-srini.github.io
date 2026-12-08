@@ -47,7 +47,7 @@ class DeliveryJourneyTests(unittest.TestCase):
         self.page.goto(BASE, wait_until="networkidle")
         expect(self.page.get_by_role("heading", name="How I deliver AI products.", exact=True)).to_be_visible()
         order = self.page.locator("main > section").evaluate_all("items=>items.map(e=>e.className)")
-        self.assertEqual(order, ["product-intro", "product-work", "delivery-journey", "research-letter", "personal-bridge", "contact-section"])
+        self.assertEqual(order, ["product-intro", "product-work", "research-feature", "delivery-journey", "personal-bridge", "contact-section"])
         expect(self.page.locator(".practice-section")).to_have_count(0)
         expect(self.page.locator("[data-delivery-journey]").get_by_role("link", name="Explore evaluation work", exact=True)).to_have_attribute("href", "/work/evaluation-observability/")
         self.assert_complete_reading(self.page)

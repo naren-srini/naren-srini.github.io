@@ -14,7 +14,7 @@ const sections = [
   ["Delivery", product.details.delivery],
   ["Broader role context", product.details.broaderRoleContext],
   ["Scope of this overview", product.details.sourceBoundary],
-];
+].filter(([, body]) => body);
 ---
 
 <article

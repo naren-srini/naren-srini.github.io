@@ -31,6 +31,13 @@
   .product-thesis > span {
     color: var(--accent);
   }
+  .product-bio {
+    max-width: 68ch;
+    margin-top: 24px;
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    line-height: 1.75;
+    color: var(--muted);
+  }
   .product-intro-copy {
     max-width: 67ch;
     font-size: 1.0625rem;
@@ -359,9 +366,6 @@
     }
     .product-thesis {
       margin-top: 20px;
-    }
-    .product-thesis br {
-      display: none;
     }
     .product-intro-copy {
       margin-bottom: 28px;

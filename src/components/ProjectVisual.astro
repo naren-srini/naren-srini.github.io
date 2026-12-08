@@ -1,0 +1,163 @@
+---
+interface Props {
+  kind: "advisor-underwriting" | "group-benefits" | "voice-bot";
+}
+const { kind } = Astro.props;
+const descriptions = {
+  "advisor-underwriting": {
+    label:
+      "Built and handed over: a shared foundation for continued engineering",
+    caption:
+      "A built assistant, passed on for continued engineering and maintenance.",
+    start: "Built",
+    end: "Handed over",
+  },
+  "group-benefits": {
+    label:
+      "Research to product: exploration takes shape in the Group Benefits context",
+    caption: "Research-to-product thinking, grounded in Canada Group Benefits.",
+    start: "Research",
+    end: "Product",
+  },
+  "voice-bot": {
+    label:
+      "Customer perspectives: the business context for a Global Marketing product",
+    caption: "Customer perspectives frame a product for Global Marketing.",
+    start: "Customer",
+    end: "perspectives",
+  },
+};
+const drawing = descriptions[kind];
+---
+
+<figure class={`project-visual project-visual--${kind}`}>
+  <div class="project-art">
+    <svg viewBox="0 0 560 310" role="img" aria-label={drawing.label}>
+      {
+        kind === "advisor-underwriting" && (
+          <>
+            {/* A folio changes hands; the ribbon joins contribution to continuity. */}
+            <path d="M52 67h177v179H52z" fill="var(--art-line)" />
+            <path
+              d="M69 50h177v179H69z"
+              fill="var(--art-ground)"
+              stroke="var(--art-line)"
+              stroke-width="2"
+            />
+            <path d="M88 31h133l45 45v137H88z" fill="var(--art-paper)" />
+            <path d="M221 31v45h45" fill="var(--art-line)" />
+            <path
+              d="M117 106h75m-75 22h117m-117 22h85"
+              fill="none"
+              stroke="var(--art-ground)"
+              stroke-width="5"
+            />
+            <path
+              d="M341 61h144v165H341"
+              fill="none"
+              stroke="var(--art-paper)"
+              stroke-width="3"
+            />
+            <path
+              d="M359 43h144v165H359"
+              fill="none"
+              stroke="var(--art-line)"
+              stroke-width="2"
+            />
+            <path d="M248 110h162v107H248z" fill="var(--art-accent)" />
+            <path d="m389 89 58 74-58 75z" fill="var(--art-accent)" />
+          </>
+        )
+      }
+      {
+        kind === "group-benefits" && (
+          <>
+            {/* Exploratory leaves gather into one bound form, not a software diagram. */}
+            <path
+              d="m46 112 140-72 104 201-140 31z"
+              fill="none"
+              stroke="var(--art-line)"
+              stroke-width="2"
+            />
+            <path d="m99 66 155-36 53 212-153 18z" fill="var(--art-line)" />
+            <path d="m164 34 146 12-17 215-146-12z" fill="var(--art-paper)" />
+            <path
+              d="m195 83 82 7m-84 20 61 5m-63 23 82 7"
+              fill="none"
+              stroke="var(--art-ground)"
+              stroke-width="4"
+            />
+            <path
+              d="M286 60h172v198H286z"
+              fill="var(--art-ground)"
+              stroke="var(--art-paper)"
+              stroke-width="3"
+            />
+            <path d="M306 60v198" stroke="var(--art-paper)" stroke-width="3" />
+            <path
+              d="m332 143 37 37 59-77"
+              fill="none"
+              stroke="var(--art-accent)"
+              stroke-width="20"
+              stroke-linejoin="miter"
+            />
+            <path
+              d="M458 80h28v198H316v-20"
+              fill="none"
+              stroke="var(--art-line)"
+              stroke-width="2"
+            />
+          </>
+        )
+      }
+      {
+        kind === "voice-bot" && (
+          <>
+            {/* Oversized quotation marks and different frames stand for perspectives. */}
+            <path
+              d="M59 64h191v161H59z"
+              fill="none"
+              stroke="var(--art-ink)"
+              stroke-width="2"
+            />
+            <path
+              d="m299 37 197 31-31 199-197-31z"
+              fill="none"
+              stroke="var(--art-ink)"
+              stroke-width="2"
+            />
+            <path
+              d="M101 127c0-45 24-71 66-82v31c-19 8-29 19-30 36h36v76h-72z"
+              fill="var(--art-ink)"
+            />
+            <path
+              d="M190 127c0-45 24-71 66-82v31c-19 8-29 19-30 36h36v76h-72z"
+              fill="var(--art-ink)"
+            />
+            <path
+              d="M300 124h72v61c0 45-24 71-66 82v-31c19-8 29-19 30-36h-36z"
+              fill="var(--art-cobalt)"
+            />
+            <path
+              d="M389 124h72v61c0 45-24 71-66 82v-31c19-8 29-19 30-36h-36z"
+              fill="var(--art-cobalt)"
+            />
+            <path
+              d="M82 252h128m-128 15h87"
+              stroke="var(--art-ink)"
+              stroke-width="2"
+            />
+          </>
+        )
+      }
+    </svg>
+    <div class="project-art-words" aria-hidden="true">
+      <span>{drawing.start}</span>
+      <span>{drawing.end}</span>
+    </div>
+  </div>
+  <figcaption>
+    <span class="project-visual-disclosure">Conceptual illustration</span>
+    <span>{drawing.caption}</span>
+  </figcaption>
+</figure>

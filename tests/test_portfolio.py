@@ -92,7 +92,7 @@ class PortfolioTests(unittest.TestCase):
     def test_missing_route_offers_branded_recovery(self):
         response = self.page.goto(BASE + '/definitely-missing/', wait_until='networkidle')
         self.assertEqual(response.status, 404)
-        expect(self.page.get_by_role('heading', name='This thread ends here.', exact=True)).to_be_visible()
+        expect(self.page.get_by_role('heading', name='Page not found', exact=True)).to_be_visible()
         expect(self.page.get_by_role('link', name='Return to selected work', exact=True)).to_have_attribute('href', '/work/')
 
     def test_search_finds_a_public_work_summary(self):

@@ -15,14 +15,14 @@ const publication = archive.publications[0];
 >
   <article class="rcase" aria-labelledby="case-title">
     <header class="rcase-header">
-      <h1 id="case-title">From safety signals <br />to product decisions.</h1>
+      <h1 id="case-title">From safety signals to product decisions.</h1>
       <p class="rcase-dek">
         A safety detector can flag a concern. It cannot decide what every
         product should do next. This research examines the layer between those
         two jobs.
       </p>
       <p class="source-note" data-research-collaboration>
-        This research is a collaboration with {
+        My collaborators on this research include {
           publication.authors.map(author => author.name).join(", and ")
         }. Reported results reflect the team's work.
       </p>
@@ -49,8 +49,8 @@ const publication = archive.publications[0];
           The submitted work describes a configurable policy-decision layer
           deployed in two financial-services assistants. It separates detection
           from action, then calibrates one product’s policy against labeled
-          boundary cases. The engineering question is not only “Was something
-          detected?” but “What should this product do about it?”
+          boundary cases. The policy determines what the product should do
+          about a detected concern.
         </p>
         <a class="rcase-link" href="#explore"
           >Explore the distinction <Arrow /></a
@@ -72,7 +72,7 @@ const publication = archive.publications[0];
     >
       <div class="rcase-section-head">
         <h2 id="approach-title">
-          Detection is a signal.<br />Action is a product decision.
+          Detection is a signal. Action is a product decision.
         </h2>
         <p>
           Safety providers supply signals. The product owns the response, using
@@ -110,9 +110,7 @@ const publication = archive.publications[0];
       aria-labelledby="evidence-title"
     >
       <div class="rcase-section-head">
-        <h2 id="evidence-title">
-          Calibrate where the<br />decision is difficult.
-        </h2>
+        <h2 id="evidence-title">Calibrate where the decision is difficult.</h2>
         <p>
           The reported quantitative result concerns Product A’s Allow/Block
           boundary—not an unrestricted sample of all assistant traffic.
@@ -151,8 +149,8 @@ const publication = archive.publications[0];
             <thead>
               <tr
                 ><th scope="col">Metric</th><th scope="col"
-                  >Pre-tuning<br />baseline</th
-                ><th scope="col">Selected<br />configuration</th></tr
+                  >Pre-tuning baseline</th
+                ><th scope="col">Selected configuration</th></tr
               >
             </thead>
             <tbody>
@@ -185,9 +183,8 @@ const publication = archive.publications[0];
       <div class="rcase-explore-head">
         <h2 id="explore-title">From signal to decision.</h2>
         <p>
-          Try a boundary case in the illustration below, then change the policy
-          context. The selected signal stays the same; the product decision can
-          change. Next, try a disallowed request with prior session violations.
+          Change the scenario, policy context or prior session violations to see
+          how the illustrative decision responds.
         </p>
         <p>
           This is a synthetic teaching model of the separation—not the research
@@ -199,7 +196,7 @@ const publication = archive.publications[0];
 
     <section class="rcase-section" aria-labelledby="limits-title">
       <div class="rcase-section-head">
-        <h2 id="limits-title">What this case<br />does—and doesn’t—show.</h2>
+        <h2 id="limits-title">What this case does—and doesn’t—show.</h2>
       </div>
       <div class="rcase-reading">
         <p>
@@ -213,8 +210,9 @@ const publication = archive.publications[0];
           The explorer illustrates the idea with authored synthetic rules. It
           does not reproduce the search, prompts, thresholds or evaluation, and
           its decisions are not research results. This case is based on the
-          research abstract. A full paper PDF and implementation are not linked
-          here. The work is a submission, not an accepted paper.
+          research abstract. The full paper is available as an arXiv preprint,
+          linked below. Implementation code is not linked here. The conference
+          work is a submission, not an accepted paper.
         </p>
       </div>
     </section>
@@ -222,8 +220,15 @@ const publication = archive.publications[0];
     <section class="rcase-source" aria-labelledby="research-title">
       <h2 id="research-title">The research behind the case.</h2>
       <p class="rcase-paper-title">{publication.title}</p>
+      {
+        publication.url && (
+          <p class="rcase-source-note">
+            <a href={publication.url}>Read preprint on arXiv</a>
+          </p>
+        )
+      }
       <p class="rcase-source-note">
-        Methods and reported results are summarized from the original abstract.
+        Methods and reported results are summarized from the original abstract.{" "}
         <a href={publication.source}>Research record</a>.
       </p>
       <details class="rcase-abstract" id="abstract">

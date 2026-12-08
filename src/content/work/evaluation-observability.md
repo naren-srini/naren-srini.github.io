@@ -4,7 +4,7 @@ description: MLflow 3+, OpenTelemetry and custom evaluation pipelines for multi-
 discipline: Reliability
 source: https://www.linkedin.com/in/snarayanan-dev/details/experience/
 ---
-I build instrumentation and evaluation systems that help teams diagnose problems in conversational and agentic AI, beyond demonstrating that they work.
+I build instrumentation and evaluation systems to help teams diagnose where conversational and agentic AI succeeds or fails.
 
 ## Measuring the behavior that matters
 

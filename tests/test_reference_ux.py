@@ -188,10 +188,10 @@ class ReferenceUXTests(unittest.TestCase):
         try:
             page = context.new_page()
             page.goto(BASE + "/", wait_until="networkidle")
-            target = page.locator("main .research-letter")
+            target = page.locator("main [data-research-feature]")
             self.assertEqual(target.count(), 1)
             self.assertGreater(target.bounding_box()["y"], 1000, "The test needs initially below-fold evidence")
-            page.evaluate(EVIDENCE_PROBE, {"selector": ".research-letter"})
+            page.evaluate(EVIDENCE_PROBE, {"selector": "[data-research-feature]"})
             page.mouse.move(700, 700)
             page.mouse.wheel(0, target.bounding_box()["y"] - 180)
             page.wait_for_function("window.__referenceEvidence.done", timeout=6000)
@@ -241,7 +241,7 @@ class ReferenceUXTests(unittest.TestCase):
             page.evaluate("scrollTo({top:0,behavior:'instant'})")
             page.wait_for_function("""() => {
               const last=window.__referenceEvidence.samples.at(-1);
-              return document.querySelector('.research-letter').getBoundingClientRect().top>innerHeight
+              return document.querySelector('[data-research-feature]').getBoundingClientRect().top>innerHeight
                 && last.intersection.height===0;
             }""")
             page.evaluate("""() => {

@@ -1,5 +1,8 @@
 # Naren Srini — Personal Research Portfolio
 
+## Current release authorization
+The user approved the final Hybrid bio verbatim, requested it directly after “I research, design and build AI products.”, and explicitly authorized an all-page content/order/flow review followed by production publication. This authorization supersedes earlier prototype-only/no-publish restrictions for the reviewed candidate. Preserve factual records, attributed quotations, research abstracts, metric qualifications and submission status; verify CI and the exact live release before reporting publication complete.
+
 <!-- impeccable:product-schema 1 -->
 
 ## Platform
