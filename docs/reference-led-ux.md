@@ -38,6 +38,26 @@ Application builds/tests remain hosted; local metadata/lockfile work must not ex
 
 Before handoff: current root advisory check, lint, Node regressions, complete build/search, types, internal links and full browser/content suite; actual normal/reduced paints; desktop/mobile/short viewport, keyboard/history, no-JS/failure, reversal/nested-dialog checks; independent source and scoped motion review. No claims of physical-device or field-FPS certification.
 
+## Implemented preview, evidence and remaining gates
+
+### Implementation
+
+- **Composition and content:** Selected work now precedes all seven Delivery stages. The full approved long introduction moves into the Delivery intro slot, unchanged at `1.0625rem / 1.8`; selected-work contribution copy remains at least `1rem`, including on phones. Protected copy/data and individual/team contribution boundaries are unchanged.
+- **Entrances:** the first eligible Home visit per session uses a 720ms fade with at most 8px rise. Repeat visits, fragment entries and history restores bypass it. Selected initially below-viewport Home/Work evidence groups use once-only 380ms opacity arrivals; they do not replay on reentry. Focus, fragments, restoration, print, reduced motion and enhancement failures preserve readable content.
+- **Scroll trial:** Lenis is pinned to exactly **1.3.30**, under the MIT license; the distributed copyright and permission notice is retained at [`public/licenses/lenis-MIT.txt`](../public/licenses/lenis-MIT.txt) and served at `/licenses/lenis-MIT.txt`. Its one-second wheel interpolation is eligible only on visible screen documents at least 761px wide, with fine-pointer hover, no reduced-motion preference, supported APIs and no open dialog or modal hold. Only cancelable, unmodified, predominantly vertical wheel input is accepted. Touch, modified/horizontal wheel input, nested reading/control regions and unsupported or failed enhancement retain native handling. Media/visibility/page-lifecycle changes suspend the instance; modal holds suspend before body locking and resume after restoration. Pointer, native keys, focus, links, hash/history and externally diverged scroll input reset stale inertia without preventing native defaults. No content wrapper, route interceptor or replacement anchor/history handler was added.
+
+### Evidence at `e15e2d73f1a1887a1c2e0150f2f3053230f68388`
+
+- [Hosted CI and PR checks](https://github.com/naren-srini/naren-srini.github.io/actions/runs/47914837084) passed: root dependency advisory check, lint, Node regressions, complete build/search, types, internal links, fast tracers and **149 browser/content tests**. Pages deployment was skipped by branch gates.
+- Scoped deployed-build Chrome input QA recorded **24 passed, 0 failed and 2 blocked** cases after deduplication. Physical/OS gestures and genuine hidden-document visibility remain blocked, not passed. Native-scrollbar takeover passed in the deployed preview and with the explicit pointer-reset path disabled, exercising the scroll-divergence guard; disabling both resets failed the negative control. Current Chrome emitted DOM `pointerdown`, so these controls do not establish its absence during native-scrollbar interaction.
+- Independent source reviews passed for Hero, composition, reveals, Lenis and the 19-line scrollbar correction. All 13 standalone reveal controls passed on the earlier `0769326` preview. These results support behavior within their scope, not approval of every painted onset.
+
+### Manual gates and limits
+
+The motion review's final disposition remains **manual handoff, not ship approval for the new Hero or reveal onset**, after one bounded recapture. Cold normal/reduced-motion desktop and phone first paint, a painted Home reload, and the normal-motion research arrival's early paint remain unresolved because of capture-tool limits. No site bug was established. Painted research reentry and reduced-motion arrival were supported by the available evidence; they do not close the missing onset/reload review. Do not start further capture loops in place of that manual review.
+
+The current, publicly shareable résumé PDF remains unprovided and deferred; no placeholder or archived substitute is approved. This remains an implemented preview, not authorization to merge or publish. The checks are not field-FPS measurements or universal accessibility/security certification.
+
 ## Sources
 
 [27] https://www.bryntaylor.co.uk

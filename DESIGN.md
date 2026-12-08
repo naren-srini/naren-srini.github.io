@@ -28,7 +28,7 @@ colors:
 typography:
   display:
     fontFamily: '"Figtree Variable", sans-serif'
-    fontSize: "clamp(3.375rem, 7vw, 5.75rem)"
+    fontSize: "clamp(3rem, 6.4vw, 5.25rem)"
     fontWeight: 650
     lineHeight: 1.04
     letterSpacing: "-0.04em"
@@ -204,11 +204,12 @@ Cool neutrals carry long reading; one blue family links typographic emphasis, ac
 Shared and reading styles use root-relative font sizes. Parenthetical pixel type sizes below are reference values at a (16px) browser default, not fixed reader sizing; spacing, borders and most breakpoints retain their existing units. Contact's text-led channels stack at (37.5em), equivalent to (600px) at the reference default, so the layout also responds to larger browser font preferences.
 
 ### Hierarchy
-- **Display** (`display`): home identity; becomes (68px) at the home compact breakpoint and (54px) at the narrow breakpoint. The adjacent statement uses (weight 500), fluid (32–48px) size and (1.14) leading, then (35px) on narrow screens.
+- **Display** (`display`): home identity; the frontmatter's fluid clamp applies across desktop and phone, without fixed compact or narrow size overrides.
+- **Hero thesis** (local `hero-thesis` role): the adjacent home statement uses `clamp(1.875rem, 3vw, 2.5rem)`, (weight 500), (1.14) leading and (-0.035em) tracking across desktop and phone. This local Figtree role does not change the shared headline roles.
 - **Reading display** (`display-reading`): research case opening. Story has a related local opening with `clamp(2.75rem, 5.7vw, 4.5rem)`, (weight 580), (1.06) leading and (-0.04em) tracking.
 - **Headline** (`headline`): shared section baseline. Story narrows the range to (30–40px, 1.16); case section headings use (28–38px, weight 550, 1.14). These adaptations do not change the font roles.
 - **Title** (`title`): shared subsection baseline. Open product-index titles use (23px, 1.25), then (21px) at compact widths and (24px) on narrow screens.
-- **Body** (`body`): shared base. Story prose uses (16px, 1.85); the case uses `body-reading`, reducing to (16px) at its smallest breakpoint. Home lead copy uses (17px, 1.8), then (15px, 1.75).
+- **Body** (`body`): shared base. Story prose uses (16px, 1.85); the case uses `body-reading`, reducing to (16px) at its smallest breakpoint. The unchanged long home introduction now occupies the Delivery intro slot at (1.0625rem, 1.8), including on phones. Home selected-work contribution copy stays at least (1rem), including on phones.
 - **Label / secondary label** (`label`, `label-secondary`): navigation, actions, source notes and context in normal case. Local control weights rise to (500–600); this is not an uppercase eyebrow style.
 - **Data** (`data`): case-table numerals; tabular figures align comparisons. The explorer history value uses (14px) monospace. General metadata remains Figtree.
 
@@ -232,7 +233,11 @@ The lifecycle is seven columns, four at (850px), then two at (600px) with the fi
 
 ## Elevation & Depth
 
-Editorial surfaces remain flat: ground, surface, soft tones and quiet rules organize reading, while saturated feature ground anchors the lifecycle. The explicitly requested Material-inspired product dialog is the exception: a scrim and two soft offset shadows separate it from inert background content. Primary actions do not lift. Lifecycle changes remain immediate; explorer feedback uses (150ms ease-out). Native cross-document page-content dissolves use (220ms, cubic-bezier(0.16, 1, 0.3, 1)), leaving the masthead and navigation hit areas steady. Only the small current-section rule travels between navigation labels over the same interval; never morph long-document geometry or replay section entrances. Reduced motion disables native page transitions and returns smooth anchor scrolling to auto. Wheel and touch scrolling remain browser-controlled.
+Editorial surfaces remain flat: ground, surface, soft tones and quiet rules organize reading, while saturated feature ground anchors the lifecycle. The explicitly requested Material-inspired product dialog is the exception: a scrim and two soft offset shadows separate it from inert background content. Primary actions do not lift. Lifecycle changes remain immediate; explorer feedback uses (150ms ease-out).
+
+Native cross-document page-content dissolves use (220ms, cubic-bezier(0.16, 1, 0.3, 1)), leaving the masthead and navigation hit areas steady. Only the small current-section rule travels between navigation labels over the same interval; never morph long-document geometry. The first eligible Home visit in a session uses a finite (720ms) fade with at most (8px) rise, not a blocking preloader; repeat visits, fragment entries and history restores bypass it. Selected initially below-viewport Home/Work evidence groups use once-only (380ms) opacity arrivals, without movement or replay on reentry. Base content is visible; unsupported or failed enhancement retains readable content, and focus, fragments, history restoration, print and reduced motion settle or bypass the relevant entrance. Reduced motion also disables native page transitions and returns smooth anchor scrolling to auto.
+
+The guarded Lenis trial interpolates eligible vertical wheel input over (1s), only on visible screen documents at (761px) and wider with fine-pointer hover and no reduced-motion preference. Touch, ineligible input, known nested reading/control regions and unsupported or failed enhancement retain native scrolling. Eligibility changes and page lifecycle suspend the instance; modal holds suspend it before body locking and resume only after restoration. Pointer, keyboard, focus, link, hash/history and externally diverged scroll input cancel stale inertia without replacing native defaults. There are no content wrappers or route/anchor interception.
 
 **The Rule and Tone Rule.** Separate and group with semantic tones, quiet borders and whitespace rather than lifting editorial content into floating cards.
 
