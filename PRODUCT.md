@@ -1,6 +1,8 @@
 # Naren Srini — Personal Research Portfolio
 
 ## Current release authorization
+The user now explicitly instructs: “publish all work performed till now”. This authorizes committing and pushing all completed, reviewed portfolio work, merging the verified release into main and publishing it through the existing GitHub Actions/Pages workflow. The scope includes the shaded research controls and site-wide design-consistency refinement. Earlier local-only/publication-held statements below are historical for this release. Do not merge unrelated dependency PRs or change GitHub settings; preserve the strict CI checks and verify the exact deployed artifact and public behavior before claiming success.
+
 The latest refinement prioritizes a hiring reviewer’s ability to assess fit: expose research scenarios as visible choices, remove redundant profile/source commentary and obvious scroll links, and correct measured responsive text/media/icon alignment across screen sizes. Publication of the preceding candidate is held while this refinement is implemented and tested; preserve the exact approved bio, original records and necessary research qualifications.
 
 The user approved the final Hybrid bio verbatim, requested it directly after “I research, design and build AI products.”, and explicitly authorized an all-page content/order/flow review followed by production publication. This authorization supersedes earlier prototype-only/no-publish restrictions for the reviewed candidate. Preserve factual records, attributed quotations, research abstracts, metric qualifications and submission status; verify CI and the exact live release before reporting publication complete.

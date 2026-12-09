@@ -17,5 +17,7 @@ const { product } = Astro.props;
   description={product.contribution}
 >
   <ProductDetails product={product} />
-  <p class="product-detail-back"><a href="/work/">Back to Work</a></p>
+  <p class="product-detail-back">
+    <a class="text-action" href="/work/">Back to Work</a>
+  </p>
 </PortfolioLayout>

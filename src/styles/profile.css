@@ -371,11 +371,6 @@
     .project-context p {
       margin: 0;
     }
-    .entry-intro,
-    .detail-body,
-    .recommendation-entry blockquote {
-      font-size: 0.9375rem;
-    }
     .education-entry,
     .credential-entry,
     .course-list,

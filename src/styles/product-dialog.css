@@ -26,14 +26,9 @@
     margin-top: 14px;
   }
   .product-previews .product-read {
-    display: inline-flex;
-    align-items: center;
     align-self: flex-start;
-    min-height: 44px;
     margin-top: auto;
     padding-top: 18px;
-    font-size: 0.875rem;
-    color: var(--accent);
   }
   .work-products,
   .work-engineering {
@@ -95,8 +90,7 @@
     margin: 12px 0 0;
     padding-left: 20px;
   }
-  .product-detail-sources a,
-  .product-detail-back a {
+  .product-detail-sources a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -242,19 +236,7 @@
     color: var(--accent);
   }
   .product-dialog-done {
-    min-height: 44px;
     min-width: 88px;
-    padding: 8px 24px;
-    border: 1px solid transparent;
-    border-radius: 24px;
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-weight: 600;
-  }
-  .product-dialog-done:hover {
-    border-color: var(--accent);
-    background: var(--soft);
-    color: var(--accent);
   }
   @media (max-width: 600px) {
     .product-dialog {
