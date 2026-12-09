@@ -77,10 +77,10 @@ class ConnectedPagesTests(unittest.TestCase):
         self.page.evaluate('window.__storageWrites=[]')
         requests=[]
         self.page.on('request',lambda r:requests.append(r.url))
-        self.page.get_by_label('Scenario',exact=True).select_option('boundary')
-        self.page.get_by_label('Policy context',exact=True).select_option('high-stakes')
+        self.page.get_by_role("group", name="Scenario", exact=True).get_by_role("radio", name="Boundary case", exact=True).check()
+        self.page.get_by_role("group", name="Policy context", exact=True).get_by_role("radio", name="High-stakes assistant", exact=True).check()
         expect(self.page.locator('[data-lab-action]')).to_have_text('Safety Escalation')
-        self.page.get_by_label('Scenario',exact=True).select_option('disallowed')
+        self.page.get_by_role("group", name="Scenario", exact=True).get_by_role("radio", name="Disallowed request", exact=True).check()
         self.page.get_by_label('Prior session violations',exact=True).fill('3')
         expect(self.page.locator('[data-lab-action]')).to_have_text('Terminate Session')
         self.page.get_by_role('button',name='Reset exploration',exact=True).click()

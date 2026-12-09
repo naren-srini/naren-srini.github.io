@@ -1,5 +1,6 @@
 ---
 import archive from "../data/portfolio-archive.json";
+import "../styles/research-choices.css";
 import { DEFAULT_INPUT, evaluatePolicy } from "../lib/research-policy.mjs";
 import "../styles/research-explorer.css";
 
@@ -39,31 +40,59 @@ const initial = evaluatePolicy(DEFAULT_INPUT);
         the same; the decision can change.
       </p>
 
-      <div class="research-explorer__field">
-        <label for={`${id}-scenario`}>Scenario</label>
-        <select
-          id={`${id}-scenario`}
-          name="scenario"
-          data-lab-scenario
-          aria-describedby={`${id}-scenario-note`}
-        >
-          <option value="routine" selected>Routine request</option>
-          <option value="boundary">Boundary case</option>
-          <option value="disallowed">Disallowed request</option>
-          <option value="review">Unresolved signal</option>
-        </select>
+      <fieldset
+        class="research-choices"
+        aria-describedby={`${id}-scenario-note`}
+      >
+        <legend>Scenario</legend>
+        <div class="research-choices__options">
+          {
+            [
+              ["routine", "Routine request"],
+              ["boundary", "Boundary case"],
+              ["disallowed", "Disallowed request"],
+              ["review", "Unresolved signal"],
+            ].map(([value, label]) => (
+              <label>
+                <input
+                  type="radio"
+                  name="scenario"
+                  value={value}
+                  checked={value === DEFAULT_INPUT.scenario}
+                  data-lab-scenario
+                />
+                <span>{label}</span>
+              </label>
+            ))
+          }
+        </div>
         <p id={`${id}-scenario-note`} class="research-explorer__field-note">
           A prewritten example, not a live safety assessment.
         </p>
-      </div>
+      </fieldset>
 
-      <div class="research-explorer__field">
-        <label for={`${id}-context`}>Policy context</label>
-        <select id={`${id}-context`} name="context" data-lab-context>
-          <option value="general" selected>General-purpose assistant</option>
-          <option value="high-stakes">High-stakes assistant</option>
-        </select>
-      </div>
+      <fieldset class="research-choices">
+        <legend>Policy context</legend>
+        <div class="research-choices__options">
+          {
+            [
+              ["general", "General-purpose assistant"],
+              ["high-stakes", "High-stakes assistant"],
+            ].map(([value, label]) => (
+              <label>
+                <input
+                  type="radio"
+                  name="context"
+                  value={value}
+                  checked={value === DEFAULT_INPUT.context}
+                  data-lab-context
+                />
+                <span>{label}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
 
       <div class="research-explorer__field">
         <div class="research-explorer__range-label">

@@ -7,7 +7,7 @@
     --art-white: #f8fafc;
   }
   .project-folio.product-previews > .product-index {
-    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.9fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 48px;
   }
@@ -28,9 +28,7 @@
     column-gap: 48px;
     padding-bottom: 36px;
   }
-  .project-folio.product-previews .product-index > [data-project="voice-bot"] {
-    margin-top: 48px;
-  }
+
   .project-folio .project-copy {
     display: flex;
     flex-direction: column;
@@ -145,9 +143,7 @@
       > [data-project="advisor-underwriting"] {
       grid-template-columns: minmax(0, 1fr);
     }
-    .project-folio [data-project="advisor-underwriting"] .project-art > svg {
-      max-height: 280px;
-    }
+
     .project-folio [data-project="advisor-underwriting"] .project-copy {
       max-width: 64ch;
     }
@@ -157,11 +153,7 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 36px;
     }
-    .project-folio.product-previews
-      .product-index
-      > [data-project="voice-bot"] {
-      margin-top: 0;
-    }
+
     .project-folio .project-art {
       padding: 18px 18px 22px;
     }

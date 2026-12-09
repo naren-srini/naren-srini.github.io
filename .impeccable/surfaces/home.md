@@ -1,6 +1,7 @@
 # Three connected pages — a research-led product builder
 
 ## Active local extension
+The latest refinement replaces hidden research scenario choices with visible, accessible controls and removes redundant profile/source narration. Correct responsive project/media/icon relationships using measured geometry and first-time hiring-reader flows, not a document-overflow-only check. Preserve the existing identity, factual records, exact approved bio and necessary synthetic/research disclosures. The preceding candidate is not the final publication target; validate this refinement first.
 The user now authorizes an all-page editorial/reading-flow pass and production release of the reviewed candidate. The approved bio must appear verbatim immediately after the homepage thesis. Previous local-only/no-publish statements below are historical and superseded for this release. Keep the existing visual identity, native navigation and interaction safeguards; validate factual integrity and public deployment.
 
 The latest typography correction removes decorative hard breaks from the homepage statement and authored headings; let available width determine wrapping while retaining fluid relative type and readable phone text. Verification and manual browser coverage are in `docs/responsive-copy-corrections.md`. This supersedes any earlier fixed line-composition assumption for those headings, not the identity or information architecture.

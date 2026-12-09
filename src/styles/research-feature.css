@@ -18,11 +18,21 @@
     font-weight: 550;
   }
   .research-feature-jump > span:last-child {
-    display: inline-flex;
-    align-items: center;
+    display: inline-grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     gap: 12px;
     color: #ffd2ad;
     font-size: 0.9375rem;
+    overflow-wrap: normal;
+  }
+  .research-feature-jump > span:last-child svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    margin-block-start: calc((1lh - 20px) / 2);
   }
   .research-feature-jump:hover > span:last-child {
     text-decoration: underline;
@@ -80,40 +90,22 @@
     color: var(--rf-navy);
   }
   .research-feature__controls {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 16px;
+    --choice-rule: var(--rf-line);
+    --choice-ground: var(--rf-navy);
+    --choice-ink: var(--rf-white);
+    --choice-accent: var(--rf-white);
+    --choice-selected-rule: var(--rf-white);
+    --choice-selected-ground: var(--rf-navy);
+    --choice-focus: var(--rf-warm);
     padding-bottom: 24px;
+    color-scheme: dark;
   }
   .research-feature__controls[hidden],
   .research-feature__static[hidden] {
     display: none;
   }
-  .research-feature__controls label {
-    font-size: 1rem;
-    font-weight: 550;
-  }
-  .research-feature__controls select {
-    min-width: 0;
-    width: 100%;
-    min-height: 46px;
-    border: 1px solid var(--rf-line);
-    border-radius: 6px;
-    padding: 10px 12px;
-    font: inherit;
-    font-size: 1rem;
-    background: var(--rf-navy);
-    color: var(--rf-white);
-    color-scheme: dark;
-    cursor: pointer;
-  }
-  .research-feature__controls select:hover {
-    border-color: var(--rf-white);
-  }
-  .research-feature__controls select:focus-visible {
-    outline: 2px solid var(--rf-warm);
-    outline-offset: 4px;
+  .research-feature__comparison {
+    container: research-comparison / inline-size;
   }
   .research-feature__signal {
     text-align: center;
@@ -178,6 +170,22 @@
     line-height: 1.6;
     color: var(--rf-mist);
     margin-top: 14px;
+  }
+  @container research-comparison (max-width: 28rem) {
+    .research-feature__decisions {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 24px;
+    }
+    .research-feature__routes {
+      display: none;
+    }
+    .research-feature__decision {
+      padding-top: 20px;
+      border-top: 1px solid var(--rf-line);
+    }
+    .research-feature__action {
+      min-height: 0;
+    }
   }
   .research-feature__history {
     margin-top: 28px;

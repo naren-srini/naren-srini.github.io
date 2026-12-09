@@ -57,13 +57,13 @@ class ResearchFeatureTests(unittest.TestCase):
     def test_scenario_selector_updates_both_contexts_from_shared_policy(self):
         self.page.goto(BASE, wait_until="networkidle")
         feature = self.page.locator("[data-research-feature]")
-        select = feature.get_by_label("Scenario", exact=True)
-        expect(select).to_be_visible()
-        expect(select).to_have_value("boundary")
-        self.assertEqual(select.locator("option").evaluate_all("els => els.map(el => el.value)"), ["routine", "boundary", "disallowed", "review"])
+        choices = feature.get_by_role("group", name="Scenario", exact=True)
+        expect(choices).to_be_visible()
+        expect(choices.locator('input[value="boundary"]')).to_be_checked()
+        self.assertEqual(choices.get_by_role("radio").evaluate_all("els => els.map(el => el.value)"), ["routine", "boundary", "disallowed", "review"])
         for scenario, contexts in self.expected.items():
             with self.subTest(scenario=scenario):
-                select.select_option(scenario)
+                choices.locator(f'input[value="{scenario}"]').check()
                 for context, result in contexts.items():
                     decision = feature.locator(f'[data-comparison-context="{context}"]')
                     expect(decision.locator("[data-comparison-action]")).to_have_text(result["action"])
@@ -76,45 +76,50 @@ class ResearchFeatureTests(unittest.TestCase):
 
     def test_keyboard_changes_the_native_scenario_control(self):
         self.page.goto(BASE, wait_until="networkidle")
-        select = self.page.locator("[data-research-feature]").get_by_label("Scenario", exact=True)
-        select.focus()
-        expect(select).to_be_focused()
-        # Native macOS select typeahead; blur/refocus resets its search prefix.
-        for key, scenario in [("r", "routine"), ("b", "boundary"), ("n", "review"), ("d", "disallowed")]:
+        choices = self.page.locator("[data-research-feature]").get_by_role("group", name="Scenario", exact=True)
+        choices.locator('input[value="boundary"]').focus()
+        for key, scenario in [("ArrowLeft", "routine"), ("ArrowRight", "boundary"), ("ArrowRight", "disallowed"), ("ArrowRight", "review")]:
             self.page.keyboard.press(key)
-            expect(select).to_have_value(scenario)
+            selected = choices.locator(f'input[value="{scenario}"]')
+            expect(selected).to_be_checked()
+            expect(selected).to_be_focused()
             for context, result in self.expected[scenario].items():
                 expect(self.page.locator(f'[data-comparison-context="{context}"] [data-comparison-action]')).to_have_text(result["action"])
-            self.page.keyboard.press("Tab")
-            self.page.keyboard.press("Shift+Tab")
-            expect(select).to_be_focused()
-        self.assertNotEqual(select.evaluate("el => getComputedStyle(el).outlineStyle"), "none")
+            self.assertNotEqual(selected.locator("..").evaluate("el => getComputedStyle(el).outlineStyle"), "none")
         self.assertEqual(self.errors, [])
 
-    def test_phone_feedback_remains_beside_the_control_in_both_themes(self):
+    def test_phone_feedback_remains_readable_below_visible_choices_in_both_themes(self):
         self.page.set_viewport_size({"width": 390, "height": 844})
         for theme in ["light", "dark"]:
             self.page.emulate_media(color_scheme=theme)
             self.page.goto(BASE, wait_until="networkidle")
             feature = self.page.locator("[data-research-feature]")
-            select = feature.get_by_label("Scenario", exact=True)
-            select.evaluate("el => window.scrollBy({top:el.getBoundingClientRect().top-100, behavior:'instant'})")
+            choices = feature.get_by_role("group", name="Scenario", exact=True)
+            choices.evaluate("el => window.scrollBy({top:el.getBoundingClientRect().top-100, behavior:'instant'})")
             for scenario, contexts in self.expected.items():
                 with self.subTest(theme=theme, scenario=scenario):
                     before = self.page.evaluate("scrollY")
-                    select.select_option(scenario)
-                    control = select.bounding_box()
+                    choices.locator(f'input[value="{scenario}"]').check()
+                    control = choices.bounding_box()
                     boxes = []
-                    for context, result in contexts.items():
+                    for index, (context, result) in enumerate(contexts.items()):
                         output = feature.locator(f'[data-comparison-context="{context}"] [data-comparison-action]')
                         expect(output).to_have_text(result["action"])
                         box = output.bounding_box()
                         boxes.append(box)
                         self.assertGreater(box["y"], control["y"] + control["height"])
-                        self.assertLess(box["y"] + box["height"] - control["y"] - control["height"], 300)
+                        if index == 0:
+                            self.assertLess(box["y"] + box["height"] - control["y"] - control["height"], 300)
                         self.assertLessEqual(box["y"] + box["height"], 844)
-                    self.assertAlmostEqual(boxes[0]["y"], boxes[1]["y"], delta=1)
-                    self.assertGreaterEqual(boxes[1]["x"], boxes[0]["x"] + boxes[0]["width"])
+                        self.assertAlmostEqual(box["x"], control["x"], delta=1)
+                        self.assertAlmostEqual(box["width"], control["width"], delta=1)
+                    # Preserve immediate first feedback and viewport visibility,
+                    # but require the readable stack requested by the user.
+                    decisions = feature.locator("[data-comparison-context]")
+                    first, second = [node.bounding_box() for node in decisions.all()]
+                    self.assertGreaterEqual(second["y"], first["y"] + first["height"])
+                    self.assertAlmostEqual(boxes[0]["x"], boxes[1]["x"], delta=1)
+                    expect(feature.locator(".research-feature__routes")).to_be_hidden()
                     self.assertAlmostEqual(self.page.evaluate("scrollY"), before, delta=1)
             self.assertFalse(self.page.evaluate("document.documentElement.scrollWidth > innerWidth"))
         self.assertEqual(self.errors, [])
@@ -125,7 +130,7 @@ class ResearchFeatureTests(unittest.TestCase):
             page = context.new_page()
             page.goto(BASE, wait_until="networkidle")
             feature = page.locator("[data-research-feature]")
-            expect(feature.get_by_label("Scenario", exact=True)).to_be_hidden()
+            expect(feature.locator("[data-comparison-controls]")).to_be_hidden()
             expect(feature.locator("[data-comparison-static]")).to_contain_text("Static example: a boundary case")
             expect(feature.locator("[data-comparison-static]")).to_be_visible()
             for key, result in self.expected["boundary"].items():
@@ -177,9 +182,9 @@ class ResearchFeatureTests(unittest.TestCase):
             window.WebSocket = function() { window.comparisonEffects.push('websocket'); throw new Error('Network disabled'); };
         }""")
         feature = self.page.locator("[data-research-feature]")
-        select = feature.get_by_label("Scenario", exact=True)
+        choices = feature.get_by_role("group", name="Scenario", exact=True)
         for scenario, contexts in self.expected.items():
-            select.select_option(scenario)
+            choices.locator(f'input[value="{scenario}"]').check()
             for context, result in contexts.items():
                 expect(feature.locator(f'[data-comparison-context="{context}"] [data-comparison-action]')).to_have_text(result["action"])
         self.assertEqual(self.page.evaluate("window.comparisonEffects"), [])

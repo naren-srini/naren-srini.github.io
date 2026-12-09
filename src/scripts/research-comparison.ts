@@ -2,8 +2,8 @@ import { evaluatePolicy } from "../lib/research-policy.mjs";
 
 const root = document.querySelector<HTMLElement>("[data-research-feature]");
 if (root) {
-  const scenario = root.querySelector<HTMLSelectElement>(
-    "[data-comparison-scenario]"
+  const scenarios = root.querySelectorAll<HTMLInputElement>(
+    "input[data-comparison-scenario]"
   );
   const signal = root.querySelector<HTMLElement>("[data-comparison-signal]");
   const controls = root.querySelector<HTMLElement>(
@@ -16,11 +16,19 @@ if (root) {
     "[data-comparison-context]"
   );
 
-  if (scenario && signal && controls && staticNote && decisions.length === 2) {
+  if (
+    scenarios.length === 4 &&
+    signal &&
+    controls &&
+    staticNote &&
+    decisions.length === 2
+  ) {
     const updateComparison = () => {
       for (const decision of decisions) {
         const result = evaluatePolicy({
-          scenario: scenario.value,
+          scenario: root.querySelector<HTMLInputElement>(
+            "input[data-comparison-scenario]:checked"
+          )?.value,
           context: decision.dataset.comparisonContext,
           history: 0,
         });
@@ -34,7 +42,7 @@ if (root) {
       }
     };
 
-    scenario.addEventListener("input", updateComparison);
+    controls.addEventListener("input", updateComparison);
     updateComparison();
     controls.hidden = false;
     staticNote.hidden = true;

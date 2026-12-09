@@ -57,14 +57,16 @@ class StoryTests(unittest.TestCase):
         for evidence in ["Forge", "Best Engineers", "Business Setup Worldwide", "CBS Japan", "@Assist", "overlap", "RabbitMQ", "TypeScript", "AVO", "Qdrant", "XGBoost", "Prophet", "Monte Carlo", "MLflow 3+", "OpenTelemetry", "DeepEval", "Responsible AI", "architecture", "handover"]:
             self.assertIn(evidence, main)
         self.assertNotRegex(main, r"\bsole (author|builder|owner)\b|single-handed")
-        # The editorial pass removes repeated source labels; retain a depth
-        # guard without padding the personal story to meet the old word floor.
-        self.assertGreaterEqual(len(main.split()), 850)
+        # The rejected source/profile aside accounted for the former word floor.
+        # Keep the substantive narrative (831 words) without filler to hit 850.
+        self.assertGreaterEqual(len(main.split()), 800)
         self.assertLessEqual(len(main.split()), 1200)
+        # Contextual research remains in the narrative; source/profile depth
+        # belongs to the actual profile and career records, not a second aside.
+        expect(self.page.locator(".story aside")).to_have_count(0)
+        expect(self.page.locator('details.profile-record a').filter(has_text="Current professional profile")).to_have_attribute("href", "https://www.linkedin.com/in/snarayanan-dev/")
         links = {
-            "Professional experience": "https://www.linkedin.com/in/snarayanan-dev/details/experience/",
             "Explore the research": "/research/safety-signals/",
-            "career record": "/experience/",
         }
         for label, href in links.items():
             expect(self.page.locator(".story").get_by_role("link", name=label, exact=True)).to_have_attribute("href", href)

@@ -76,7 +76,7 @@ class VisualProjectPreviewTests(unittest.TestCase):
         self.assertEqual(self.errors, [])
 
 
-    def test_asymmetric_folio_reflows_in_both_themes_on_home_and_work(self):
+    def test_aligned_folio_reflows_in_both_themes_on_home_and_work(self):
         for route in ["/", "/work/"]:
             for width in [390, 768, 1440]:
                 for theme in ["light", "dark"]:
@@ -102,8 +102,10 @@ class VisualProjectPreviewTests(unittest.TestCase):
                         first, second, third = geometry["entries"]
                         self.assertGreater(first["w"], geometry["root"]["w"] * .95)
                         if width >= 700:
-                            self.assertGreater(second["w"], third["w"] + 20)
-                            self.assertGreater(third["y"], second["y"] + 24)
+                            self.assertAlmostEqual(second["w"], third["w"], delta=1)
+                            self.assertAlmostEqual(second["y"], third["y"], delta=1)
+                            self.assertAlmostEqual(second["figure"]["y"], third["figure"]["y"], delta=1)
+                            self.assertAlmostEqual(second["copy"]["y"], third["copy"]["y"], delta=1)
                             self.assertGreater(third["x"], second["x"] + second["w"])
                         else:
                             self.assertGreater(second["y"], first["bottom"])

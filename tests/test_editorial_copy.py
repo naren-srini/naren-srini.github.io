@@ -59,7 +59,8 @@ def pages():
                 raise
             response = error
         parser = PublicCopy()
-        parser.feed(response.read().decode("utf-8"))
+        with response:
+            parser.feed(response.read().decode("utf-8"))
         result[route] = parser
     return result
 
@@ -78,6 +79,21 @@ class EditorialCopyTests(unittest.TestCase):
             for match in forbidden.finditer(text):
                 findings.append({"route": route, "copy": text[max(0, match.start()-45):match.end()+65]})
         self.assertEqual(findings, [], json.dumps(findings, indent=2, ensure_ascii=False))
+
+    def test_record_metadata_does_not_need_redundant_reading_instructions(self):
+        phrases = {
+            "/credentials/": "Completion dates and any expiration status are shown below",
+            "/work/products/advisor-underwriting/": "More about my work:",
+            "/work/products/group-benefits/": "More about my work:",
+            "/work/products/voice-bot/": "More about my work:",
+            "/experience/": "These roles show the technical work, decisions and outcomes along the way.",
+            "/404.html": "Browse selected work to continue.",
+            "/": "Static by design. Built with Astro.",
+        }
+        current = pages()
+        for route, phrase in phrases.items():
+            with self.subTest(route=route):
+                self.assertNotIn(phrase, " ".join(" ".join(current[route].copy).split()))
 
     def test_existing_professional_and_author_links_remain_intact(self):
         baseline = json.loads((ROOT / "tests/fixtures/editorial-links.json").read_text())

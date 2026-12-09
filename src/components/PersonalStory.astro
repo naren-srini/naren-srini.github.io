@@ -1,7 +1,6 @@
 ---
 import Arrow from "../components/Arrow.astro";
 import profile from "../data/profile.json";
-import experience from "../data/experience.json";
 import { products } from "../data/product-practice";
 import "../styles/story.css";
 interface Props {
@@ -9,7 +8,6 @@ interface Props {
   showClosingLink?: boolean;
 }
 const { profileBase = "", showClosingLink = true } = Astro.props;
-const experienceSource = experience[0].links[0].url;
 ---
 
 <article class="story">
@@ -247,20 +245,6 @@ const experienceSource = experience[0].links[0].url;
     </div>
   </section>
 
-  <aside class="story-sources" aria-labelledby="story-sources-title">
-    <h2 id="story-sources-title">More about my background.</h2>
-    <p>
-      Explore my <a href="/experience/">career record</a> for responsibilities, dates
-      and role-specific outcomes. For an external record, see <a
-        href={experienceSource}>Professional experience</a
-      >.
-    </p>
-    <p>
-      My full professional background and education are available <a
-        href={`${profileBase}#profile`}>in my profile</a
-      >.
-    </p>
-  </aside>
   {
     showClosingLink && (
       <a class="story-action story-back" href="/work/">

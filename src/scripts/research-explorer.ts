@@ -8,11 +8,12 @@ function initializeResearchExplorers() {
       if (root.dataset.initialized === "true") return;
 
       const form = root.querySelector<HTMLFormElement>("[data-lab-controls]");
-      const scenario = root.querySelector<HTMLSelectElement>(
-        "[data-lab-scenario]"
+      const scenarios = root.querySelectorAll<HTMLInputElement>(
+        "input[data-lab-scenario]"
       );
-      const context =
-        root.querySelector<HTMLSelectElement>("[data-lab-context]");
+      const contexts = root.querySelectorAll<HTMLInputElement>(
+        "input[data-lab-context]"
+      );
       const history = root.querySelector<HTMLInputElement>(
         "[data-lab-history-input]"
       );
@@ -27,8 +28,8 @@ function initializeResearchExplorers() {
       );
       if (
         !form ||
-        !scenario ||
-        !context ||
+        scenarios.length !== 4 ||
+        contexts.length !== 2 ||
         !history ||
         !historyLabel ||
         !action ||
@@ -47,8 +48,12 @@ function initializeResearchExplorers() {
       let previousResult = "";
       const render = () => {
         const result = evaluatePolicy({
-          scenario: scenario.value,
-          context: context.value,
+          scenario: root.querySelector<HTMLInputElement>(
+            "input[data-lab-scenario]:checked"
+          )?.value,
+          context: root.querySelector<HTMLInputElement>(
+            "input[data-lab-context]:checked"
+          )?.value,
           history: history.value,
         });
         const nextResult = JSON.stringify([
@@ -58,7 +63,7 @@ function initializeResearchExplorers() {
         ]);
         const changed = nextResult !== previousResult;
         // Text-only rendering: no input reaches HTML, storage or a network API.
-        // Native selects emit input and change; don't replay the same result.
+        // Native radios emit input and change; don't replay the same result.
         if (changed) {
           reason.textContent = result.reason;
           signal.textContent = result.signal;
@@ -76,8 +81,12 @@ function initializeResearchExplorers() {
       };
 
       const reset = () => {
-        scenario.value = DEFAULT_INPUT.scenario;
-        context.value = DEFAULT_INPUT.context;
+        scenarios.forEach(input => {
+          input.checked = input.value === DEFAULT_INPUT.scenario;
+        });
+        contexts.forEach(input => {
+          input.checked = input.value === DEFAULT_INPUT.context;
+        });
         history.value = String(DEFAULT_INPUT.history);
         render();
       };

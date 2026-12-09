@@ -127,9 +127,32 @@ class ProfileContentTests(unittest.TestCase):
         expect(role.get_by_text('Perform foundation-model engineering', exact=False)).to_be_visible()
 
     def test_credentials_preserve_completion_expiry_courses_and_award(self):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        profile = json.loads((root / 'src/data/profile.json').read_text())
         response = self.page.goto(BASE + '/credentials/', wait_until='networkidle')
         self.assertEqual(response.status, 200)
-        expect(self.page.locator('[data-credential]')).to_have_count(20)
+        credentials = self.page.locator('article[data-credential]')
+        expect(credentials).to_have_count(20)
+        self.assertEqual(len(profile['certifications']), 20)
+        for record in profile['certifications']:
+            with self.subTest(credential=record['title']):
+                credential = credentials.filter(has=self.page.get_by_role('heading', name=record['title'], exact=True))
+                expect(credential).to_have_count(1)
+                expect(credential.locator('h3')).to_have_text(record['title'])
+                status = record['status']
+                if status == 'Expired' and record['expires']:
+                    status += f" · {record['expires']}"
+                expect(credential.locator('.credential-status')).to_have_text(status)
+                rendered = ' '.join(credential.inner_text().split())
+                if record['issuer'] != 'LinkedIn':
+                    expect(credential.get_by_text(record['issuer'], exact=True)).to_have_count(1)
+                if record['expires']:
+                    self.assertIn(record['expires'], rendered)
+                if record['url']:
+                    expect(credential.get_by_role('link', name='View credential', exact=True)).to_have_attribute('href', record['url'])
+                self.assertIn(f"Issued {record['issued']}", rendered)
         expect(self.page.locator('[data-course]')).to_have_count(15)
         text = self.page.locator('main').text_content()
         for fragment in ['LangChain for LLM Application Development', 'Multi AI Agent Systems with crewAI', 'Expired', 'Jan 2025', 'IELTS - Academic', 'Walmart Shining Star', 'ELEC 8330']:
