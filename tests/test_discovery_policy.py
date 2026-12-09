@@ -89,7 +89,7 @@ class DiscoveryPolicyTests(unittest.TestCase):
             with self.subTest(path=path):
                 response = self.page.goto(BASE + path, wait_until="load")
                 self.assertEqual(response.status, status)
-                expect(self.page.locator("main h1")).to_have_text("This thread ends here.")
+                expect(self.page.locator("main h1")).to_have_text("Page not found")
                 self.assertIn("noindex", self.robots_tokens())
                 expect(self.page.locator("main[data-pagefind-ignore]")).to_have_count(1)
                 expect(self.page.locator("[data-pagefind-body]")).to_have_count(0)

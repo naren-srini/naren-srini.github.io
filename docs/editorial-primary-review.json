@@ -1,0 +1,101 @@
+{
+  "review_url": "http://127.0.0.1:4326",
+  "review_type": "Full primary copy read on all six source/dev routes; bounded editorial refinement, not a redesign.",
+  "reviewed_route_count": 6,
+  "routes": [
+    {
+      "route": "/",
+      "before": "Approved short bio absent; employer repeated beside the formal role; duplicate lifecycle introductions and long journey delayed research evidence.",
+      "after": "Inserted exact approved bio immediately after thesis and before formal role/location. Selected work now leads into existing research feature, then all seven delivery stages. Removed duplicate delivery intro and rejected delivery footer completely; no replacement framing.",
+      "unchanged": [
+        "Hero identity, thesis and actions",
+        "Exact product names, contexts and contribution summaries",
+        "Research feature contents, widgets and jump anchor",
+        "Seven-stage content, native navigation and controller",
+        "Recommendation quote and contact actions"
+      ]
+    },
+    {
+      "route": "/about/",
+      "before": "Useful personal narrative repeated product-versus-role caveats and its handover conclusion.",
+      "after": "Condensed product introduction; kept one explicit role/product distinction at transition to career chapters. Removed repeated career qualification and closing slogan; substantive handover explanation retained.",
+      "unchanged": [
+        "Formal role/employer",
+        "Three product contribution strings and team/core-architecture attribution",
+        "Career facts, tools, dates and concurrent-role explanation",
+        "Full profile and education records"
+      ]
+    },
+    {
+      "route": "/story/",
+      "before": "Shared narrative carried the same redundant caveats and handover conclusion as About.",
+      "after": "Applied shared narrative condensation while retaining standalone legacy route behavior.",
+      "unchanged": [
+        "Local index and anchors",
+        "Product records and formal title",
+        "Complete career chapters",
+        "External profile/source links and closing Work action"
+      ]
+    },
+    {
+      "route": "/work/products/advisor-underwriting/",
+      "before": "Build/handover repeated across context, contribution and Delivery; scope caveats appeared in three paragraphs.",
+      "after": "Separated business setting, team/core-architecture contribution and documented handover; consolidated scope limits. Core-architecture attribution already existed in PersonalStory; no new ownership claim.",
+      "unchanged": [
+        "Exact name/context/contribution summary/status",
+        "Team contribution and documented handover",
+        "Role-wide collaboration/agent/evaluation facts",
+        "External source links"
+      ]
+    },
+    {
+      "route": "/work/products/group-benefits/",
+      "before": "Repeated build statements and generic lifecycle prose filled Delivery without distinct release/handover evidence.",
+      "after": "Kept business setting and research-to-product contribution. Removed redundant Delivery section and consolidated release, operating and tooling limits in the scope boundary.",
+      "unchanged": [
+        "Exact original name spelling/context/contribution summary/status",
+        "Role-wide business areas, agent evaluation and engineering utilities",
+        "Professional experience link",
+        "No inferred release dates, tooling, metrics or handover"
+      ]
+    },
+    {
+      "route": "/work/products/voice-bot/",
+      "before": "Business/build statements repeated; Delivery contained only another build statement and privacy caveat.",
+      "after": "Shortened context and contribution without adding functionality; removed repetitive Delivery section and collected implementation/data/date/result limits once.",
+      "unchanged": [
+        "Exact name/context/contribution summary/status",
+        "Global Marketing / Voice of customer setting",
+        "Role-wide stakeholder/evaluation/observability/reliability scope",
+        "Professional experience link"
+      ]
+    }
+  ],
+  "preservation": [
+    "No protected raw profile, experience or archive file edited by this worker.",
+    "No original abstract, quotation or publication metadata edited.",
+    "All names, contexts and top-level product contribution strings preserved verbatim.",
+    "Formal Senior AI Research Engineer role preserved; no executive title introduced."
+  ],
+  "verification": {
+    "tdd": "Observed missing-bio failure before implementation and evidence-order/conditional-Delivery failures before changes. Final refinement test failed on replacement header framing before its removal. The rejected footer was already absent due to a concurrent parent edit; the complete seven-test run verifies it remains absent.",
+    "coverage": "New browser suite covers exact bio placement, evidence-first ordering, seven native stages, research jump clearance, modal open/Escape, six-route no-JavaScript reading and 320/390/768/1440 reflow in both themes. Final run: all 7 new tests passed against source/dev in 25.285 seconds.",
+    "source_checks": {
+      "authorial_attribution": "2 passed",
+      "protected_editorial_invariants": "Existing check fails on untouched portfolio-archive.json versus historical fixture. Parent must reconcile authorized publication metadata; no invariant or fixture changed."
+    },
+    "screenshots": [
+      "/Users/srinnar/.hermes/cache/scratch/editorial-primary/home-desktop-light.png",
+      "/Users/srinnar/.hermes/cache/scratch/editorial-primary/home-desktop-dark.png",
+      "/Users/srinnar/.hermes/cache/scratch/editorial-primary/home-phone-light.png",
+      "/Users/srinnar/.hermes/cache/scratch/editorial-primary/home-phone-dark.png"
+    ],
+    "visual_review": "Inspected all four Home captures. Approved bio readable; thesis/body/metadata hierarchy retained; no text overflow or overlap; measured horizontal overflow 0. Existing selected-work research jump intentionally remains prominent. Desktop captures contain Astro development-toolbar chrome at bottom, not production UI. Captures precede removal of below-fold delivery framing; hero unchanged.",
+    "pending_parent": [
+      "Production build/full suite and deployment verification.",
+      "Migrate existing test_product_dialogs.py fixed five-heading expectation: only advisor-underwriting retains distinct Delivery section.",
+      "Migrate existing tests requiring the explicitly rejected delivery footer.",
+      "Investigate untouched archive-versus-historical-fixture hash mismatch."
+    ]
+  }
+}

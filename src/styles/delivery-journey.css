@@ -165,6 +165,7 @@
   }
   .delivery-chapter__reading svg {
     width: 18px;
+    height: 18px;
     flex: none;
   }
   .delivery-note {

@@ -1,0 +1,163 @@
+---
+import Arrow from "./Arrow.astro";
+import { evaluatePolicy } from "../lib/research-policy.mjs";
+import archive from "../data/portfolio-archive.json";
+import "../styles/research-choices.css";
+import "../styles/research-feature.css";
+
+const publication = archive.publications[0];
+const initial = { scenario: "boundary", history: 0 };
+const contexts = [
+  { key: "general", label: "General-purpose" },
+  { key: "high-stakes", label: "High-stakes" },
+];
+const signal = evaluatePolicy({ ...initial, context: "general" }).signal;
+---
+
+<section
+  class="research-feature"
+  id="research-feature"
+  aria-labelledby="research-title"
+  data-research-feature
+  data-motion-reveal
+>
+  <header class="research-feature__opening">
+    <h2 id="research-title">
+      One signal. <span>Two product decisions.</span>
+    </h2>
+    <p>
+      My Responsible AI research asks what a product should do when a service
+      detects a concern.
+    </p>
+  </header>
+  <div class="research-feature__body">
+    <div class="research-feature__illustration">
+      <div class="research-feature__controls" data-comparison-controls hidden>
+        <fieldset class="research-choices">
+          <legend>Scenario</legend>
+          <div class="research-choices__options">
+            {
+              [
+                ["routine", "Routine request"],
+                ["boundary", "Boundary case"],
+                ["disallowed", "Disallowed request"],
+                ["review", "Needs review"],
+              ].map(([value, label]) => (
+                <label>
+                  <input
+                    type="radio"
+                    name="home-research-scenario"
+                    value={value}
+                    checked={value === initial.scenario}
+                    data-comparison-scenario
+                  />
+                  <span>{label}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+      </div>
+      <div
+        class="research-feature__comparison"
+        role="status"
+        aria-label="Policy comparison"
+        aria-atomic="true"
+      >
+        <p class="research-feature__signal">
+          <span>Same synthetic signal</span><strong data-comparison-signal
+            >{signal}</strong
+          >
+        </p>
+        <svg
+          class="research-feature__routes"
+          viewBox="0 0 600 60"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M300 0v24H150v30m150-30h150v30"></path>
+          <path d="m144 48 6 6 6-6m288 0 6 6 6-6"></path>
+          <circle cx="300" cy="24" r="4"></circle>
+        </svg>
+        <div class="research-feature__decisions">
+          {
+            contexts.map(context => {
+              const decision = evaluatePolicy({
+                ...initial,
+                context: context.key,
+              });
+              return (
+                <div
+                  class="research-feature__decision"
+                  data-comparison-context={context.key}
+                >
+                  <h3>
+                    {context.label}
+                    <span>context</span>
+                  </h3>
+                  <p class="research-feature__action" data-comparison-action>
+                    {decision.action}
+                  </p>
+                  <p class="research-feature__reason" data-comparison-reason>
+                    {decision.reason}
+                  </p>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+      <p class="research-feature__history">
+        Both contexts use the same scenario and 0 prior session violations.
+      </p>
+      <p class="research-feature__static" data-comparison-static>
+        Static example: a boundary case is allowed in the general-purpose
+        context and sent for safety review in the high-stakes context. Enable
+        JavaScript to compare other scenarios.
+      </p>
+      <p class="research-feature__disclaimer">
+        <strong>Synthetic teaching model.</strong> No live detector or model/API calls.
+        No employer thresholds or policy. This is not a reproduction of the paper’s
+        methods, prompts, calibration or results.
+      </p>
+    </div>
+    <div class="research-feature__evidence">
+      <h3>From Safety Signals to Enterprise Actions</h3>
+      <p class="research-feature__status">
+        AAAI 2027 Innovative Applications of AI · <strong>Submission</strong>
+      </p>
+      <p>
+        Explore a policy-decision layer that separates detection from
+        product-owned actions and a calibration method informed by two
+        financial-services assistants.
+      </p>
+      <p>
+        The submission reports macro-F1 moving from <strong
+          >0.415 to 0.892</strong
+        > on Product A’s boundary-prompt population, using <strong
+          >297 labeled prompts</strong
+        > and 178 evaluated configurations.
+      </p>
+      <p class="research-feature__scope">
+        These are reported boundary-case results, not a general performance
+        claim. Reported results reflect the research team’s work.
+      </p>
+      <a class="button primary" href="/research/safety-signals/"
+        >Explore the research <Arrow /></a
+      >
+      {
+        publication.url && (
+          <a class="text-action" href={publication.url}>
+            Read preprint on arXiv <Arrow />
+          </a>
+        )
+      }
+      <a class="text-action" href="/research/">All publications <Arrow /></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/research-comparison";
+</script>

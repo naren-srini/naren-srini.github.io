@@ -2,7 +2,7 @@
   "protected_sha256": {
     "src/data/profile.json": "85ad8c3d09c81e802accd1a01066f348d9d47a1967be188b172b0a18d200b279",
     "src/data/experience.json": "54c68882888adac90b444d1ef72be34aa65728838bc482a5cd9eb0ce55e6447b",
-    "src/data/portfolio-archive.json": "62f5e56394d93a31015b14135973397c34a1b1ce844defb82daf9bcf8795e635"
+    "src/data/portfolio-archive.json": "011b9986c75eedb2d1c5c07540ff4a0ab83c5fc4a25ce77a4c82534f587aa850"
   },
   "role_shapes": {
     "manulife-senior-ai-research-engineer": [

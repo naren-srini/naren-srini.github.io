@@ -86,20 +86,22 @@ class MotionPolishTests(unittest.TestCase):
                 try:
                     page = context.new_page()
                     page.goto(BASE + "/research/safety-signals/", wait_until="networkidle")
-                    result = page.locator("[data-research-explorer]").evaluate("""root => {
+                    page.locator("[data-research-explorer]").evaluate("""root => {
+                      const initial=root.querySelector('.research-explorer__result').getAnimations().length;
+                      root.querySelector('form').addEventListener('input', () => {
                         const panel=root.querySelector('.research-explorer__result');
-                        const scenario=root.querySelector('[data-lab-scenario]');
-                        const initial=panel.getAnimations().length;
-                        scenario.value='disallowed';
-                        scenario.dispatchEvent(new Event('input',{bubbles:true}));
+                        const scenario=root.querySelector('[data-lab-scenario]:checked');
                         const first=panel.getAnimations()[0];
                         const action=root.querySelector('[data-lab-action]').textContent;
                         const count=panel.getAnimations().length;
                         scenario.dispatchEvent(new Event('change',{bubbles:true}));
                         const deduplicated=panel.getAnimations()[0]===first;
                         root.querySelector('form').reset();
-                        return {initial,action,count,deduplicated,reset:root.querySelector('[data-lab-action]').textContent,resetCount:panel.getAnimations().length,oldState:first?.playState,opacity:getComputedStyle(panel).opacity};
+                        window.__radioFeedback = {initial,action,count,deduplicated,reset:root.querySelector('[data-lab-action]').textContent,resetCount:panel.getAnimations().length,oldState:first?.playState,opacity:getComputedStyle(panel).opacity};
+                      }, {once:true});
                     }""")
+                    page.get_by_role("radio", name="Disallowed request", exact=True).click()
+                    result = page.evaluate("window.__radioFeedback")
                     self.assertEqual(result["initial"], 0, "Initial reading must not replay an entrance")
                     self.assertEqual(result["action"], "Block")
                     self.assertEqual(result["reset"], "Allow")

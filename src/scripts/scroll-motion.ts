@@ -1,7 +1,7 @@
 import type Lenis from "lenis";
 import type { LenisOptions } from "lenis";
 
-type LenisConstructor = typeof import("lenis")["default"];
+type LenisConstructor = (typeof import("lenis"))["default"];
 
 // One module/listener set per document; vendor code is requested only if eligible.
 let media: MediaQueryList | undefined;
@@ -13,6 +13,8 @@ let holds = 0;
 let pageHidden = false;
 let failed = false;
 let supported = false;
+let initialized = false;
+let pageSwapping = false;
 
 const nativeIslands = [
   ".experience-index",
@@ -52,6 +54,7 @@ function eligible() {
       media?.matches === true &&
       document.visibilityState === "visible" &&
       !pageHidden &&
+      !pageSwapping &&
       holds === 0 &&
       // Conservatively leave even nonmodal open dialogs entirely native.
       !document.querySelector("dialog[open]")
@@ -128,7 +131,8 @@ const options: LenisOptions = {
   respectReducedMotion: true,
   prevent(node) {
     // Lenis walks ancestors; match only known roots, not an overflow heuristic.
-    if (!(node instanceof Element) || !node.matches(nativeIslands)) return false;
+    if (!(node instanceof Element) || !node.matches(nativeIslands))
+      return false;
     resetActiveMotion();
     return true;
   },
@@ -210,7 +214,14 @@ export function acquireScrollMotionHold(): () => void {
   };
 }
 
-function initializeScrollMotion() {
+export function initializeScrollMotion() {
+  if (
+    initialized ||
+    typeof window === "undefined" ||
+    typeof document === "undefined"
+  )
+    return;
+  initialized = true;
   try {
     if (
       typeof window.matchMedia !== "function" ||
@@ -239,6 +250,16 @@ function initializeScrollMotion() {
       pageHidden = false;
       refreshMotion();
     });
+    // Native MPA navigation still uses pagehide/pageshow. These guards also
+    // release outgoing DOM if an Astro ClientRouter is introduced later.
+    document.addEventListener("astro:before-swap", () => {
+      pageSwapping = true;
+      suspendMotion();
+    });
+    document.addEventListener("astro:page-load", () => {
+      pageSwapping = false;
+      scheduleMotion();
+    });
     // Reset only, before native defaults; every button/modifier/link stays native.
     document.addEventListener("pointerdown", resetActiveMotion, true);
     window.addEventListener("scroll", resetDivergedMotion, {
@@ -257,9 +278,9 @@ function initializeScrollMotion() {
       "click",
       event => {
         if (
-          event.composedPath().some(node =>
-            node instanceof Element && node.matches("a[href]")
-          )
+          event
+            .composedPath()
+            .some(node => node instanceof Element && node.matches("a[href]"))
         )
           resetActiveMotion();
       },
@@ -274,5 +295,3 @@ function initializeScrollMotion() {
     suspendMotion();
   }
 }
-
-initializeScrollMotion();

@@ -1,5 +1,13 @@
 # Three connected pages — a research-led product builder
 
+## Active local extension
+The latest refinement replaces hidden research scenario choices with visible, accessible controls and removes redundant profile/source narration. Correct responsive project/media/icon relationships using measured geometry and first-time hiring-reader flows, not a document-overflow-only check. Preserve the existing identity, factual records, exact approved bio and necessary synthetic/research disclosures. The preceding candidate is not the final publication target; validate this refinement first.
+The user now authorizes an all-page editorial/reading-flow pass and production release of the reviewed candidate. The approved bio must appear verbatim immediately after the homepage thesis. Previous local-only/no-publish statements below are historical and superseded for this release. Keep the existing visual identity, native navigation and interaction safeguards; validate factual integrity and public deployment.
+
+The latest typography correction removes decorative hard breaks from the homepage statement and authored headings; let available width determine wrapping while retaining fluid relative type and readable phone text. Verification and manual browser coverage are in `docs/responsive-copy-corrections.md`. This supersedes any earlier fixed line-composition assumption for those headings, not the identity or information architecture.
+
+The user approved a first prototype covering both project previews and the research feature with a bounded, more expressive variation. The local extension contract is in `docs/memorable-evidence-prototype.md`; its local composition and comparison behavior supersede earlier instructions for those regions only. Existing identity, navigation, full record and lifecycle remain intact. No push or publication is authorized by this prototype request.
+
 ## Scope and approval
 Experience homepage, Read story and research case, with an Operate educational exploration. User explicitly said “Build these three connected pages” and supplied detailed full-lifecycle contributions, then directed us to use his previously supplied LinkedIn Experience for richer content. Earlier request explicitly delegated a finished first version to review later. Build-first design selection is delegated; do not interrupt with another visual questionnaire. Local prototype only, no push/deployment. Previous visual identities are superseded, not constraints. Shared source content remains intact.
 

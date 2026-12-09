@@ -1,0 +1,168 @@
+{
+  "scope": "Secondary-route editorial review only; final verification on Astro development server http://127.0.0.1:4326. Production preview 4325 not tested or rebuilt.",
+  "editorial_rule": "Prefer clean omission over reading instructions, slogans or repeated framing; preserve evidence, actions and necessary truth boundaries.",
+  "routes": [
+    {
+      "route": "/research/",
+      "status": "refined",
+      "finding": "Current AI research precedes earlier energy publications; original abstracts and all records remain.",
+      "actions": "Removed the go-beyond-the-abstract reading instruction. Changed partial author-list label to Coauthors include."
+    },
+    {
+      "route": "/research/safety-signals/",
+      "status": "refined",
+      "finding": "Summary, approach, bounded evidence, synthetic illustration, limitations and original abstract form a coherent sequence.",
+      "actions": "Used include for partial collaborator names; replaced rhetorical questions with the policy decision; condensed duplicate explorer instructions; fixed whitespace before Research record."
+    },
+    {
+      "route": "/experience/",
+      "status": "reviewed_unchanged",
+      "finding": "Introduction and reverse-chronological role index are clear; overlap and reported-metric qualifications are necessary.",
+      "actions": "No copy changes. Preserved all role paragraphs, bullets, dates, skills and native disclosures."
+    },
+    {
+      "route": "/projects/",
+      "status": "reviewed_unchanged",
+      "finding": "Earlier engineering context distinguishes the archive from current AI products without hiding full project records.",
+      "actions": "No copy changes. Preserved all ten records, collaborators, reports and native disclosures."
+    },
+    {
+      "route": "/community/",
+      "status": "refined",
+      "finding": "Plain page identification is clearer than a three-part slogan; generic praise in the introduction adds no evidence.",
+      "actions": "Changed heading to Community & recommendations; omitted generic closing clause. Left every contribution and recommendation unchanged."
+    },
+    {
+      "route": "/credentials/",
+      "status": "refined",
+      "finding": "The record is self-explanatory; a generic learning introduction repeats the heading.",
+      "actions": "Changed heading to Learning & credentials and omitted the generic intro entirely. Preserved issuers, completion/expiry states, course codes and credential-ID exclusion."
+    },
+    {
+      "route": "/contact/",
+      "status": "reviewed_unchanged",
+      "finding": "Approved profile action supports role conversations and research collaboration, without consulting availability or a public email.",
+      "actions": "No copy changes. Preserved Connect and GitHub actions and their exact approved destinations."
+    },
+    {
+      "route": "/search/",
+      "status": "refined",
+      "finding": "Examples and empty/no-match guidance are useful; a metaphorical heading obscures utility.",
+      "actions": "Changed heading from Find a thread. to Search. Preserved form, query examples, live status and no-JavaScript browse fallback."
+    },
+    {
+      "route": "/404.html",
+      "status": "refined",
+      "finding": "A plain error title identifies the problem more clearly than the thread metaphor.",
+      "actions": "Changed heading to Page not found and stated the error plainly; retained the selected-work recovery link."
+    },
+    {
+      "route": "/work/",
+      "status": "refined",
+      "finding": "Named products and engineering themes already supply the structure; an extra paragraph explaining how to read the section repeats it.",
+      "actions": "Shortened intro and omitted the engineering-section framing paragraph. Kept all product and overview links; no product-content edits."
+    },
+    {
+      "route": "/work/agentic-systems/",
+      "status": "refined_shared_label_body_reviewed_unchanged",
+      "finding": "Body credits the cross-functional team and ties outcome figures to the dated AI Engineer role, without revealing employer architecture.",
+      "actions": "Changed shared Format label to Engineering overview. Kept full Markdown body unchanged."
+    },
+    {
+      "route": "/work/evaluation-observability/",
+      "status": "refined",
+      "finding": "Opening contrast was awkward; reliability and research outcome qualifications are necessary and distinct.",
+      "actions": "Simplified opening sentence and changed shared Format label to Engineering overview. Preserved submission status, boundary population, reported metrics, tools and role attribution."
+    },
+    {
+      "route": "/work/research-to-production/",
+      "status": "refined_shared_label_body_reviewed_unchanged",
+      "finding": "The industrial history supports the delivery theme; AVO metrics remain role-specific and explicitly non-comparable.",
+      "actions": "Changed shared Format label to Engineering overview. Kept full Markdown body unchanged."
+    }
+  ],
+  "shared_components": [
+    {
+      "file": "src/components/ResearchFeature.astro",
+      "finding": "Synthetic-vs-paper disclosure, team credit, Submission and Product A population bounds are necessary.",
+      "actions": "Removed only the sentence advertising what the research case includes. Kept substantive qualifications and original-abstract destination."
+    },
+    {
+      "file": "src/components/ResearchExplorer.astro",
+      "finding": "Model disclosure, native controls, rule explanation and no-JavaScript output remain necessary.",
+      "actions": "Added explicit whitespace between original-abstract link and Submission status. No behavior or substantive disclaimer changes."
+    }
+  ],
+  "protected_bytes": {
+    "before_equals_after": true,
+    "sha256": {
+      "src/data/profile.json": "1bff6e04f9ed5743ac01cb5c088400a2658c164cd820e04e82acfe178bf52673",
+      "src/data/experience.json": "dff7da2640cc07ad7ad476afadd2c9dc587c74738ff0b56632f876daf7b1442d",
+      "src/data/portfolio-archive.json": "8c0bd3d0ff0989deb84c4048ba78519ff03505b590a7e5be8c9952a55344f761"
+    }
+  },
+  "factual_qualifications_preserved": [
+    "AAAI Submission is not conference acceptance; exact arXiv URL https://arxiv.org/abs/2612.08332 remains.",
+    "Team credit remains; collaborator lists are non-exhaustive.",
+    "Product A boundary-population results remain distinct from complementary Product B evidence.",
+    "297 prompts, 178 configurations, reported macro-F1 and accuracy values, and evaluation scope are unchanged.",
+    "Synthetic illustration does not reproduce paper methods, prompts, thresholds or results; no live AI model or employer policy is implied.",
+    "All original abstracts, recommendation wording, role records, archived projects, dates and credential details remain unchanged.",
+    "Work detail routes are engineering overviews, not full case studies or disclosures of proprietary architecture."
+  ],
+  "verification": {
+    "suite_command": "PORTFOLIO_URL=http://127.0.0.1:4326 PYTHONPATH=tests /Users/srinnar/.hermes/tools/frontend-playwright/bin/python -m unittest -v test_editorial_copy test_editorial_quality test_authorial_attribution test_content_flow test_research_case test_publication_links test_research_feature test_profile_content test_contact_preferences",
+    "suite_exit_code": 1,
+    "suite_summary": "Ran 34 tests in 105.582s",
+    "suite_failures": "FAILED (failures=8)",
+    "all_routes_command": "PORTFOLIO_URL=http://127.0.0.1:4326 /Users/srinnar/.hermes/tools/frontend-playwright/bin/python /Users/srinnar/.hermes/cache/scratch/editorial-secondary-smoke.py",
+    "all_routes_exit_code": 0,
+    "all_routes_result": {
+      "unique_routes": 13,
+      "route_checks": 39,
+      "all_passed": true,
+      "evidence": "/Users/srinnar/.hermes/cache/scratch/editorial-secondary-evidence",
+      "counts": {
+        "roles": 13,
+        "publications": 3,
+        "projects": 10,
+        "volunteering": 6,
+        "recommendations": 8,
+        "credentials": 20,
+        "courses": 15
+      }
+    },
+    "diff_check_and_hash_exit_code": 0,
+    "visual_review": "Inspected dark desktop research detail and light phone community/credentials screenshots. No clipping in changed text; development-toolbar overlay is not shipped content. Final smoke rerun recaptured after omission edits.",
+    "evidence_directory": "/Users/srinnar/.hermes/cache/scratch/editorial-secondary-evidence",
+    "harness_note": "Initial no-JavaScript noscript locator assertion ignored its text despite rendered fallback; verified actual main inner_text and reran all 39 route checks successfully. No application behavior change."
+  },
+  "parent_test_updates_proposed": [
+    {
+      "file": "tests/fixtures/editorial-links.json",
+      "change": "Research-case profile-link multiplicity 3 to 2: existing explorer Research details now points to approved arXiv URL rather than profile. Existing substantive profile links remain.",
+      "reason": "Pre-existing preprint update, not this editorial pass."
+    },
+    {
+      "file": "tests/fixtures/editorial-invariants.json",
+      "change": "Refresh only approved publication URL hash. With URL temporarily null in memory, canonical hash exactly matches existing 62f5e56394d93a31015b14135973397c34a1b1ce844defb82daf9bcf8795e635; current approved hash is 011b9986c75eedb2d1c5c07540ff4a0ab83c5fc4a25ce77a4c82534f587aa850.",
+      "reason": "Pre-existing approved arXiv URL is the sole protected-data diff against Git."
+    },
+    {
+      "file": "tests/test_research_feature.py",
+      "change": "Remove the exact original research abstract wording requirement from the feature paragraph; instead verify the actual research route retains its original abstract. Keep all team, scope, status and synthetic-model assertions.",
+      "reason": "User explicitly rejected framing about what a section contains; actual abstract remains accessible."
+    },
+    {
+      "file": "tests/test_discovery_policy.py and tests/test_portfolio.py",
+      "change": "Update exact 404 heading assertion from This thread ends here. to Page not found. Keep HTTP status/noindex/recovery-link assertions.",
+      "reason": "Plain utility copy replaces metaphor; these two broader suites were not run in this scoped pass."
+    }
+  ],
+  "not_performed": [
+    "No build, installation, commit, push, deployment or settings changes.",
+    "No source test or fixture changes.",
+    "No CSS, visual system or behavior changes.",
+    "No competing biography or sibling-owned file edits."
+  ]
+}

@@ -8,15 +8,15 @@ export const products = [
     status: "Built & handed over",
     details: {
       businessContext:
-        "I built this assistant for Canada Individual Insurance Underwriting at Manulife as part of my work on AI products for insurance teams.",
+        "This assistant was built for Canada Individual Insurance Underwriting at Manulife.",
       contribution:
-        "I built the Manulife Advisor AI Underwriting Assistant as part of a team and handed it over for continued engineering and maintenance.",
+        "I built the assistant as part of a cross-functional team. My contribution included work on the core architecture.",
       delivery:
-        "I handed over the assistant so other engineers could continue its development and maintenance. Internal implementation documents and product-specific benchmarks are not included here.",
+        "I handed over the assistant for other engineers to continue its development and maintenance.",
       broaderRoleContext:
-        "In my Manulife AI Engineer role, I worked with product, engineering, actuarial and customer-experience teams on generative AI solutions for insurance operations. My responsibilities also included agent architecture and the evaluation of grounding, reasoning and tool use. These describe my broader role, not a confirmed feature list for this assistant.",
+        "In my Manulife AI Engineer role, I worked with product, engineering, actuarial and customer-experience teams on generative AI solutions for insurance operations. My responsibilities included agent architecture and evaluation of grounding, reasoning and tool use.",
       sourceBoundary:
-        "This overview covers my contribution within a team. Internal architecture, tooling and product-specific performance figures are not disclosed here; broader role outcomes are not attributed to this assistant.",
+        "The role responsibilities above are not product-specific claims. Internal architecture, tooling, implementation documents and product benchmarks are not included.",
       sources: [
         {
           label: "Professional experience",
@@ -38,15 +38,14 @@ export const products = [
     status: "Product engineering",
     details: {
       businessContext:
-        "Group Benefits Knowedgebot was built for Canada Group Benefits at Manulife, a different business setting from Individual Insurance Underwriting.",
+        "This Manulife product was built for Canada Group Benefits.",
       contribution:
-        "I built this product for Canada Group Benefits using a research-to-product approach. In my wider practice, I connect domain understanding and research with product design and engineering, treating the model as one part of the product.",
-      delivery:
-        "I built this product for Canada Group Benefits. Internal release and operating details are not included in this overview.",
+        "I built the product using a research-to-product approach.",
+      delivery: null,
       broaderRoleContext:
-        "As an AI Engineer, I worked within Global Customer Advanced Analytics and AI across Group Benefits, Individual Insurance, Life Insurance and other insurance applications. My work included collaboration across product teams, agent evaluation and shared engineering utilities. These are broader role responsibilities, not a technical specification for Knowedgebot.",
+        "As an AI Engineer within Global Customer Advanced Analytics and AI, I worked across Group Benefits, Individual Insurance, Life Insurance and other insurance applications. My work included collaboration across product teams, agent evaluation and shared engineering utilities.",
       sourceBoundary:
-        "This overview covers my product-engineering contribution for Canada Group Benefits. Role-wide results, architecture choices and tooling are not presented as product-specific facts.",
+        "The role responsibilities above are not product-specific claims. Architecture, tooling, release details, operations and results are not disclosed for this product.",
       sources: [
         {
           label: "Professional experience",
@@ -64,15 +63,14 @@ export const products = [
     status: "Product engineering",
     details: {
       businessContext:
-        "VOICE Bot was built for the Voice of customer initiative in Manulife’s Global Marketing business group. Its business context was customer perspectives and marketing, rather than underwriting or Group Benefits.",
+        "VOICE Bot was built for the Voice of customer initiative in Manulife’s Global Marketing business group.",
       contribution:
-        "I built an AI product for this initiative, starting with the business problem and developing an engineered solution. This work brought my product-building approach to a different business group, with business context guiding the engineering decisions.",
-      delivery:
-        "I built VOICE Bot for the Voice of customer initiative in Global Marketing. Internal workflows and customer data remain private.",
+        "I built the product around the initiative’s business problem, connecting customer perspectives with an engineered solution.",
+      delivery: null,
       broaderRoleContext:
-        "Across my Manulife roles, I work with stakeholders and product, engineering and customer-experience teams to turn technical possibilities into business value. My broader work also includes evaluation, observability and operational reliability. Those responsibilities describe my practice; they do not establish which tools or features VOICE Bot uses.",
+        "Across my Manulife roles, I work with stakeholders and product, engineering and customer-experience teams. My broader work includes evaluation, observability and operational reliability.",
       sourceBoundary:
-        "This overview covers my contribution to the Voice of customer initiative in Global Marketing. Internal functionality, architecture, delivery dates and performance figures are not included.",
+        "The role responsibilities above are not product-specific claims. Internal workflows, customer data, functionality, architecture, tools, delivery dates and performance figures are not included.",
       sources: [
         {
           label: "Professional experience",

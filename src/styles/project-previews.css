@@ -1,0 +1,170 @@
+@layer portfolio {
+  .project-folio {
+    --art-cobalt: #1757dc;
+    --art-teal: #09594f;
+    --art-apricot: #ffc9a4;
+    --art-navy: #142235;
+    --art-white: #f8fafc;
+  }
+  .project-folio.product-previews > .product-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 48px;
+  }
+  .project-folio.product-previews .product-index > [data-product-preview] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    min-width: 0;
+    padding: 0 0 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .project-folio.product-previews
+    .product-index
+    > [data-project="advisor-underwriting"] {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.9fr);
+    align-items: center;
+    column-gap: 48px;
+    padding-bottom: 36px;
+  }
+
+  .project-folio .project-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    min-width: 0;
+  }
+  .project-folio.product-previews .project-copy h3 {
+    max-width: 24ch;
+    font-size: clamp(1.625rem, 2.4vw, 2rem);
+    line-height: 1.15;
+  }
+  .project-folio.product-previews [data-project="advisor-underwriting"] h3 {
+    font-size: clamp(1.875rem, 2.8vw, 2.5rem);
+    max-width: 21ch;
+  }
+  .project-folio.product-previews .product-index .project-copy p {
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 52ch;
+    margin-top: 16px;
+  }
+  .project-folio.product-previews
+    .product-index
+    .project-copy
+    .product-context {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  .project-folio.product-previews .project-copy .product-read {
+    margin-top: 16px;
+    padding-block: 4px;
+    font-size: 1rem;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.3em;
+  }
+  .project-folio.product-previews .project-copy .product-read:hover {
+    text-decoration-color: currentColor;
+  }
+  .project-folio .project-visual {
+    --art-ground: var(--art-cobalt);
+    --art-paper: var(--art-white);
+    --art-line: #adc5ff;
+    --art-accent: var(--art-apricot);
+    --art-ink: var(--art-white);
+    min-width: 0;
+    margin: 0;
+  }
+  .project-folio .project-visual--group-benefits {
+    --art-ground: var(--art-teal);
+    --art-line: #85bdb1;
+  }
+  .project-folio .project-visual--voice-bot {
+    --art-ground: var(--art-apricot);
+    --art-ink: var(--art-navy);
+  }
+  .project-folio .project-art {
+    padding: 20px 24px 24px;
+    background: var(--art-ground);
+    color: var(--art-ink);
+  }
+  .project-folio .project-art > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .project-folio .project-art-words {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: clamp(1.25rem, 2.4vw, 2rem);
+    font-weight: 550;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  .project-folio .project-visual figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 14px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .project-folio .project-visual-disclosure {
+    color: var(--ink);
+    font-weight: 550;
+  }
+  :root[data-theme="dark"] .project-folio {
+    --art-cobalt: #174ba8;
+    --art-teal: #104d48;
+    --art-apricot: #efba96;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .project-folio {
+      --art-cobalt: #174ba8;
+      --art-teal: #104d48;
+      --art-apricot: #efba96;
+    }
+  }
+  @media (max-width: 64em) {
+    .project-folio.product-previews > .product-index {
+      column-gap: 28px;
+      row-gap: 36px;
+    }
+    .project-folio.product-previews
+      .product-index
+      > [data-project="advisor-underwriting"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-folio [data-project="advisor-underwriting"] .project-copy {
+      max-width: 64ch;
+    }
+  }
+  @media (max-width: 43.75em) {
+    .project-folio.product-previews > .product-index {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .project-folio .project-art {
+      padding: 18px 18px 22px;
+    }
+    .project-folio.product-previews
+      .product-index
+      .project-copy
+      .product-context {
+      font-size: 1rem;
+    }
+    .project-folio .project-art-words {
+      font-size: 1.375rem;
+    }
+  }
+}

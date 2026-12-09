@@ -1,7 +1,9 @@
 ---
 import { products } from "../data/product-practice";
 import ProductDetails from "./ProductDetails.astro";
+import ProjectVisual from "./ProjectVisual.astro";
 import "../styles/product-dialog.css";
+import "../styles/project-previews.css";
 
 interface Props {
   idPrefix: string;
@@ -9,22 +11,25 @@ interface Props {
 const { idPrefix } = Astro.props;
 ---
 
-<div class="product-previews" data-product-previews>
+<div class="product-previews project-folio" data-product-previews>
   <div class="product-index">
     {
       products.map(product => (
-        <article data-product-preview>
-          <h3>{product.name}</h3>
-          <p class="product-context">{product.context}</p>
-          <p>{product.contribution}</p>
-          <a
-            class="product-read"
-            data-product-open={`${idPrefix}-${product.anchor}-dialog`}
-            href={`/work/products/${product.anchor}/`}
-            aria-label={`Explore ${product.name}`}
-          >
-            Explore
-          </a>
+        <article data-product-preview data-project={product.anchor}>
+          <ProjectVisual kind={product.anchor} />
+          <div class="project-copy">
+            <h3>{product.name}</h3>
+            <p class="product-context">{product.context}</p>
+            <p class="project-contribution">{product.contribution}</p>
+            <a
+              class="product-read"
+              data-product-open={`${idPrefix}-${product.anchor}-dialog`}
+              href={`/work/products/${product.anchor}/`}
+              aria-label={`Explore ${product.name}`}
+            >
+              Explore
+            </a>
+          </div>
         </article>
       ))
     }

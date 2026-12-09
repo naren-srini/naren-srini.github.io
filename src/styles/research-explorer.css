@@ -74,26 +74,6 @@
   line-height: 1.5;
 }
 
-.research-explorer select {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  min-height: 46px;
-  padding: 10px 12px;
-  border: 1px solid var(--muted);
-  border-radius: 6px;
-  background: var(--ground);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.9375rem;
-  cursor: pointer;
-  transition: border-color 150ms ease-out;
-}
-
-.research-explorer select:hover {
-  border-color: var(--accent);
-}
-
 .research-explorer__field-note {
   color: var(--muted);
   font-size: 0.8125rem;
@@ -144,7 +124,7 @@
   background: var(--soft);
 }
 
-.research-explorer :is(select, input, button, summary, a):focus-visible {
+.research-explorer :is(input, button, summary, a):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }

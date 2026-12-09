@@ -3,6 +3,7 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 import Arrow from "../components/Arrow.astro";
 import DeliveryJourney from "../components/DeliveryJourney.astro";
 import ProductPreviews from "../components/ProductPreviews.astro";
+import ResearchFeature from "../components/ResearchFeature.astro";
 import "../styles/studio.css";
 ---
 
@@ -17,11 +18,13 @@ import "../styles/studio.css";
       </h1>
     </div>
     <p class="product-thesis">
-      I research, design <br />and <span>build AI products.</span>
+      I research, design and <span>build AI products.</span>
+    </p>
+    <p class="product-bio">
+      I turn complex business challenges into AI products people can trust and teams can build on. At Manulife Applied AI Research, I combine technical direction with hands-on engineering to bring ideas from exploration into production. I start with the problem and the people it affects, and measure success by the value a product delivers beyond launch.
     </p>
     <p class="role-line">
-      Senior AI Research Engineer · Manulife · Applied AI Research · Greater
-      Toronto Area, Canada
+      Senior AI Research Engineer · Greater Toronto Area, Canada
     </p>
     <div class="intro-actions">
       <a class="button primary" href="/work/">View my work <Arrow /></a>
@@ -36,73 +39,33 @@ import "../styles/studio.css";
   >
     <div class="section-heading" data-motion-reveal>
       <h2 id="work-heading">Selected work</h2><p>
-        At Manulife, I’ve helped build these products, starting with the
-        business context and developing an engineered solution.
+        Three contributions across Manulife’s insurance and marketing teams.
       </p>
     </div>
+    <a class="research-feature-jump" href="#research-feature">
+      <span>One signal. Two product decisions.</span>
+      <span>Try the research comparison <Arrow /></span>
+    </a>
     <ProductPreviews idPrefix="home" />
     <p class="source-note">
-      These examples reflect my contribution within cross-functional teams.
-      Product-specific results and internal implementation details are not
-      reproduced here.
+      These are team contributions. Internal implementation details and
+      product-specific results are not included.
     </p>
   </section>
 
-  <DeliveryJourney>
-    <p class="product-intro-copy" slot="intro">
-      I connect exploratory research with customer needs, product design and
-      engineering, from the first business question to production and handover.
-      I build AI systems to be useful beyond a demo.
-    </p>
-  </DeliveryJourney>
+  <ResearchFeature />
 
-  <section
-    class="research-letter"
-    aria-labelledby="research-title"
-    data-motion-reveal
-  >
-    <div>
-      <h2 id="research-title">Safety signals. <br />Product decisions.</h2><p>
-        My Responsible AI research asks what a product should do when a service
-        detects a concern.
-      </p><p>
-        Explore a policy-decision layer that separates detection from
-        product-owned actions and a calibration method informed by two
-        financial-services assistants.
-      </p><a class="button primary" href="/research/safety-signals/"
-        >Explore the research <Arrow /></a
-      >
-    </div>
-    <div class="research-evidence">
-      <h3>From Safety Signals to Enterprise Actions</h3><p
-        class="research-status"
-      >
-        AAAI 2027 Innovative Applications of AI · <strong>Submission</strong>
-      </p><p>
-        The submission reports macro-F1 moving from <strong
-          >0.415 to 0.892</strong
-        > on Product A’s boundary-prompt population, using <strong
-          >297 labeled prompts</strong
-        > and 178 evaluated configurations.
-      </p><p class="source-note">
-        These are reported boundary-case results, not a general performance
-        claim. The case study includes the evaluation scope, original research
-        abstract and a clearly labeled illustrative exploration.
-      </p><a class="text-action" href="/research/">All publications <Arrow /></a
-      >
-    </div>
-  </section>
+  <DeliveryJourney />
 
   <section class="personal-bridge" data-motion-reveal>
     <div>
-      <h2>I didn’t start <br />with Generative AI.</h2><p>
+      <h2>I didn’t start with Generative AI.</h2><p>
         My path runs through electrical and computer engineering, IoT, digital
         products, smart infrastructure and industrial analytics. Working with
         systems that process real-world data shaped how I build AI today.
       </p><p>
         At AI4Good Lab, I’ve also helped emerging practitioners choose models,
         debug Python and PyTorch, and scope realistic AI-for-good projects.
-        Building well includes helping other people build.
       </p><a class="text-action" href="/about/"
         >Follow the engineering journey <Arrow /></a
       >
@@ -122,7 +85,7 @@ import "../styles/studio.css";
 
   <section class="contact-section" id="connect" data-motion-reveal>
     <div>
-      <h2>Start with a problem <br />worth understanding.</h2><p>
+      <p>
         Have a role that connects research, product thinking and production
         engineering? Connect with me to discuss the team, the problem and what I
         could help build.

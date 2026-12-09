@@ -202,8 +202,9 @@ class ProductDialogTests(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                     expect(page.locator("main h1")).to_have_text(name)
                     expect(page.locator("main")).to_contain_text(business)
-                    for heading in ["Business context", "What I contributed", "Delivery", "Broader role context", "Scope of this overview"]:
+                    for heading in ["Business context", "What I contributed", "Broader role context", "Scope of this overview"]:
                         expect(page.get_by_role("heading", name=heading, exact=True)).to_be_visible()
+                    expect(page.get_by_role("heading", name="Delivery", exact=True)).to_have_count(1 if slug == "advisor-underwriting" else 0)
                     expect(page.get_by_role("link", name="Professional experience", exact=True)).to_have_attribute("href", "https://www.linkedin.com/in/snarayanan-dev/details/experience/")
                     expect(page.locator("main")).not_to_contain_text("20%")
             page.set_default_timeout(5000)

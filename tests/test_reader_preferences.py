@@ -62,7 +62,7 @@ class ReaderPreferenceTests(unittest.TestCase):
         cases = [
             ("/about/", ".prose p", 17),
             ("/research/safety-signals/", ".rcase-brief p", 17),
-            ("/research/safety-signals/", ".research-explorer select", 15),
+            ("/research/safety-signals/", ".research-explorer .research-choices__options label", 15),
             # Approved composition raises contribution prose to 1rem; scaling stays strict.
             ("/", ".product-index p:not(.product-context)", 16),
             ("/", ".primary-navigation a", 14),
@@ -184,8 +184,8 @@ class ReaderPreferenceTests(unittest.TestCase):
                     page.keyboard.press("Escape")
                     expect(dialog).to_have_count(0)
                     page.goto(BASE + "/research/safety-signals/", wait_until="networkidle")
-                    page.get_by_label("Scenario", exact=True).select_option("boundary")
-                    page.get_by_label("Policy context", exact=True).select_option("high-stakes")
+                    page.get_by_role("group", name="Scenario", exact=True).get_by_role("radio", name="Boundary case", exact=True).check()
+                    page.get_by_role("group", name="Policy context", exact=True).get_by_role("radio", name="High-stakes assistant", exact=True).check()
                     expect(page.locator("[data-lab-action]")).to_have_text("Safety Escalation")
                     page.get_by_role("button", name="Reset exploration", exact=True).click()
                     expect(page.locator("[data-lab-action]")).to_have_text("Allow")

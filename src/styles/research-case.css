@@ -356,9 +356,7 @@
     .rcase-header {
       padding-top: 44px;
     }
-    .rcase-header h1 br {
-      display: none;
-    }
+
     .rcase-dek {
       margin-top: 24px !important;
       font-size: 1.1875rem;
