@@ -18,6 +18,15 @@
     --display: "Figtree Variable", sans-serif;
     --body: "Figtree Variable", sans-serif;
     --mono: "JetBrains Mono Variable", monospace;
+    --radius-control: 6px;
+    --radius-group: 8px;
+    --control-label-size: 0.9375rem;
+    --control-label-weight: 550;
+    --control-label-leading: 1.45;
+    --control-height: 48px;
+    --control-target: 44px;
+    --control-padding-block: 12px;
+    --control-padding-inline: 20px;
     color-scheme: light;
   }
   :root[data-theme="dark"] {
@@ -209,7 +218,7 @@
     min-height: 44px;
     max-width: 6.75rem;
     border: 1px solid var(--muted);
-    border-radius: 6px;
+    border-radius: var(--radius-control);
     background: var(--ground);
     padding: 7px 10px;
     font-size: 0.8125rem;
@@ -274,12 +283,13 @@
     align-items: center;
     justify-content: center;
     gap: 22px;
-    min-height: 48px;
-    padding: 12px 20px;
+    min-height: var(--control-height);
+    padding: var(--control-padding-block) var(--control-padding-inline);
     border: 1px solid var(--accent);
-    border-radius: 6px;
-    font-size: 0.875rem;
-    font-weight: 550;
+    border-radius: var(--radius-control);
+    font-size: var(--control-label-size);
+    font-weight: var(--control-label-weight);
+    line-height: var(--control-label-leading);
     text-decoration: none;
   }
   .button.primary {
@@ -302,10 +312,13 @@
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    min-height: 44px;
-    font-size: 0.875rem;
-    font-weight: 500;
-    text-decoration: none;
+    min-height: var(--control-target);
+    color: var(--ink);
+    font-size: var(--control-label-size);
+    font-weight: var(--control-label-weight);
+    line-height: var(--control-label-leading);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
   .text-action:hover,
   .arrow-link:hover {
@@ -673,7 +686,6 @@
     min-height: 44px;
     align-items: center;
     margin-bottom: 20px;
-    font-size: 0.875rem;
   }
   .reading-layout {
     display: grid;
@@ -755,7 +767,7 @@
     min-width: 0;
     min-height: 50px;
     border: 1px solid var(--rule);
-    border-radius: 6px;
+    border-radius: var(--radius-control);
     background: var(--surface);
     padding: 12px 16px;
     caret-color: var(--accent);
@@ -763,13 +775,7 @@
   .search-form input::placeholder {
     color: var(--muted);
   }
-  .search-form button {
-    border: 1px solid var(--accent);
-    border-radius: 6px;
-    padding: 12px 24px;
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
+
   .search-status {
     margin-block: 12px 24px;
     color: var(--muted);
@@ -1020,9 +1026,6 @@
     .intro-actions .button {
       padding-inline: 16px;
       gap: 14px;
-    }
-    .intro-actions .text-action {
-      font-size: 0.8125rem;
     }
     .section-heading {
       display: block;

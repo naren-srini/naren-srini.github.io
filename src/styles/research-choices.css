@@ -1,5 +1,6 @@
-/* Shared native controls; the homepage supplies its inverse palette. */
+/* Tonal segmented choices; native inputs retain selection and keyboard behavior. */
 .research-choices {
+  container: research-choices / inline-size;
   min-inline-size: 0;
   margin: 0;
   padding: 0;
@@ -15,45 +16,69 @@
 }
 .research-choices__options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-group);
+  background: var(--choice-ground, var(--soft));
 }
 .research-choices .research-choices__options label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  position: relative;
+  display: grid;
+  place-items: center;
   box-sizing: border-box;
   min-inline-size: 0;
-  min-block-size: 44px;
-  padding: 10px;
-  border: 2px solid var(--choice-rule, var(--muted));
-  border-radius: 6px;
-  background: var(--choice-ground, var(--ground));
+  min-block-size: var(--control-target);
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
   color: var(--choice-ink, var(--ink));
   font: inherit;
-  font-size: 0.9375rem;
-  font-weight: 550;
-  line-height: 1.45;
+  font-size: var(--control-label-size);
+  font-weight: var(--control-label-weight);
+  line-height: var(--control-label-leading);
+  text-align: center;
   overflow-wrap: normal;
   word-break: normal;
   hyphens: none;
   cursor: pointer;
+  transition:
+    background-color 180ms ease-out,
+    color 180ms ease-out,
+    box-shadow 180ms ease-out;
 }
 .research-choices input[type="radio"] {
+  position: absolute;
+  inset: 0;
   appearance: auto;
-  flex: 0 0 auto;
-  inline-size: 1rem;
-  block-size: 1rem;
+  inline-size: 100%;
+  block-size: 100%;
   margin: 0;
-  accent-color: var(--choice-accent, var(--accent));
+  opacity: 0;
   cursor: pointer;
 }
 .research-choices label:has(input:checked) {
-  border-color: var(--choice-selected-rule, var(--accent));
-  background: var(--choice-selected-ground, var(--soft));
+  background: var(--choice-selected-ground, var(--accent));
+  color: var(--choice-selected-ink, var(--accent-ink));
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 18%, transparent);
 }
-.research-choices label:hover {
-  border-color: var(--choice-selected-rule, var(--accent));
+.research-choices label:not(:has(input:disabled)):hover {
+  background: var(
+    --choice-hover-ground,
+    color-mix(in srgb, var(--accent) 10%, transparent)
+  );
+}
+.research-choices label:has(input:checked):hover {
+  background: var(--choice-selected-ground, var(--accent));
+}
+.research-choices label:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.research-choices input:disabled {
+  cursor: not-allowed;
 }
 .research-choices label:has(input:focus-visible) {
   outline: 2px solid var(--choice-focus, var(--accent));
@@ -61,4 +86,57 @@
 }
 .research-choices .research-explorer__field-note {
   margin-block-start: 8px;
+}
+@container research-choices (min-width: 14rem) {
+  .research-choices__options:has(> label:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container research-choices (min-width: 17.75rem) {
+  .research-choices__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container research-choices (min-width: 35.25rem) {
+  .research-choices__options:has(> label:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-choices .research-choices__options label {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .research-choices .research-choices__options {
+    grid-template-columns: minmax(0, 1fr) !important;
+    background: Canvas;
+  }
+  .research-choices .research-choices__options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-color: ButtonText;
+    background: Canvas;
+    color: CanvasText;
+    text-align: start;
+    hyphens: manual;
+  }
+  .research-choices input[type="radio"] {
+    position: static;
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    opacity: 1;
+  }
+  .research-choices .research-choices__options label:has(input:checked),
+  .research-choices .research-choices__options label:has(input:checked):hover {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
+  .research-choices label:has(input:focus-visible) {
+    outline-color: Highlight;
+  }
 }

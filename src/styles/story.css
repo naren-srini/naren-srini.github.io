@@ -134,12 +134,7 @@
     padding-block: 48px;
   }
   .story-action {
-    display: inline-flex;
-    gap: 18px;
-    align-items: center;
     min-height: 48px;
-    font-size: 0.9375rem;
-    font-weight: 550;
   }
   .story-handover .story-action {
     margin-top: 20px;

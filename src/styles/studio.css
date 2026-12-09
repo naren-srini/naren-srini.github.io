@@ -106,18 +106,7 @@
     font-size: 0.8125rem;
     margin-top: 14px;
   }
-  .product-read {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    margin-top: auto;
-    padding-top: 18px;
-    font-size: 0.8125rem;
-  }
-  .product-read svg {
-    width: 18px;
-  }
+
   .lifecycle-section {
     margin-top: 42px;
     padding-block: 48px;
@@ -391,10 +380,7 @@
     .product-index p {
       margin-top: 12px;
     }
-    .product-read {
-      margin-top: 0;
-      padding-top: 12px;
-    }
+
     .lifecycle-section {
       margin-top: 26px;
       padding-block: 34px;

@@ -90,12 +90,11 @@
     color: var(--rf-navy);
   }
   .research-feature__controls {
-    --choice-rule: var(--rf-line);
     --choice-ground: var(--rf-navy);
     --choice-ink: var(--rf-white);
-    --choice-accent: var(--rf-white);
-    --choice-selected-rule: var(--rf-white);
-    --choice-selected-ground: var(--rf-navy);
+    --choice-hover-ground: var(--rf-blue);
+    --choice-selected-ground: var(--rf-mist);
+    --choice-selected-ink: var(--rf-navy);
     --choice-focus: var(--rf-warm);
     padding-bottom: 24px;
     color-scheme: dark;

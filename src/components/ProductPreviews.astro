@@ -22,7 +22,7 @@ const { idPrefix } = Astro.props;
             <p class="product-context">{product.context}</p>
             <p class="project-contribution">{product.contribution}</p>
             <a
-              class="product-read"
+              class="product-read text-action"
               data-product-open={`${idPrefix}-${product.anchor}-dialog`}
               href={`/work/products/${product.anchor}/`}
               aria-label={`Explore ${product.name}`}
@@ -81,7 +81,11 @@ const { idPrefix } = Astro.props;
         </div>
         <footer class="product-dialog-footer">
           <a href={`/work/products/${product.anchor}/`}>Open full page</a>
-          <button type="button" class="product-dialog-done" data-product-close>
+          <button
+            type="button"
+            class="product-dialog-done button primary"
+            data-product-close
+          >
             Close
           </button>
         </footer>

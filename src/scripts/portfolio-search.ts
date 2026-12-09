@@ -144,7 +144,12 @@ form?.addEventListener("submit", async event => {
     results.append(li);
   }
   const count = results.children.length;
-  status.textContent = count
-    ? `${count} ${count === 1 ? "result" : "results"}.${fullText ? "" : " Showing local profile matches."}`
-    : "No matches. Try another term or browse selected work.";
+  if (count) {
+    status.textContent = `${count} ${count === 1 ? "result" : "results"}.${fullText ? "" : " Showing local profile matches."}`;
+  } else {
+    const recovery = document.createElement("a");
+    recovery.href = "/work/";
+    recovery.textContent = "browse selected work";
+    status.replaceChildren("No matches. Try another term or ", recovery, ".");
+  }
 });

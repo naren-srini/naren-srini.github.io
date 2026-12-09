@@ -62,14 +62,6 @@
   .project-folio.product-previews .project-copy .product-read {
     margin-top: 16px;
     padding-block: 4px;
-    font-size: 1rem;
-    min-height: 44px;
-    text-decoration: underline;
-    text-decoration-color: var(--rule);
-    text-underline-offset: 0.3em;
-  }
-  .project-folio.product-previews .project-copy .product-read:hover {
-    text-decoration-color: currentColor;
   }
   .project-folio .project-visual {
     --art-ground: var(--art-cobalt);

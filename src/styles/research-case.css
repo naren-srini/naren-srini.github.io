@@ -22,12 +22,12 @@
   .rcase p + p {
     margin-top: 20px;
   }
-  .rcase a {
+  .rcase a:not(.text-action) {
     color: var(--accent);
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
-  .rcase a:hover {
+  .rcase a:not(.text-action):hover {
     text-decoration-thickness: 2px;
   }
   .rcase :is(a, summary):focus-visible {
@@ -97,14 +97,7 @@
   .rcase-copy .rcase-link {
     margin-top: 24px;
   }
-  .rcase-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
+
   .rcase-link svg,
   .rcase-next-story svg {
     flex: 0 0 20px;
