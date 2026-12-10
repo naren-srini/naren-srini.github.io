@@ -57,7 +57,7 @@ class DesignConsistencyTests(unittest.TestCase):
 
     def test_standalone_secondary_actions_share_a_readable_role(self):
         plan = [
-            ("/", ".intro-actions .text-action", 1),
+            ("/", ".intro-actions .text-action", 2),
             ("/", ".project-folio .product-read", 3),
             ("/story/", ".story-action", 2),
             ("/research/safety-signals/", ".rcase-link", 3),
@@ -87,9 +87,10 @@ class DesignConsistencyTests(unittest.TestCase):
             page = context.new_page()
             page.goto(BASE + "/", wait_until="networkidle")
             action = page.locator(".intro-actions .text-action")
-            expect(action).to_have_count(1)
+            expect(action).to_have_count(2)
             root = page.locator("html").evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")
-            self.assertAlmostEqual(control_style(action)["size"], root * .9375, delta=.05)
+            for link in action.all():
+                self.assertAlmostEqual(control_style(link)["size"], root * .9375, delta=.05)
 
     def test_primary_submit_animates_its_actual_hover_feedback(self):
         with self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="no-preference") as context:

@@ -157,7 +157,7 @@ class LenisIntegrationTests(unittest.TestCase):
             page.on("console", lambda message: warnings.append(message.text) if message.type in ["warning", "error"] else None)
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(BASE + "/", wait_until="networkidle")
-            for destination in ["/work/", "/research/", "/experience/", "/about/", "/contact/", "/"]:
+            for destination in ["/work/", "/research/", "/experience/", "/about/", "/connect/", "/"]:
                 page.evaluate("window.__outgoingLenisDocument=true")
                 page.locator(f'.site-header nav a[href="{destination}"]').click()
                 page.wait_for_url(BASE + destination, wait_until="networkidle")

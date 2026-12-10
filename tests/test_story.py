@@ -70,7 +70,7 @@ class StoryTests(unittest.TestCase):
         }
         for label, href in links.items():
             expect(self.page.locator(".story").get_by_role("link", name=label, exact=True)).to_have_attribute("href", href)
-        expect(self.page.get_by_role("navigation", name="Profile next steps").get_by_role("link", name="Discuss a role", exact=True)).to_have_attribute("href", "/contact/")
+        expect(self.page.get_by_role("navigation", name="Profile next steps").get_by_role("link", name="Discuss a role", exact=True)).to_have_attribute("href", "/connect/")
 
     def test_story_reading_layout_adapts_without_hidden_content(self):
         self.page.goto(BASE + "/about/", wait_until="networkidle")

@@ -38,6 +38,9 @@
     line-height: 1.75;
     color: var(--muted);
   }
+  .product-bio > p + p {
+    margin-block-start: 1.25rem;
+  }
   .product-intro-copy {
     max-width: 67ch;
     font-size: 1.0625rem;
@@ -51,6 +54,15 @@
     flex-wrap: wrap;
     gap: 14px 28px;
     margin-top: 24px;
+  }
+  .secondary-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+  .secondary-actions .text-action {
+    min-height: 44px;
   }
   .product-work {
     padding-block: 32px 18px;
@@ -348,7 +360,13 @@
   }
   @media (max-width: 600px) {
     .product-intro {
-      padding-block: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      padding-block: 20px 32px;
+    }
+    /* Keep bio and role adjacent in reading order; surface actions before the quiet role line. */
+    .product-intro .role-line {
+      order: 1;
     }
     .identity-line {
       display: block;
@@ -360,7 +378,7 @@
       margin-bottom: 28px;
     }
     .intro-actions {
-      margin-top: 22px;
+      margin-top: 18px;
       gap: 10px 24px;
     }
     .product-work {

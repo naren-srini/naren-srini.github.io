@@ -114,7 +114,7 @@ class ConnectedPagesTests(unittest.TestCase):
     def test_theme_controls_survive_unavailable_local_storage(self):
         self.page.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage blocked','SecurityError')}})")
         self.page.goto(BASE,wait_until='networkidle')
-        self.page.get_by_label('Color theme',exact=True).select_option('dark')
+        self.page.get_by_role('switch', name='Dark mode', exact=True).check()
         expect(self.page.locator('html')).to_have_attribute('data-theme','dark')
         self.assertEqual(self.errors,[])
     def test_core_text_palette_has_readable_contrast_in_both_themes(self):

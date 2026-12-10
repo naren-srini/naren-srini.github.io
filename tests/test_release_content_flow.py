@@ -1,15 +1,14 @@
 """Approved release bio and evidence-first primary reading flow."""
+import json
 import os
 from pathlib import Path
 import unittest
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4325").rstrip("/")
-BIO = (
-    "I turn complex business challenges into AI products people can trust and teams can build on. "
-    "At Manulife Applied AI Research, I combine technical direction with hands-on engineering to bring ideas from exploration into production. "
-    "I start with the problem and the people it affects, and measure success by the value a product delivers beyond launch."
-)
+BIO_PARAGRAPHS = json.loads(
+    (Path(__file__).parent / "fixtures/homepage-bio.json").read_text()
+)["paragraphs"]
 
 
 class ReleaseContentFlowTests(unittest.TestCase):
@@ -35,12 +34,14 @@ class ReleaseContentFlowTests(unittest.TestCase):
     def tearDown(self):
         self.context.close()
 
-    def test_exact_approved_bio_is_a_paragraph_between_thesis_and_role(self):
+    def test_exact_approved_bio_has_three_paragraphs_between_thesis_and_role(self):
         response = self.page.goto(BASE + "/", wait_until="networkidle")
         self.assertEqual(response.status, 200)
-        bio = self.page.locator(".product-thesis + p.product-bio")
+        bio = self.page.locator(".product-thesis + .product-bio")
         expect(bio).to_have_count(1)
-        expect(bio).to_have_text(BIO)
+        expect(bio.locator(":scope > p")).to_have_count(3)
+        expect(bio.locator(":scope > p")).to_have_text(BIO_PARAGRAPHS)
+        expect(bio.locator("br")).to_have_count(0)
         expect(self.page.locator(".product-bio + .role-line")).to_have_text(
             "Senior AI Research Engineer · Greater Toronto Area, Canada"
         )
@@ -121,7 +122,7 @@ class ReleaseContentFlowTests(unittest.TestCase):
                     expect(page.locator("main h1")).to_have_count(1)
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
                     if route == "/":
-                        expect(page.locator(".product-bio")).to_have_text(BIO)
+                        expect(page.locator(".product-bio > p")).to_have_text(BIO_PARAGRAPHS)
                         expect(page.locator("[data-delivery-stage]")).to_have_count(7)
                         expect(page.locator(".research-feature-jump")).to_have_attribute("href", "#research-feature")
                         page.get_by_role("link", name="Explore VOICE Bot", exact=True).click()
@@ -138,7 +139,7 @@ class ReleaseContentFlowTests(unittest.TestCase):
                 ) as context:
                     page = context.new_page()
                     page.goto(BASE + "/", wait_until="networkidle")
-                    expect(page.locator(".product-bio")).to_have_text(BIO)
+                    expect(page.locator(".product-bio > p")).to_have_text(BIO_PARAGRAPHS)
                     metrics = page.locator(".product-bio").evaluate("""el => {
                         const s=getComputedStyle(el), r=el.getBoundingClientRect();
                         return {font:parseFloat(s.fontSize), leading:parseFloat(s.lineHeight),

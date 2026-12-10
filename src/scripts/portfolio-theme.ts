@@ -1,22 +1,42 @@
+// Keep this classic-script controller's declarations out of other controllers.
+(() => {
 type Preference = "system" | "light" | "dark";
 const key = "naren-portfolio-theme";
 const media = window.matchMedia("(prefers-color-scheme: dark)");
-const select = document.querySelector<HTMLSelectElement>("#theme-choice");
-function storedPreference(): Preference {
+const toggle = document.querySelector<HTMLInputElement>("#theme-toggle");
+function storedPreference(fallback: Preference = "system"): Preference {
   try { const value = localStorage.getItem(key); return value === "light" || value === "dark" ? value : "system"; }
-  catch { return "system"; }
+  catch { return fallback; }
 }
 let preference: Preference = storedPreference();
+let unsavedOverride = false;
 function apply(): void {
   document.documentElement.dataset.theme = preference === "system" ? (media.matches ? "dark" : "light") : preference;
-  if (select) select.value = preference;
+  if (toggle) toggle.checked = document.documentElement.dataset.theme === "dark";
 }
-select?.addEventListener("change", () => {
-  const value = select.value;
-  preference = value === "light" || value === "dark" ? value : "system";
-  try { localStorage.setItem(key, preference); } catch { /* Storage can be unavailable; the control still works. */ }
+toggle?.addEventListener("change", () => {
+  preference = toggle.checked ? "dark" : "light";
+  try {
+    localStorage.setItem(key, preference);
+    unsavedOverride = false;
+  } catch {
+    // Keep an explicit choice usable in this document when persistence fails.
+    unsavedOverride = true;
+  }
   apply();
 });
 media.addEventListener("change", () => { if (preference === "system") apply(); });
-window.addEventListener("storage", (event) => { if (event.key === key) { preference = storedPreference(); apply(); } });
+window.addEventListener("pageshow", () => {
+  if (!unsavedOverride) preference = storedPreference(preference);
+  apply();
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === key || event.key === null) {
+    preference = storedPreference(preference);
+    unsavedOverride = false;
+    apply();
+  }
+});
 apply();
+if (toggle) toggle.closest<HTMLElement>(".theme-toggle")!.hidden = false;
+})();

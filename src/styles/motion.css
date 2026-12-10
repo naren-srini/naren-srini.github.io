@@ -51,12 +51,14 @@ main#main {
     animation-duration: 220ms;
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  /* Matching durations/easing keep the native image pair complementary. */
+  /* Reference cards wait 50ms, then rise 20px over 600ms (t_b042b893).
+     An entire snapshot instead waits 40ms and rises only 8px over 260ms:
+     avoid a long, large scroll-viewport movement while retaining its cue. */
   ::view-transition-old(root) {
     animation: reading-page-out 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   ::view-transition-new(root) {
-    animation: reading-page-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: reading-page-in 260ms 40ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 @keyframes reading-page-out {
@@ -67,6 +69,11 @@ main#main {
 @keyframes reading-page-in {
   from {
     opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 /* A finite, first-visit-only introduction; base markup never starts hidden. */

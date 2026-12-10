@@ -174,7 +174,7 @@ class ReaderPreferenceTests(unittest.TestCase):
                         menu.focus()
                         page.keyboard.press("Enter")
                         expect(page.locator("#site-navigation")).to_be_visible()
-                        expect(page.get_by_label("Color theme")).to_be_visible()
+                        expect(page.get_by_role("switch", name="Dark mode", exact=True)).to_be_visible()
                         page.keyboard.press("Escape")
                         expect(menu).to_be_focused()
                         expect(page.locator("#site-navigation")).not_to_be_visible()
@@ -203,18 +203,14 @@ class ReaderPreferenceTests(unittest.TestCase):
             session.send("Page.setFontSizes", {"fontSizes": {"standard": 32, "fixed": 32}})
             page.goto(BASE + "/", wait_until="networkidle")
             page.locator(".menu-toggle").click()
-            for selector in [".brand-mark", ".search-utility-label", ".theme-field label"]:
+            for selector in [".brand-mark", ".search-utility-label"]:
                 lines = page.locator(selector).evaluate("e => {const r=document.createRange();r.selectNodeContents(e);return r.getClientRects().length}")
                 self.assertEqual(lines, 1, f"{selector} fragments rather than reflowing as a readable label")
-            width = page.get_by_label("Color theme").evaluate("""e => {
-                const actual=e.getBoundingClientRect().width;
-                const previous=e.getAttribute('style');
-                e.style.maxWidth='none';
-                const intrinsic=e.getBoundingClientRect().width;
-                if(previous===null)e.removeAttribute('style');else e.setAttribute('style',previous);
-                return {actual,intrinsic};
-            }""")
-            self.assertGreaterEqual(width["actual"] + 1, width["intrinsic"], "Short native appearance value is unnecessarily clipped")
+            # The old select's intrinsic-width assertion is obsolete; retain a
+            # strict comfortable hit-area check for the new native switch.
+            switch = page.get_by_role("switch", name="Dark mode", exact=True)
+            self.assertGreaterEqual(switch.bounding_box()["width"], 44)
+            self.assertGreaterEqual(switch.bounding_box()["height"], 44)
         finally:
             context.close()
 

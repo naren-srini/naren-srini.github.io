@@ -13,7 +13,7 @@ export const primaryNavigation: readonly NavigationLink[] = [
   { label: "Research", href: "/research/" },
   { label: "Experience", href: "/experience/" },
   { label: "About", href: "/about/" },
-  { label: "Contact", href: "/contact/" },
+  { label: "Connect", href: "/connect/" },
 ];
 
 const workNavigation: readonly NavigationLink[] = [
@@ -42,6 +42,7 @@ const routes: Record<string, Route> = {
   "/community/": { label: "Community", parent: "/about/" },
   "/credentials/": { label: "Learning & credentials", parent: "/about/" },
   "/story/": { label: "About", alias: "/about/" },
+  "/contact/": { label: "Connect", alias: "/connect/" },
   "/search/": { label: "Search" },
   "/404/": { label: "Page not found" },
   "/research/safety-signals/": {

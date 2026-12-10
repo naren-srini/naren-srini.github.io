@@ -1,0 +1,69 @@
+---
+import PortfolioLayout from "../layouts/PortfolioLayout.astro";
+import ProfileChannel from "../components/ProfileChannel.astro";
+---
+
+<PortfolioLayout
+  title="Connect — Naren Srini"
+  description="Connect with Naren Srini about AI research and engineering roles, collaboration, and public projects through LinkedIn or GitHub."
+>
+  <div class="contact-page">
+    <section class="page-opening">
+      <h1 data-pagefind-meta="title">Connect</h1>
+      <p>
+        Connect with me to discuss a role in AI research or engineering. I also
+        welcome research questions and collaboration.
+      </p>
+    </section>
+    <section class="contact-channels" aria-label="Public profile channels">
+      <ProfileChannel platform="LinkedIn" href="https://www.linkedin.com/in/snarayanan-dev/" description="For professional conversations, research and collaboration." detail="Naren Srini" />
+      <ProfileChannel platform="GitHub" href="https://github.com/naren-srini" description="Public repositories and engineering projects." detail="github.com/naren-srini" />
+      <ProfileChannel platform="Google Scholar" description="Research publications and scholarly work." />
+      <ProfileChannel platform="Stack Overflow" description="Engineering questions and shared knowledge." />
+    </section>
+  </div>
+</PortfolioLayout>
+
+<style is:global>
+  .contact-page { padding-bottom: 72px; }
+  .contact-page .page-opening > p { max-width: 62ch; }
+  .contact-channel {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.8fr);
+    gap: 20px 64px;
+    padding-block: 30px;
+    border-top: 1px solid var(--rule);
+  }
+  .channel-identity { min-width: 0; }
+  .profile-link, .profile-placeholder {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    font: 600 1.5rem/1.3 var(--display);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .profile-link {
+    padding: 4px 12px 4px 6px;
+    border-radius: 12px;
+    background: var(--soft);
+    border: 1px solid var(--rule);
+    color: var(--accent);
+  }
+  .profile-link:hover { border-color: var(--accent); }
+  .profile-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .brand-icon { display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: var(--ground); }
+  .brand-icon svg { width: 23px; height: 23px; }
+  .external-arrow { width: 16px; height: 16px; flex: none; }
+  .profile-placeholder { color: var(--ink); }
+  .profile-placeholder .brand-icon { background: var(--soft); color: var(--muted); border: 1px solid var(--rule); }
+  .channel-copy p { color: var(--ink); margin: 0; }
+  .channel-copy span { color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+  @media (max-width: 37.5em) {
+    .contact-page { padding-bottom: 48px; }
+    .contact-channel { grid-template-columns: 1fr; gap: 12px; padding-block: 24px; }
+    .profile-link { gap: 6px; padding-inline: 4px 6px; }
+    .profile-link .external-arrow { display: none; }
+  }
+</style>

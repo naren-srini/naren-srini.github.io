@@ -12,6 +12,10 @@ overrides:
   postcss-selector-parser@6.0.10: 6.1.5
   # CI prerequisite: GHSA-3924-r96c-gp9w in the lint-only dependency chain.
   minimatch@11.0.9: 11.0.10
+  # Approved release prerequisite: three css-what advisories affect 7.0.0.
+  # Explicit compatibility exception to SVGO/css-select's ^7 range;
+  # selector security, SVGO optimization and full build/browser gates are required.
+  css-what@7.0.0: 8.1.0
   # Explicit compatibility exception: both parents declare ^0.16.0.
   # Align with the existing direct renderer/CSS; runtime math checks remain required.
   rehype-katex@7.0.1>katex: 0.19.1

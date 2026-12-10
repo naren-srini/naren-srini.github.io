@@ -182,7 +182,8 @@ class ProfileContentTests(unittest.TestCase):
         self.assertIn('80%', avo.text_content())
         self.assertIn('$2 million', avo.text_content())
         self.assertIn('10%', avo.text_content())
-        expect(self.page.get_by_role('link', name='Professional experience', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/details/experience/')
+        expect(self.page.locator('.experience-note a')).to_have_count(0)
+        expect(self.page.locator('.experience-note')).to_contain_text('not independent benchmarks')
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
