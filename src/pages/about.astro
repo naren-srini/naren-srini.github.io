@@ -8,46 +8,9 @@ const technologies = [...new Set(experience.flatMap(role => role.skills))];
 
 <PortfolioLayout
   title="About — Naren Srini"
-  description="My engineering journey, product-building practice, professional profile and education."
+  description="My biography, approach to AI product engineering, systems background and full professional profile."
 >
   <PersonalStory showClosingLink={false} />
-  <details class="profile-record">
-    <summary>Full professional profile</summary>
-    <section class="section" id="profile">
-      <h2>Professional profile</h2>
-      <p>
-        I’m {profile.fullName}. I turn exploratory AI research into safe,
-        scalable agentic systems that are ready for production.
-      </p>
-    </section>
-
-    <div class="reading-layout" id="story">
-      <aside class="reading-meta">
-        <dl>
-          <div><dt>Based in</dt><dd>{profile.location}</dd></div><div>
-            <dt>Current work</dt><dd>
-              {profile.role}<br />{profile.organization}
-            </dd>
-          </div><div><dt>Pronouns</dt><dd>{profile.pronouns}</dd></div>
-        </dl><a href={profile.source}>Current professional profile</a>
-      </aside>
-      <article class="prose">
-        {profile.about.map(p => <p>{p}</p>)}
-        <h2>What I work on</h2><ul>{profile.focus.map(p => <li>{p}</li>)}</ul>
-        <h2>A systems-oriented foundation</h2>{
-          profile.background.map(p => <p>{p}</p>)
-        }
-        <a class="arrow-link" href={profile.source}
-          >LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"
-            ><path
-              d="M5 19 19 5M5 5h14v14"
-              stroke="currentColor"
-              stroke-width="1.5"></path></svg
-          ></a
-        >
-      </article>
-    </div>
-  </details>
   <section class="section" id="education">
     <div class="section-heading">
       <h2>Education</h2><p>
@@ -99,6 +62,43 @@ const technologies = [...new Set(experience.flatMap(role => role.skills))];
       role-specific tools and outcomes.
     </p>
   </section>
+  <details class="profile-record">
+    <summary>Full professional profile</summary>
+    <section class="section" id="profile">
+      <h2>Professional profile</h2>
+      <p>
+        I’m {profile.fullName}. I turn exploratory AI research into safe,
+        scalable agentic systems that are ready for production.
+      </p>
+    </section>
+
+    <div class="reading-layout" id="story">
+      <aside class="reading-meta">
+        <dl>
+          <div><dt>Based in</dt><dd>{profile.location}</dd></div><div>
+            <dt>Current work</dt><dd>
+              {profile.role}<br />{profile.organization}
+            </dd>
+          </div><div><dt>Pronouns</dt><dd>{profile.pronouns}</dd></div>
+        </dl><a href={profile.source}>Current professional profile</a>
+      </aside>
+      <article class="prose">
+        {profile.about.map(p => <p>{p}</p>)}
+        <h2>What I work on</h2><ul>{profile.focus.map(p => <li>{p}</li>)}</ul>
+        <h2>A systems-oriented foundation</h2>{
+          profile.background.map(p => <p>{p}</p>)
+        }
+        <a class="arrow-link" href={profile.source}
+          >LinkedIn <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"
+            ><path
+              d="M5 19 19 5M5 5h14v14"
+              stroke="currentColor"
+              stroke-width="1.5"></path></svg
+          ></a
+        >
+      </article>
+    </div>
+  </details>
   <section class="section" id="languages">
     <div class="section-heading">
       <h2>Languages & causes</h2><p>{profile.causes.join(" · ")}</p>

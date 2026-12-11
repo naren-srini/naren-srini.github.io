@@ -153,7 +153,7 @@
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.12;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
   text-wrap: balance;
   transition: color 150ms ease-out;
 }
@@ -275,6 +275,13 @@
 
   .research-explorer__notes {
     padding: 8px 20px 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .research-explorer__result {
+    /* Keep whole decision words at enlarged browser font sizes. */
+    padding-inline: clamp(4px, calc(44px - 1.25rem), 20px);
   }
 }
 

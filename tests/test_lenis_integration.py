@@ -83,16 +83,32 @@ class LenisIntegrationTests(unittest.TestCase):
             self.assertGreaterEqual(len({round(y, 1) for y in state["ys"] if 1 < y < 399}), 3)
             self.assertAlmostEqual(state["ys"][-1], 400, delta=2)
             print({"wheel_samples": len(state["ys"]), "distinct_intermediate_positions": len({round(y, 1) for y in state["ys"] if 1 < y < 399}), "settled_y": state["ys"][-1]})
-            jump = page.get_by_role("link", name="One signal. Two product decisions. Try the research comparison", exact=True)
+            page.goto(BASE + '/about/', wait_until='networkidle')
+            page.locator('details.story-process > summary').click()
+            jump = page.locator('[data-delivery-link="design"]')
             jump.scroll_into_view_if_needed()
             page.mouse.wheel(0, 200)
+            page.evaluate("""() => {
+              window.__nativeAnchorEnd=null;
+              function finished(){
+                if(location.hash!=='#delivery-design')return;
+                const target=document.querySelector('#delivery-design');
+                const candidate={top:target.getBoundingClientRect().top,
+                  offset:parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)+parseFloat(getComputedStyle(target).scrollMarginTop)};
+                if(Math.abs(candidate.top-candidate.offset)>=3)return;
+                window.__nativeAnchorEnd=candidate;
+                removeEventListener('scrollend',finished);
+              }
+              addEventListener('scrollend',finished);
+            }""")
             jump.click()
-            page.wait_for_function("location.hash==='#research-feature' && Math.abs(document.querySelector('#research-feature').getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop))<3", timeout=6000)
-            state = page.evaluate("""() => ({y:scrollY,top:document.querySelector('#research-feature').getBoundingClientRect().top,
+            page.wait_for_function("location.hash==='#delivery-design' && window.__nativeAnchorEnd && Math.abs(window.__nativeAnchorEnd.top-window.__nativeAnchorEnd.offset)<3", timeout=6000)
+            state = page.evaluate("""() => ({y:scrollY,top:document.querySelector('#delivery-design').getBoundingClientRect().top,
               header:document.querySelector('.site-header').getBoundingClientRect().bottom,
               focused:document.activeElement?.textContent?.trim(),bodyTransform:getComputedStyle(document.body).transform,
               mainTransform:getComputedStyle(document.querySelector('main')).transform})""")
             self.assertGreaterEqual(state["top"], state["header"])
+            self.assertLess(state['top'],1000)
             self.assertEqual(state["bodyTransform"], "none")
             self.assertEqual(state["mainTransform"], "none")
             page.evaluate("""() => new Promise(resolve=>{
@@ -125,11 +141,16 @@ class LenisIntegrationTests(unittest.TestCase):
             page.goto(BASE + "/", wait_until="networkidle")
             self.assertFalse(page.evaluate("document.documentElement.classList.contains('lenis')"))
             self.assertEqual(page.evaluate("typeof window.lenisVersion"), "undefined", "Cold phone loads must not construct the optional vendor")
-            page.get_by_role("link", name="One signal. Two product decisions. Try the research comparison", exact=True).click()
-            page.wait_for_function("location.hash==='#research-feature' && document.querySelector('#research-feature').getBoundingClientRect().top<innerHeight")
+            page.locator('details.legacy-delivery-links > summary').click()
+            page.locator('a[href="/about/#delivery-discover"]').click()
+            expect(page).to_have_url(BASE + '/about/#delivery-discover')
+            expect(page.locator('details.story-process')).to_have_attribute('open', '')
+            expect(page.locator('[data-delivery-stage]')).to_have_count(7)
+            page.locator('[data-delivery-link="design"]').click()
+            page.wait_for_function("location.hash==='#delivery-design' && document.querySelector('#delivery-design').getBoundingClientRect().top<innerHeight")
 
     def test_modal_suspends_lenis_and_restores_one_instance_after_close(self):
-        with self.browser.new_context(viewport={"width": 1440, "height": 1000}, reduced_motion="no-preference") as context:
+        with self.browser.new_context(viewport={"width": 1440, "height": 600}, reduced_motion="no-preference") as context:
             page = context.new_page()
             page.goto(BASE + "/work/", wait_until="networkidle")
             page.wait_for_function("document.documentElement.classList.contains('lenis')")
@@ -141,6 +162,8 @@ class LenisIntegrationTests(unittest.TestCase):
             self.assertTrue(dialog.evaluate("e=>e.matches(':modal')"))
             self.assertFalse(page.evaluate("document.documentElement.classList.contains('lenis')"))
             expect(page.locator("body")).to_have_css("position", "fixed")
+            page.set_viewport_size({'width':1440,'height':500})
+            self.assertFalse(page.evaluate("document.documentElement.classList.contains('lenis')"))
             scroller = dialog.locator(".product-dialog-body")
             scroller.evaluate("e=>e.scrollTop=150")
             self.assertGreater(scroller.evaluate("e=>e.scrollTop"), 0)

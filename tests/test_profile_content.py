@@ -105,26 +105,39 @@ class ProfileContentTests(unittest.TestCase):
     def test_home_features_specific_research_and_engineering_evidence(self):
         self.page.goto(BASE, wait_until='networkidle')
         text = ' '.join(self.page.locator('main').inner_text().split())
-        for fragment in ['Responsible AI', 'One signal. Two product decisions.', '297', '0.415', '0.892', 'Submission', 'AI4Good']:
+        for fragment in ['Responsible AI','Featured research','Submission']:
             self.assertIn(fragment, text)
+        expect(self.page.locator('[data-research-feature], [data-delivery-stage]')).to_have_count(0)
+        self.page.locator('#research-feature').get_by_role('link',name='Explore the research',exact=True).click()
+        expect(self.page).to_have_url(BASE.rstrip('/') + '/research/safety-signals/')
+        text = self.page.locator('#evidence').inner_text()
+        for fragment in ['297','0.4150','0.8920']:
+            self.assertIn(fragment,text)
+        expect(self.page.locator('[data-research-explorer]')).to_have_attribute('data-initialized','true')
+        self.page.goto(BASE.rstrip('/') + '/about/',wait_until='networkidle')
+        self.page.locator('details.story-process > summary').click()
         stages = self.page.locator('[data-delivery-stage]')
         expect(stages).to_have_count(7)
         for stage in stages.all():
             expect(stage.locator('h3')).to_be_visible()
             self.assertTrue(stage.locator('.delivery-chapter__description').inner_text().strip())
             self.assertTrue(stage.locator('.delivery-chapter__output span').inner_text().strip())
-        self.assertTrue(stages.evaluate_all("items => items.every(stage => Boolean(stage.compareDocumentPosition(document.getElementById('selected-work')) & Node.DOCUMENT_POSITION_PRECEDING))"))
+        self.assertTrue(stages.evaluate_all("items => items.every(stage => Boolean(document.getElementById('practice').compareDocumentPosition(stage) & Node.DOCUMENT_POSITION_FOLLOWING))"))
+        self.page.goto(BASE, wait_until='networkidle')
         research = self.page.get_by_role('link', name='Explore the research', exact=True)
         expect(research).to_have_attribute('href', '/research/safety-signals/')
         self.assertNotIn('not unsupported impact claims', text)
         # SLM detail belongs to the linked role, not a second Home practice essay.
-        experience = self.page.get_by_role('link', name='Manulife research experience', exact=True)
+        self.page.goto(BASE.rstrip('/') + '/work/agentic-systems/',wait_until='networkidle')
+        experience = self.page.locator('main a[href="/experience/#manulife-senior-ai-research-engineer"]')
         expect(experience).to_have_attribute('href', '/experience/#manulife-senior-ai-research-engineer')
         experience.click()
         self.page.wait_for_url('**/experience/#manulife-senior-ai-research-engineer')
         role = self.page.locator('[data-role-id="manulife-senior-ai-research-engineer"]')
         expect(role).to_contain_text('Small Language Models (SLMs)')
         expect(role.get_by_text('Perform foundation-model engineering', exact=False)).to_be_visible()
+        self.page.goto(BASE.rstrip('/') + '/community/',wait_until='networkidle')
+        expect(self.page.locator('main')).to_contain_text('AI4Good')
 
     def test_credentials_preserve_completion_expiry_courses_and_award(self):
         import json

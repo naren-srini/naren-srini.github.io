@@ -33,8 +33,10 @@ class ConnectRevisionTests(unittest.TestCase):
         page = source("src/pages/connect.astro")
         for url in ["https://www.linkedin.com/in/snarayanan-dev/", "https://github.com/naren-srini"]:
             self.assertIn(url, page)
-        for name in ["LinkedIn", "GitHub", "Google Scholar", "Stack Overflow"]:
+        for name in ["LinkedIn", "GitHub"]:
             self.assertIn(name, page)
+        for name in ["Google Scholar", "Stack Overflow"]:
+            self.assertNotIn(name, page)
         component = source("src/components/ProfileChannel.astro")
         self.assertIn('href ? (', component)
         self.assertIn('Profile link coming soon', component)
@@ -46,8 +48,10 @@ class ConnectRevisionTests(unittest.TestCase):
         self.assertIn('class="secondary-actions"', page)
         self.assertIn('href="/connect/"', page)
         self.assertIn('class="button primary" href="/work/"', page)
+        self.assertNotIn('class="product-bio"', page)
+        self.assertIn('<ApprovedBio', source('src/components/PersonalStory.astro'))
         for paragraph in json.loads(source("tests/fixtures/homepage-bio.json"))["paragraphs"]:
-            self.assertIn(paragraph[:35], ' '.join(page.split()))
+            self.assertIn(paragraph[:35], ' '.join(source('src/data/biography.ts').split()))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

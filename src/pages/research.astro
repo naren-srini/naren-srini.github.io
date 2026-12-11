@@ -2,6 +2,8 @@
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 import InlineMath from "../components/InlineMath.astro";
 import archive from "../data/portfolio-archive.json";
+
+const featuredPublication = archive.publications[0];
 ---
 
 <PortfolioLayout
@@ -21,6 +23,11 @@ import archive from "../data/portfolio-archive.json";
     >.
   </p>
   <aside class="lab-bridge">
+    <p>{featuredPublication.title}</p>
+    <p class="source-note">
+      {featuredPublication.status} · Co-authored research. The method, scoped evidence
+      and synthetic illustration are on the research detail page.
+    </p>
     <a class="arrow-link" href="/research/safety-signals/"
       >Explore the research case <svg
         viewBox="0 0 24 24"
@@ -34,6 +41,13 @@ import archive from "../data/portfolio-archive.json";
           stroke-width="1.6"></path></svg
       ></a
     >
+    {
+      featuredPublication.url && (
+        <p>
+          <a href={featuredPublication.url}>Read preprint on arXiv</a>
+        </p>
+      )
+    }
   </aside>
   <div class="publication-list">
     {
@@ -49,17 +63,7 @@ import archive from "../data/portfolio-archive.json";
               </>
             </p>
           </>
-          <p class="entry-intro">
-            {item.summary}
-            {item.id ===
-              "from-safety-signals-to-enterprise-actions-a-deployed-responsible-ai-policy-decision-layer-and-guardrail-calibration-method" && (
-              <>
-                {" "}
-                The reported macro-F1 values concern Product A's boundary-prompt
-                population. Product B provides complementary evidence.
-              </>
-            )}
-          </p>
+          <p class="entry-intro">{item.summary}</p>
           <details class="entry-details" open={index === 0}>
             <>
               <summary>Read original abstract</summary>

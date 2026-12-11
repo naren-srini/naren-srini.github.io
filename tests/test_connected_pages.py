@@ -27,8 +27,9 @@ class ConnectedPagesTests(unittest.TestCase):
     def test_home_story_research_and_product_anchors_form_a_real_reading_path(self):
         self.page.goto(BASE,wait_until='networkidle')
         self.page.get_by_role('link',name='About me',exact=True).click()
-        expect(self.page.get_by_role('heading',name='I think about the whole product.',exact=True)).to_be_visible()
-        self.page.get_by_role('link',name='Explore the research',exact=True).first.click()
+        expect(self.page.get_by_role('heading',name='About me',exact=True)).to_be_visible()
+        self.page.get_by_role('navigation',name='Main navigation').get_by_role('link',name='Research',exact=True).click()
+        self.page.get_by_role('link',name='Explore the research case',exact=True).first.click()
         expect(self.page.get_by_role('heading',name='From safety signals to product decisions.',exact=True)).to_be_visible()
         self.page.get_by_role('link',name='Naren Srini',exact=True).click()
         self.page.locator('[data-product-preview]').first.locator('[data-product-open]').click()
@@ -59,12 +60,15 @@ class ConnectedPagesTests(unittest.TestCase):
         page=context.new_page()
         try:
             page.goto(BASE,wait_until='networkidle')
+            expect(page.locator('[data-delivery-stage]')).to_have_count(0)
+            page.get_by_role('link',name='About me',exact=True).click()
+            page.locator('details.story-process > summary').click()
             self.assertIn('Leave a product the next team can own.',page.locator('main').inner_text())
             expect(page.locator('[data-delivery-stage]')).to_have_count(7)
             expect(page.get_by_role('navigation',name='Delivery stages')).to_be_visible()
-            page.get_by_role('link',name='About me',exact=True).click()
-            expect(page.get_by_role('heading',name='I think about the whole product.',exact=True)).to_be_visible()
-            page.get_by_role('link',name='Explore the research',exact=True).first.click()
+            expect(page.get_by_role('heading',name='About me',exact=True)).to_be_visible()
+            page.get_by_role('navigation',name='Main navigation').get_by_role('link',name='Research',exact=True).click()
+            page.get_by_role('link',name='Explore the research case',exact=True).first.click()
             expect(page.locator('[data-lab-controls]')).not_to_be_visible()
             expect(page.locator('[data-lab-action]')).to_have_text('Allow')
             page.locator('summary').filter(has_text=re.compile('abstract',re.I)).click()
@@ -92,7 +96,8 @@ class ConnectedPagesTests(unittest.TestCase):
     def test_delivery_cobalt_guide_and_open_chapters_preserve_both_themes(self):
         for theme,background in [('light','rgb(23, 87, 220)'),('dark','rgb(18, 61, 148)')]:
             self.page.emulate_media(color_scheme=theme,reduced_motion='reduce')
-            self.page.goto(BASE,wait_until='networkidle')
+            self.page.goto(BASE+'/about/',wait_until='networkidle')
+            self.page.locator('details.story-process > summary').click()
             guide=self.page.locator('[data-delivery-guide]')
             self.assertEqual(guide.evaluate('e=>getComputedStyle(e).backgroundColor'),background)
             self.assertEqual(guide.evaluate('e=>getComputedStyle(e).color'),'rgb(255, 255, 255)')
@@ -101,6 +106,7 @@ class ConnectedPagesTests(unittest.TestCase):
             self.assertEqual(selected.evaluate('e=>getComputedStyle(e).color'),background)
             self.assertEqual(guide.get_by_role('link',name='Research',exact=True).evaluate('e=>getComputedStyle(e).color'),'rgb(224, 233, 255)')
             expect(self.page.locator('.delivery-chapter__output span')).to_have_count(7)
+            self.page.keyboard.press('Tab')
             for label in ['Research','Design','Build','Validate','Ship','Handover','Discover']:
                 control=guide.get_by_role('link',name=label,exact=True)
                 control.focus()

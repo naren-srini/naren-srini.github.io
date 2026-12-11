@@ -1,6 +1,9 @@
 # Naren Srini — Personal Research Portfolio
 
-## Current homepage copy
+## Approved local content architecture
+The user approved the recommended architecture and a local content-only candidate for review. This supersedes the old Home bio placement and repeated narrative structure below, not the original records or factual boundaries. Home is a concise selected-evidence entrance; the exact approved three-paragraph bio moves verbatim to About. About owns the unified working approach and systems journey; Work owns named product contributions and applied evidence; Research owns publications and the synthetic teaching interaction; Experience owns complete role facts. Remove unprovided Connect profile placeholders rather than fabricate links. Preserve six-page navigation, legacy paths/fragments, original data/quotes/abstracts/statuses, product dialogs and no-JavaScript reading. No push, merge, provider changes or publication is authorized for this candidate. See docs/content-architecture.md.
+
+## Historical homepage copy
 The latest request supplies a replacement homepage bio as three paragraphs, beginning “Operating at the intersection of advanced research and enterprise strategy”. Preserve that text verbatim and its paragraph boundaries directly after the thesis and before role/location. It supersedes the earlier Hybrid homepage bio only; the About page, original professional records and publication statuses remain unchanged. The new copy is user-authored narrative, not a change to any paper's acceptance status. This copy edit is a local revision; the completed publication authorization below concerned the preceding release.
 
 ## Current release authorization

@@ -4,33 +4,13 @@ description: Foundation-model engineering, SLM adoption and operational AI in in
 discipline: Delivery
 source: https://www.linkedin.com/in/snarayanan-dev/details/experience/
 ---
-My work connects early research, prototypes, pilots and scaled deployments. At Manulife Applied AI Research, that means considering technical readiness, real-world performance, ROI and Responsible AI together.
 
-## Efficient models, dependable services
+My delivery work connects foundation-model engineering to operable services and continued engineering ownership.
 
-- Fine-tune foundation models across the full model lifecycle.
-- Distill capabilities into efficient **small language models (SLMs)**.
-- Apply quantization and optimization for edge and cloud deployment.
-- Explore transformer models, autonomous agents and multimodal systems.
-- Define evaluation approaches, measure real-world impact and shape adoption roadmaps with stakeholders.
+## Evidence
 
-## The industrial foundation
+- [Manulife Senior AI Research Engineer role](/experience/#manulife-senior-ai-research-engineer): prototype-to-service engineering, fine-tuning, distillation into small language models (SLMs), quantization and edge/cloud optimization.
+- [Manulife Advisor AI Underwriting Assistant](/work/products/advisor-underwriting/): a named contribution overview with a built-and-handed-over milestone for continued development and maintenance—not a product-specific performance claim.
+- [AVO Data Scientist role](/experience/#avo-data-scientist): executive-facing RAG applications and industrial analytics, with the complete responsibilities, tools and qualified reported outcomes.
 
-Before Manulife, I was a Data Scientist at **AVO - Autonomous Vehicle Organization** from August 2022 to August 2024, building executive-facing LLM applications and industrial data systems.
-
-- Engineered a RAG chatbot for C-suite executives, with reported answer quality and accuracy **above 92% for complex questions**.
-- Used **Qdrant** similarity search, user segmentation, sentiment analysis, failure analysis and alerting to improve chatbot relevance.
-- Built modular analytics, classification and forecasting applications using Python, Pandas, PySpark and SQL, **increasing analytics delivery speed by 80%**.
-- Applied **XGBoost and Prophet** to historical sensor data for predictive maintenance, **saving the client over $2 million in operational costs** through avoided downtime.
-- Built time-series models for delays and resource constraints, **reducing project timelines by 10%**.
-- Led data-model development and a SQL 5-to-SQL 8 migration; used Monte Carlo risk analysis and advanced SQL for dashboards and real-time mining analytics.
-
-These are reported results for my AVO role, not directly comparable metrics from a shared evaluation.
-
-## Systems before GenAI
-
-At CBS Inc. and @Assist, I worked on smart-city architecture, data infrastructure, IoT, computer-vision metadata, ETL and security operations. Python, TypeScript, React, InfluxDB, Kafka, Node-RED and Docker connected physical systems to operational software.
-
-That background shapes how I approach AI: I build systems that need to work reliably in production, with models as one part of the design.
-
-[Explore the full engineering history](/experience/).
+The role records describe broader engineering scope; they do not establish which model techniques were used in the named assistant.

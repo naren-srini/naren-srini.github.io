@@ -3,7 +3,16 @@ import os
 import unittest
 from playwright.sync_api import sync_playwright
 
-BASE=os.environ.get('PORTFOLIO_URL','http://127.0.0.1:4326').rstrip('/')
+BASE=os.environ.get('PORTFOLIO_URL','http://127.0.0.1:4325').rstrip('/')
+
+def open_owner(page, delivery=True, fragment=''):
+    page.goto(BASE + ('/about/' if delivery else '/experience/') + fragment, wait_until='networkidle')
+    if delivery:
+        details = page.locator('details.story-process')
+        if details.get_attribute('open') is None:
+            details.locator('summary').click()
+        assert details.get_attribute('open') is not None
+        assert page.locator('[data-delivery-stage]').count() == 7
 
 class ReadingEdgeCases(unittest.TestCase):
     @classmethod
@@ -23,7 +32,7 @@ class ReadingEdgeCases(unittest.TestCase):
         delivery = kind == 'delivery'
         with self.browser.new_context(viewport={'width':390 if delivery else 1440,'height':1000},reduced_motion='no-preference') as context:
             page=context.new_page();page.set_default_timeout(5000)
-            page.goto(BASE+('/' if delivery else '/experience/'),wait_until='networkidle')
+            open_owner(page, delivery)
             result=page.evaluate('''({delivery,interaction})=>new Promise((resolve,reject)=>{
                 const nav=document.querySelector(delivery?'[data-delivery-guide]':'.experience-index');
                 const scroller=document.querySelector(delivery?'[data-delivery-scroller]':'[data-experience-scroller]');
@@ -66,7 +75,7 @@ class ReadingEdgeCases(unittest.TestCase):
         delivery=kind=='delivery'
         with self.browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce') as context:
             page=context.new_page();page.set_default_timeout(5000)
-            page.goto(BASE+('/' if delivery else '/experience/'),wait_until='networkidle')
+            open_owner(page, delivery)
             initial=page.evaluate('''({delivery,interaction})=>{
                 const nav=document.querySelector(delivery?'[data-delivery-guide]':'.experience-index');
                 const n=document.querySelector(delivery?'[data-delivery-scroller]':'[data-experience-scroller]');
@@ -135,7 +144,7 @@ class ReadingEdgeCases(unittest.TestCase):
                     return scroll.call(this,options,...rest);
                 };
             })()''')
-            page.goto(BASE+('/' if delivery else '/experience/'),wait_until='networkidle')
+            open_owner(page, delivery)
             result=page.evaluate('''delivery=>new Promise((resolve,reject)=>{
                 const n=document.querySelector(delivery?'[data-delivery-scroller]':'[data-experience-scroller]');
                 let requested=false;
@@ -173,7 +182,7 @@ class ReadingEdgeCases(unittest.TestCase):
         with self.browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce') as context:
             page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
             page.add_init_script('Element.prototype.scrollTo=undefined')
-            page.goto(BASE+'/',wait_until='networkidle')
+            open_owner(page)
             page.locator('[data-delivery-link="validate"]').focus();page.keyboard.press('Enter')
             page.wait_for_url('**/#delivery-validate')
             page.wait_for_function('document.querySelector("[data-delivery-journey]").dataset.currentStage === "validate"')
@@ -183,7 +192,7 @@ class ReadingEdgeCases(unittest.TestCase):
         for delivery in [True,False]:
             with self.subTest(delivery=delivery),self.browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce') as context:
                 page=context.new_page();page.set_default_timeout(5000)
-                page.goto(BASE+('/' if delivery else '/experience/'),wait_until='networkidle')
+                open_owner(page, delivery)
                 nav=page.locator('[data-delivery-guide]' if delivery else '.experience-index')
                 scroller=page.locator('[data-delivery-scroller]' if delivery else '[data-experience-scroller]')
                 nav.evaluate('''n=>scrollTo({top:n.getBoundingClientRect().top+scrollY-document.querySelector('.site-header').offsetHeight-20,behavior:'instant'})''')
@@ -216,7 +225,7 @@ class ReadingEdgeCases(unittest.TestCase):
     def test_delivery_follow_yields_to_deliberate_guide_interaction(self):
         for interaction in ['focus','pointer']:
             with self.subTest(interaction=interaction),self.browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce') as context:
-                page=context.new_page();page.goto(BASE+'/#delivery-discover',wait_until='networkidle')
+                page=context.new_page();open_owner(page, fragment='#delivery-discover')
                 guide=page.locator('[data-delivery-guide]')
                 page.wait_for_function('document.querySelector("[data-delivery-journey]").dataset.deliveryReady === "true"')
                 if interaction=='focus':page.locator('[data-delivery-link="discover"]').focus()
@@ -236,13 +245,13 @@ class ReadingEdgeCases(unittest.TestCase):
 
     def test_delivery_position_has_natural_word_spacing(self):
         with self.browser.new_context() as context:
-            page=context.new_page();page.goto(BASE+'/',wait_until='networkidle')
+            page=context.new_page();open_owner(page)
             text=page.locator('.delivery-guide__position').text_content()
             self.assertRegex(text,r'Stage\s+\d{2}\s+of\s+07')
 
     def test_delivery_reading_line_does_not_extend_below_tiny_viewport(self):
         with self.browser.new_context(viewport={'width':390,'height':200},reduced_motion='reduce') as context:
-            page=context.new_page();page.goto(BASE+'/',wait_until='networkidle')
+            page=context.new_page();open_owner(page)
             page.evaluate('''()=>{const t=document.querySelector('#delivery-ship');scrollTo({top:t.getBoundingClientRect().top+scrollY-203,behavior:'instant'});}''')
             page.evaluate('()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
             self.assertNotEqual(page.locator('[data-delivery-journey]').get_attribute('data-current-stage'),'ship','A stage below the viewport is not the current reading stage')
@@ -255,7 +264,7 @@ class ReadingEdgeCases(unittest.TestCase):
                         page=context.new_page();page.set_default_timeout(5000)
                         cdp=context.new_cdp_session(page);cdp.send('Page.enable')
                         cdp.send('Page.setFontSizes',{'fontSizes':{'standard':font,'fixed':font}})
-                        page.goto(BASE+'/',wait_until='networkidle')
+                        open_owner(page)
                         self.assertEqual(page.locator('html').evaluate('e=>parseFloat(getComputedStyle(e).fontSize)'),font)
                         page.locator('[data-delivery-link="validate"]').focus();page.keyboard.press('Enter')
                         page.wait_for_url('**/#delivery-validate')
@@ -318,7 +327,7 @@ class ReadingEdgeCases(unittest.TestCase):
                     page=context.new_page();page.set_default_timeout(5000)
                     cdp=context.new_cdp_session(page);cdp.send('Page.enable')
                     cdp.send('Page.setFontSizes',{'fontSizes':{'standard':32,'fixed':32}})
-                    page.goto(BASE+('/' if delivery else '/experience/'),wait_until='networkidle')
+                    open_owner(page, delivery)
                     links=page.locator('[data-delivery-link]' if delivery else '[data-experience-link]')
                     self.assertEqual(links.count(),7 if delivery else 13)
                     for link in links.all():
@@ -338,7 +347,7 @@ class ReadingEdgeCases(unittest.TestCase):
     def test_resizing_restores_sticky_layout_and_anchor_margin_when_it_fits(self):
         for delivery in [True,False]:
             with self.subTest(delivery=delivery),self.browser.new_context(viewport={'width':1440,'height':200},reduced_motion='reduce') as context:
-                page=context.new_page();page.goto(BASE+('/' if delivery else '/experience/'),wait_until='networkidle')
+                page=context.new_page();open_owner(page, delivery)
                 nav=page.locator('[data-delivery-guide]' if delivery else '.experience-index')
                 self.assertEqual(nav.evaluate('n=>getComputedStyle(n).position'),'static')
                 for height in [1000,200,500]:
@@ -360,7 +369,7 @@ class ReadingEdgeCases(unittest.TestCase):
     def test_delivery_guide_stays_within_a_short_reading_viewport(self):
         for motion in ['no-preference','reduce']:
             with self.subTest(motion=motion),self.browser.new_context(viewport={'width':1440,'height':500},reduced_motion=motion) as context:
-                page=context.new_page();page.goto(BASE+'/',wait_until='networkidle')
+                page=context.new_page();open_owner(page)
                 page.locator('[data-delivery-link="validate"]').click()
                 page.wait_for_function('document.querySelector("[data-delivery-journey]").dataset.currentStage === "validate"')
                 bounds=page.locator('[data-delivery-guide]').bounding_box()

@@ -1,0 +1,7 @@
+---
+import { biography } from "../data/biography";
+---
+
+<div class="story-bio story-prose" data-approved-bio>
+  {biography.map(paragraph => <p>{paragraph}</p>)}
+</div>

@@ -37,27 +37,6 @@ const publication = archive.publications[0];
       </dl>
     </header>
 
-    <section class="rcase-brief" aria-labelledby="short-version">
-      <h2 id="short-version">The short version.</h2>
-      <div class="rcase-copy">
-        <p>
-          Enterprise assistants have different scopes, escalation policies and
-          tolerances for risk. Treating every safety signal as an automatic
-          block collapses those differences into a single response.
-        </p>
-        <p>
-          The submitted work describes a configurable policy-decision layer
-          deployed in two financial-services assistants. It separates detection
-          from action, then calibrates one product’s policy against labeled
-          boundary cases. The policy determines what the product should do about
-          a detected concern.
-        </p>
-        <a class="rcase-link text-action" href="#explore"
-          >Explore the distinction <Arrow /></a
-        >
-      </div>
-    </section>
-
     <nav class="rcase-contents" aria-label="In this case study">
       <a href="#approach">The approach</a>
       <a href="#evidence">Method &amp; evidence</a>
@@ -75,13 +54,15 @@ const publication = archive.publications[0];
           Detection is a signal. Action is a product decision.
         </h2>
         <p>
-          Safety providers supply signals. The product owns the response, using
-          its scope, escalation policy and risk tolerance as decision context.
+          Enterprise assistants have different scopes, escalation policies and
+          tolerances for risk. Treating every safety signal as an automatic
+          block collapses those differences into a single response.
         </p>
       </div>
-      <div class="rcase-reading">
+      <div class="rcase-reading" id="short-version">
         <p>
-          In the reported approach, a separate policy layer evaluates safety
+          The submitted work describes a configurable policy-decision layer
+          deployed in two financial-services assistants. It evaluates safety
           signals against configurable severity thresholds and aggregates prior
           session violations. Those inputs map to four product-owned actions:
         </p>
@@ -98,8 +79,7 @@ const publication = archive.publications[0];
         <p>
           This separation makes the policy itself inspectable: the decision can
           be calibrated for a product rather than treated as an inseparable part
-          of the detector. The policy also treats session history as an explicit
-          input instead of judging each request in isolation.
+          of the detector.
         </p>
       </div>
     </section>
@@ -167,7 +147,8 @@ const publication = archive.publications[0];
           <strong>Scope matters.</strong> These are reported results for Product A’s
           boundary-case population, not general performance across products, users
           or all prompts. The table reports the results of policy tuning, not a benchmark
-          run on this website.
+          run on this website. Cross-validation within that population is not evidence
+          of generalization to every product, risk context or future distribution.
         </p>
         <p>
           The abstract also describes comparisons with zero-shot Llama Guard~3
@@ -187,34 +168,13 @@ const publication = archive.publications[0];
           how the illustrative decision responds.
         </p>
         <p>
-          This is a synthetic teaching model of the separation—not the research
-          method, a real safety detector or an employer’s policy.
+          This is a synthetic teaching model—not the paper’s model, a real
+          safety detector, a production implementation or an employer’s policy.
+          It does not reproduce the search, prompts, thresholds or evaluation;
+          its decisions are not research results.
         </p>
       </div>
       <ResearchExplorer id="policy-explorer" />
-    </section>
-
-    <section class="rcase-section" aria-labelledby="limits-title">
-      <div class="rcase-section-head">
-        <h2 id="limits-title">What this case does—and doesn’t—show.</h2>
-      </div>
-      <div class="rcase-reading">
-        <p>
-          The useful engineering idea is the separation of safety detection from
-          configurable product action. The numerical evidence is narrower:
-          selected policy tuning on Product A’s boundary cases. Cross-validation
-          within that population is not evidence of generalization to every
-          product, risk context or future distribution.
-        </p>
-        <p>
-          The explorer illustrates the idea with authored synthetic rules. It
-          does not reproduce the search, prompts, thresholds or evaluation, and
-          its decisions are not research results. This case is based on the
-          research abstract. The full paper is available as an arXiv preprint,
-          linked below. Implementation code is not linked here. The conference
-          work is a submission, not an accepted paper.
-        </p>
-      </div>
     </section>
 
     <section class="rcase-source" aria-labelledby="research-title">
@@ -232,6 +192,11 @@ const publication = archive.publications[0];
           " "
         }
         <a href={publication.source}>Research record</a>.
+      </p>
+      <p class="rcase-source-note" id="limits-title">
+        The full paper is available as an arXiv preprint. The conference work is
+        a submission, not an accepted paper. Implementation code is not linked
+        here.
       </p>
       <details class="rcase-abstract" id="abstract">
         <summary>Read the original abstract</summary>

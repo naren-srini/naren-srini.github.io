@@ -11,9 +11,10 @@ class NavigationPathTests(unittest.TestCase):
             context=browser.new_context(reduced_motion='reduce')
             page=context.new_page()
             try:
-                for path,selector in [('/work/','nav.section-nav'),('/credentials/','nav.section-nav'),('/story/','nav.story-contents')]:
+                for path,selector in [('/work/','nav.section-nav[aria-label="Work sections"]'),('/credentials/','nav.section-nav'),('/story/','nav.story-contents[aria-label="On this page"]')]:
                     with self.subTest(path=path):
                         page.goto(BASE+path,wait_until='networkidle')
+                        self.assertEqual(page.locator(selector).count(),1)
                         external_destinations=page.locator(selector).evaluate('''nav => [...nav.querySelectorAll('a[href]')].filter(a=>new URL(a.href).pathname!==location.pathname).map(a=>({label:a.textContent.trim(),href:a.getAttribute('href')}))''')
                         self.assertEqual(external_destinations,[], 'Local indexes must contain only same-page anchors; related pages belong in section navigation.')
             finally:

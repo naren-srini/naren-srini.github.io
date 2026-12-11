@@ -121,8 +121,10 @@ class DiscoveryPolicyTests(unittest.TestCase):
         self.assertNotRegex(
             response.headers.get("x-robots-tag", "").lower(), r"\b(noindex|none)\b"
         )
-        expect(self.page.locator("main h1")).to_have_text("I think about the whole product.")
-        expect(self.page.locator("article[data-product-contribution]")).to_have_count(3)
+        expect(self.page.locator("main h1")).to_have_text("About me")
+        expect(self.page.locator("article[data-product-contribution]")).to_have_count(0)
+        self.page.get_by_text('Product contribution links', exact=True).click()
+        expect(self.page.locator('.story-legacy-links a[href^="/work/products/"]')).to_have_count(3)
         expect(self.page.locator("main[data-pagefind-ignore]")).to_have_count(1)
         expect(self.page.locator("[data-pagefind-body]")).to_have_count(0)
 

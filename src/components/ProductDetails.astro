@@ -12,8 +12,15 @@ const sections = [
   ["Business context", product.details.businessContext],
   ["What I contributed", product.details.contribution],
   ["Delivery", product.details.delivery],
-  ["Broader role context", product.details.broaderRoleContext],
-  ["Scope of this overview", product.details.sourceBoundary],
+
+  // Keep the source record unchanged; the removed role block is now a link.
+  [
+    "Scope of this overview",
+    product.details.sourceBoundary.replace(
+      "The role responsibilities above are not product-specific claims. ",
+      ""
+    ),
+  ],
 ].filter(([, body]) => body);
 ---
 
@@ -43,6 +50,9 @@ const sections = [
     }
     <div class="product-detail-sources">
       <ul>
+        <li>
+          <a href="/experience/">Full role responsibilities and context</a>
+        </li>
         {
           product.details.sources.map(source => (
             <li>

@@ -35,7 +35,7 @@ class HiringContinuityTests(unittest.TestCase):
             expect(next_steps.get_by_role("link", name="Explore experience", exact=True)).to_have_attribute("href", "/experience/")
             self.assertGreater(next_steps.bounding_box()["y"], page.locator("#languages").bounding_box()["y"])
             page.goto(BASE + "/story/", wait_until="networkidle")
-            expect(page.locator('.story-back[href="/work/"]')).to_have_count(1)
+            expect(page.locator('main a[href="/about/"]')).not_to_have_count(0)
 
     def test_profile_fragment_reveals_the_native_record_without_javascript(self):
         for enabled in [True, False]:
@@ -73,8 +73,13 @@ class HiringContinuityTests(unittest.TestCase):
             page=context.new_page();page.goto(BASE+"/research/",wait_until="networkidle")
             summary=page.locator('[data-publication]').first.locator('.entry-intro').inner_text()
             self.assertIn(publication['summary'],summary)
-            self.assertIn("Product A's boundary-prompt population",summary)
-            self.assertIn("Product B provides complementary evidence",summary)
+            page.get_by_role('link', name='Explore the research case', exact=True).click()
+            scope=page.locator('#results-scope').inner_text()
+            self.assertIn('Product A',scope)
+            self.assertIn('boundary-case population',scope)
+            evidence=page.locator('#evidence').inner_text()
+            self.assertIn('Product B feedback',evidence)
+            self.assertIn('complementary evidence',evidence)
 
     def test_research_credits_collaboration_and_offers_a_role_conversation(self):
         publication = json.loads((ROOT / "src/data/portfolio-archive.json").read_text())["publications"][0]
