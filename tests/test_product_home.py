@@ -42,7 +42,8 @@ class ProductHomeTests(unittest.TestCase):
 
     def test_delivery_index_is_native_keyboard_navigation_with_complete_evidence(self):
         self.page.emulate_media(reduced_motion='reduce')
-        self.page.goto(BASE,wait_until='networkidle')
+        self.page.goto(BASE+'/about/',wait_until='networkidle')
+        self.page.locator('details.story-process > summary').click()
         expect(self.page.locator('[data-delivery-stage]')).to_have_count(7)
         link=self.page.get_by_role('navigation',name='Delivery stages').get_by_role('link',name='Handover',exact=True)
         link.focus()

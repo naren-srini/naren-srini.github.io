@@ -29,7 +29,8 @@ class MotionPolishTests(unittest.TestCase):
         try:
             page = context.new_page()
             page.add_init_script(PROBE)
-            page.goto(BASE + "/", wait_until="networkidle")
+            page.goto(BASE + "/about/", wait_until="networkidle")
+            page.locator('details.story-process > summary').click()
             page.locator('.footer-index a[href="/connect/"]').click()
             page.wait_for_url("**/connect/")
             page.wait_for_function("window.__transitionProbe.finished")
@@ -67,7 +68,8 @@ class MotionPolishTests(unittest.TestCase):
                 context = self.browser.new_context(reduced_motion=preference)
                 try:
                     page = context.new_page()
-                    page.goto(BASE + "/", wait_until="networkidle")
+                    page.goto(BASE + "/about/", wait_until="networkidle")
+                    page.locator('details.story-process > summary').click()
                     chapters = page.locator(".delivery-chapters")
                     before = chapters.inner_text()
                     page.locator("#delivery-design").evaluate("e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-140,behavior:'instant'})")
@@ -167,7 +169,8 @@ class MotionPolishTests(unittest.TestCase):
         context = self.browser.new_context(viewport={"width":390,"height":844}, reduced_motion="no-preference")
         try:
             page = context.new_page()
-            page.goto(BASE + "/", wait_until="networkidle")
+            page.goto(BASE + "/about/", wait_until="networkidle")
+            page.locator('details.story-process > summary').click()
             page.locator('[data-delivery-scroller]').evaluate("""s=>{
                 window.__followCalls=[];const original=s.scrollTo;
                 s.scrollTo=function(options){window.__followCalls.push(options);return original.call(this,options)};
@@ -192,7 +195,8 @@ class MotionPolishTests(unittest.TestCase):
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.add_init_script('Element.prototype.animate=undefined')
-            page.goto(BASE + "/", wait_until="networkidle")
+            page.goto(BASE + "/about/", wait_until="networkidle")
+            page.locator('details.story-process > summary').click()
             page.locator('#delivery-build').evaluate("e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-140,behavior:'instant'})")
             expect(page.locator('[data-delivery-link="build"]')).to_have_attribute('aria-current','step')
             expect(page.locator('[data-delivery-stage]')).to_have_count(7)

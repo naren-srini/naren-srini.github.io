@@ -61,7 +61,7 @@ class ReaderPreferenceTests(unittest.TestCase):
         # preference. Narrow-screen reflow is checked independently.
         cases = [
             ("/about/", ".prose p", 17),
-            ("/research/safety-signals/", ".rcase-brief p", 17),
+            ("/research/safety-signals/", "#approach .rcase-reading > p", 17),
             ("/research/safety-signals/", ".research-explorer .research-choices__options label", 15),
             # Approved composition raises contribution prose to 1rem; scaling stays strict.
             ("/", ".product-index p:not(.product-context)", 16),

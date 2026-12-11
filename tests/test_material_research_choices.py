@@ -22,7 +22,7 @@ class MaterialResearchChoicesTests(unittest.TestCase):
         for theme in ["light", "dark"]:
             with self.browser.new_context(viewport={"width": 390, "height": 844}, color_scheme=theme, reduced_motion="reduce") as context:
                 page = context.new_page()
-                for path, selector in [("/", "[data-research-feature]"), ("/research/safety-signals/", "[data-research-explorer]")]:
+                for path, selector in [("/research/safety-signals/", "[data-research-explorer]")]:
                     with self.subTest(theme=theme, path=path):
                         page.goto(BASE + path, wait_until="networkidle")
                         root = page.locator(selector)
@@ -45,8 +45,8 @@ class MaterialResearchChoicesTests(unittest.TestCase):
                         target.click()
                         expect(target.locator("input")).to_be_checked()
                         expect(group.locator("input:checked")).to_have_count(1)
-                        outputs = root.locator("[data-comparison-action]" if path == "/" else "[data-lab-action]")
-                        expect(outputs).to_have_count(2 if path == "/" else 1)
+                        outputs = root.locator('[data-lab-action]')
+                        expect(outputs).to_have_count(1)
                         for output in outputs.all():
                             expect(output).to_have_text("Block")
                         target.locator("input").focus()
@@ -60,7 +60,7 @@ class MaterialResearchChoicesTests(unittest.TestCase):
         failures = []
         with self.browser.new_context(reduced_motion="reduce") as context:
             page = context.new_page()
-            for path, selector in [("/", "[data-research-feature]"), ("/research/safety-signals/", "[data-research-explorer]")]:
+            for path, selector in [("/research/safety-signals/", "[data-research-explorer]")]:
                 page.goto(BASE + path, wait_until="networkidle")
                 group = page.locator(selector).get_by_role("group", name="Scenario", exact=True)
                 expect(group.locator("label")).to_have_count(4)
@@ -78,11 +78,11 @@ class MaterialResearchChoicesTests(unittest.TestCase):
     def test_selection_generates_a_tonal_transition_without_moving_targets(self):
         with self.browser.new_context(reduced_motion="no-preference") as context:
             page = context.new_page()
-            page.goto(BASE + "/", wait_until="networkidle")
-            group = page.locator("[data-research-feature]").get_by_role("group", name="Scenario", exact=True)
+            page.goto(BASE + "/research/safety-signals/", wait_until="networkidle")
+            group = page.locator("[data-research-explorer]").get_by_role("group", name="Scenario", exact=True)
             group.scroll_into_view_if_needed()
             sample = group.evaluate("""group=>{
-                const input=group.querySelector('input[value="routine"]'), label=input.parentElement;
+                const input=group.querySelector('input[value="boundary"]'), label=input.parentElement;
                 const r=label.getBoundingClientRect();getComputedStyle(label).backgroundColor;
                 input.click();getComputedStyle(label).backgroundColor;
                 const after=label.getBoundingClientRect();
@@ -97,7 +97,7 @@ class MaterialResearchChoicesTests(unittest.TestCase):
             self.assertEqual(sample["before"], sample["after"])
             page.emulate_media(reduced_motion="reduce")
             reduced = group.evaluate("""group=>{
-                const input=group.querySelector('input[value="boundary"]');input.click();
+                const input=group.querySelector('input[value="routine"]');input.click();
                 getComputedStyle(input.parentElement).backgroundColor;
                 return {checked:input.checked,transitions:input.parentElement.getAnimations().length};
             }""")
@@ -113,10 +113,10 @@ class MaterialResearchChoicesTests(unittest.TestCase):
         for theme in ["light", "dark"]:
             with self.browser.new_context(color_scheme=theme, reduced_motion="reduce") as context:
                 page = context.new_page()
-                for path, selector in [("/", "[data-research-feature]"), ("/research/safety-signals/", "[data-research-explorer]")]:
+                for path, selector in [("/research/safety-signals/", "[data-research-explorer]")]:
                     page.goto(BASE + path, wait_until="networkidle")
                     labels = page.locator(selector + " .research-choices label")
-                    expect(labels).to_have_count(4 if path == "/" else 6)
+                    expect(labels).to_have_count(6)
                     pairs = labels.evaluate_all("""nodes=>nodes.map(e=>{
                         const s=getComputedStyle(e), rail=getComputedStyle(e.parentElement);
                         return {text:e.textContent.trim(),ink:s.color,ground:s.backgroundColor==='rgba(0, 0, 0, 0)'?rail.backgroundColor:s.backgroundColor};
@@ -128,8 +128,8 @@ class MaterialResearchChoicesTests(unittest.TestCase):
     def test_forced_colors_retains_a_visible_selected_affordance(self):
         with self.browser.new_context(forced_colors="active", reduced_motion="reduce", viewport={"width": 390, "height": 844}) as context:
             page = context.new_page()
-            page.goto(BASE + "/", wait_until="networkidle")
-            group = page.locator("[data-research-feature]").get_by_role("group", name="Scenario", exact=True)
+            page.goto(BASE + "/research/safety-signals/", wait_until="networkidle")
+            group = page.locator("[data-research-explorer]").get_by_role("group", name="Scenario", exact=True)
             expect(group.get_by_role("radio")).to_have_count(4)
             selected = group.locator("input:checked")
             expect(selected).to_have_count(1)

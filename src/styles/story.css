@@ -17,6 +17,9 @@
     font-size: 1rem;
     color: var(--muted);
   }
+  .story-bio {
+    margin-top: 28px;
+  }
   .story-lead {
     max-width: 66ch;
     margin-top: 28px;
@@ -60,6 +63,28 @@
   }
   .story-prose p + p {
     margin-top: 22px;
+  }
+  .story-process {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .story-process > summary {
+    min-height: 44px;
+    padding-block: 12px;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .story-process > summary:hover {
+    text-decoration: underline;
+  }
+  .story-process > summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .story-process > .delivery-journey {
+    margin-block: 24px 0;
   }
   .story-products {
     padding-block: 48px 56px;

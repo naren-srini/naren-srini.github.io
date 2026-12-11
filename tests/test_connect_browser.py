@@ -55,7 +55,7 @@ class RevisionBrowserTests(unittest.TestCase):
         self.assertIn("/connect/", sitemap)
         indexed = self.page.evaluate("""async () => {
           const pagefind = await import('/pagefind/pagefind.js');
-          const result = await pagefind.search('Profile link coming soon');
+          const result = await pagefind.search('LinkedIn GitHub');
           return await Promise.all(result.results.map(async match => (await match.data()).url));
         }""")
         self.assertIn("/connect/", indexed)
@@ -68,10 +68,10 @@ class RevisionBrowserTests(unittest.TestCase):
             link = main.get_by_role("link", name=f"{platform} profile of Naren Srini", exact=True)
             expect(link).to_have_attribute("href", url)
             expect(link.locator("svg")).to_have_count(2)
+        expect(main.locator('.contact-channel')).to_have_count(2)
         for platform in ["Google Scholar", "Stack Overflow"]:
-            slot = main.locator(".contact-channel").filter(has_text=platform)
-            expect(slot).to_contain_text("Profile link coming soon")
-            expect(slot.locator("a,button,[tabindex]")).to_have_count(0)
+            expect(main.locator(".contact-channel").filter(has_text=platform)).to_have_count(0)
+        expect(main.get_by_text('Profile link coming soon')).to_have_count(0)
         expect(main.get_by_role("link", name="Connect", exact=True)).to_have_count(0)
         CAPTURE.mkdir(parents=True, exist_ok=True)
         for width in [390, 1440]:
@@ -100,7 +100,8 @@ class RevisionBrowserTests(unittest.TestCase):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width":width,"height":960})
                 self.page.goto(BASE + "/", wait_until="load")
-                self.assertEqual(self.page.locator(".product-bio > p").all_text_contents(), expected)
+                expect(self.page.locator('.product-bio')).to_have_count(0)
+                self.assertNotIn(expected[0], self.page.locator('main').text_content())
                 actions = self.page.locator(".intro-actions")
                 expect(actions.locator("a.button.primary[href='/work/']")).to_be_visible()
                 for label, href in [("About me", "/about/"),("Connect", "/connect/")]:
@@ -113,6 +114,9 @@ class RevisionBrowserTests(unittest.TestCase):
                 self.assertEqual(actions.locator("a.button.primary").count(), 1)
                 self.assertNotEqual(actions.locator("a.button.primary").evaluate("e => getComputedStyle(e).backgroundColor"), about.evaluate("e => getComputedStyle(e).backgroundColor"))
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth-innerWidth"), 1)
+                about.click()
+                expect(self.page).to_have_url(BASE + '/about/')
+                self.assertEqual(self.page.locator('[data-approved-bio] > p').all_text_contents(), expected)
 
     def test_experience_13_records_and_qualifications_remain(self):
         self.page.goto(BASE + "/experience/")

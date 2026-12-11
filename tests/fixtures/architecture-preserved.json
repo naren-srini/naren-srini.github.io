@@ -1,0 +1,10 @@
+{
+  "baseline": "e02b61a71033b1092cb8752eb056509882cc8461",
+  "sha256": {
+    "src/data/profile.json": "1bff6e04f9ed5743ac01cb5c088400a2658c164cd820e04e82acfe178bf52673",
+    "src/data/experience.json": "dff7da2640cc07ad7ad476afadd2c9dc587c74738ff0b56632f876daf7b1442d",
+    "src/data/portfolio-archive.json": "8c0bd3d0ff0989deb84c4048ba78519ff03505b590a7e5be8c9952a55344f761",
+    "src/data/product-practice.ts": "5029af2843d093cb3c8ad0629725b2f959bfd6ff96e86c0a1ce45d624bd68aa0",
+    "src/lib/research-policy.mjs": "75348037028dcca06353bd1f8702b4e337fcfd792e5bb28d5a5c8514e78552b7"
+  }
+}

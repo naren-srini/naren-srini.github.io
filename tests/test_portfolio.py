@@ -42,7 +42,8 @@ class PortfolioTests(unittest.TestCase):
     def test_mobile_lifecycle_labels_keep_a_readable_rendered_size(self):
         for width in [320, 390]:
             self.page.set_viewport_size({'width': width, 'height': 844})
-            self.page.goto(BASE, wait_until='networkidle')
+            self.page.goto(BASE + '/about/', wait_until='networkidle')
+            self.page.locator('details.story-process > summary').click()
             controls = self.page.locator('[data-delivery-link]')
             expect(controls).to_have_count(7)
             sizes = controls.evaluate_all("items => items.map(el => parseFloat(getComputedStyle(el).fontSize))")
@@ -109,7 +110,7 @@ class PortfolioTests(unittest.TestCase):
     def test_about_has_current_context_and_real_contact_links(self):
         response = self.page.goto(BASE + '/about/', wait_until='networkidle')
         self.assertEqual(response.status, 200)
-        expect(self.page.get_by_role('heading', name='I think about the whole product.', exact=True)).to_be_visible()
+        expect(self.page.get_by_role('heading', name='About me', exact=True)).to_be_visible()
         expect(self.page.get_by_role('navigation', name='Profile next steps').get_by_role('link', name='Discuss a role', exact=True)).to_have_attribute('href', '/connect/')
         self.page.locator('details.profile-record > summary').click()
         expect(self.page.get_by_role('link', name='LinkedIn', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/')
@@ -123,11 +124,16 @@ class PortfolioTests(unittest.TestCase):
                 expect(self.page.get_by_role('heading', name=title, exact=True).first).to_be_visible()
                 expect(self.page.get_by_role('link', name='Professional experience', exact=True)).to_have_attribute('href', 'https://www.linkedin.com/in/snarayanan-dev/details/experience/')
                 expected = {'agentic-systems': '20%', 'evaluation-observability': '30%', 'research-to-production': '$2 million'}
-                self.assertIn(expected[slug], self.page.locator('main').inner_text())
+                expect(self.page.locator('main a[href^="/experience/#"]')).not_to_have_count(0)
+                self.assertNotIn(expected[slug], self.page.locator('main').inner_text())
+                self.page.goto(BASE + '/experience/', wait_until='networkidle')
+                role = 'avo-data-scientist' if slug == 'research-to-production' else 'manulife-ai-engineer'
+                self.assertIn(expected[slug], self.page.locator('#' + role).inner_text())
         self.assertEqual(self.errors, [])
 
     def test_delivery_native_jump_is_keyboard_operable(self):
-        self.page.goto(BASE, wait_until='networkidle')
+        self.page.goto(BASE + '/about/', wait_until='networkidle')
+        self.page.locator('details.story-process > summary').click()
         control = self.page.get_by_role('navigation', name='Delivery stages').get_by_role('link', name='Validate', exact=True)
         expect(control).to_be_visible()
         control.focus()

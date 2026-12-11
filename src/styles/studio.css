@@ -43,6 +43,7 @@
   }
   .product-intro-copy {
     max-width: 67ch;
+    margin-top: 20px;
     font-size: 1.0625rem;
     line-height: 1.8;
     margin-bottom: 36px;
@@ -288,6 +289,26 @@
   }
   .research-evidence .source-note {
     font-size: 0.8125rem;
+  }
+  .research-teaser .research-evidence .text-action {
+    display: flex;
+    width: fit-content;
+    margin-top: 14px;
+  }
+  .legacy-delivery-links {
+    margin-top: 24px;
+  }
+  .legacy-delivery-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 16px;
+    list-style: none;
+  }
+  .legacy-delivery-links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
   }
   .personal-bridge {
     display: grid;

@@ -1,15 +1,16 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 import Arrow from "../components/Arrow.astro";
-import DeliveryJourney from "../components/DeliveryJourney.astro";
 import ProductPreviews from "../components/ProductPreviews.astro";
-import ResearchFeature from "../components/ResearchFeature.astro";
+import { lifecycle } from "../data/product-practice";
+import archive from "../data/portfolio-archive.json";
 import "../styles/studio.css";
+const publication = archive.publications[0];
 ---
 
 <PortfolioLayout
   title="Naren Srini — Research, design & AI product engineering"
-  description="Senior AI Research Engineer connecting business needs with exploratory research, product design, engineering, evaluation, production and a maintainable handover."
+  description="Senior AI Research Engineer connecting AI research, product design and engineering. Explore selected products, research and the systems perspective behind my work."
 >
   <section class="product-intro" aria-labelledby="intro-name" data-home-intro>
     <div class="identity-line">
@@ -20,26 +21,13 @@ import "../styles/studio.css";
     <p class="product-thesis">
       I research, design and <span>build AI products.</span>
     </p>
-    <div class="product-bio">
-      <p>
-        Operating at the intersection of advanced research and enterprise
-        strategy, I turn complex business challenges into scalable AI systems.
-      </p>
-      <p>
-        Inside Manulife’s Applied AI Research team, I translate sophisticated AI
-        capabilities into high-impact production realities. I co-author
-        peer-reviewed research with PhD teams, design robust technical
-        architectures, and personally lead zero-to-one deployments for
-        enterprise partners.
-      </p>
-      <p>
-        By applying rigorous product thinking at every stage, I engineer for
-        trust, effectively navigate non-deterministic environments, and drive
-        measurable value far beyond the initial launch.
-      </p>
-    </div>
+    <p class="product-intro-copy">
+      I connect research, product design and engineering—from the business
+      question to production and handover.
+    </p>
     <p class="role-line">
-      Senior AI Research Engineer · Greater Toronto Area, Canada
+      Senior AI Research Engineer · Manulife Applied AI Research · Greater
+      Toronto Area, Canada
     </p>
     <div class="intro-actions">
       <a class="button primary" href="/work/">View my work <Arrow /></a>
@@ -56,14 +44,11 @@ import "../styles/studio.css";
     aria-labelledby="work-heading"
   >
     <div class="section-heading" data-motion-reveal>
-      <h2 id="work-heading">Selected work</h2><p>
+      <h2 id="work-heading">Selected work</h2>
+      <p>
         Three contributions across Manulife’s insurance and marketing teams.
       </p>
     </div>
-    <a class="research-feature-jump" href="#research-feature">
-      <span>One signal. Two product decisions.</span>
-      <span>Try the research comparison <Arrow /></span>
-    </a>
     <ProductPreviews idPrefix="home" />
     <p class="source-note">
       These are team contributions. Internal implementation details and
@@ -71,30 +56,86 @@ import "../styles/studio.css";
     </p>
   </section>
 
-  <ResearchFeature />
-
-  <DeliveryJourney />
-
-  <section class="personal-bridge" data-motion-reveal>
+  <section
+    class="research-letter research-teaser"
+    id="research-feature"
+    aria-labelledby="research-title"
+    data-motion-reveal
+  >
     <div>
-      <h2>I didn’t start with Generative AI.</h2><p>
-        My path runs through electrical and computer engineering, IoT, digital
-        products, smart infrastructure and industrial analytics. Working with
-        systems that process real-world data shaped how I build AI today.
-      </p><p>
-        At AI4Good Lab, I’ve also helped emerging practitioners choose models,
-        debug Python and PyTorch, and scope realistic AI-for-good projects.
-      </p><a class="text-action" href="/about/"
-        >Follow the engineering journey <Arrow /></a
+      <h2 id="research-title">Featured research</h2>
+      <p>
+        A safety signal does not determine the same response for every product.
+        My Responsible AI research with collaborators examines the policy layer
+        between detection and action.
+      </p>
+      <a class="button primary" href="/research/safety-signals/"
+        >Explore the research <Arrow /></a
       >
-    </div><figure>
+    </div>
+    <div class="research-evidence">
+      <h3>{publication.title}</h3>
+      <p class="research-status">
+        {publication.venue} · <strong>{publication.status}</strong>
+      </p>
+      <p class="source-note">
+        A co-authored preprint and conference submission, not an accepted paper.
+        Read the method, reported evidence and limitations on the research page.
+      </p>
+      {
+        publication.url && (
+          <a class="text-action" href={publication.url}>
+            Read preprint on arXiv <Arrow />
+          </a>
+        )
+      }
+      <a class="text-action" href="/research/">All publications <Arrow /></a>
+    </div>
+  </section>
+
+  <section
+    class="personal-bridge"
+    id="how-i-work"
+    aria-labelledby="perspective-title"
+    data-motion-reveal
+  >
+    <div>
+      <h2 id="perspective-title">What shaped my approach</h2>
+      <p>
+        My path through electrical and computer engineering, IoT and industrial
+        analytics shapes how I build AI today.
+      </p>
+      <a class="text-action" href="/about/#practice"
+        >Explore my approach <Arrow /></a
+      >
+      <details class="entry-details legacy-delivery-links">
+        <summary>Explore delivery stages</summary>
+        <p>The full delivery journey is now part of About.</p>
+        <ul>
+          {
+            lifecycle.map(step => (
+              <li>
+                <a
+                  id={`delivery-${step.id}`}
+                  href={`/about/#delivery-${step.id}`}
+                >
+                  {step.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </div>
+    <figure>
       <blockquote>
         “Naren demonstrated exceptional proficiency in Python development,
         analytics, large language models (LLMs), and database management.”
-      </blockquote><figcaption>
-        <strong>Remi Ojo Jr., MBA, MMAI</strong><span
-          >Collaborator at AVO · June 2024</span
-        ><a href="/community/#remi-ojo-jr-mba-mmai"
+      </blockquote>
+      <figcaption>
+        <strong>Remi Ojo Jr., MBA, MMAI</strong>
+        <span>Collaborator at AVO · June 2024</span>
+        <a href="/community/#remi-ojo-jr-mba-mmai"
           >Read the full recommendation</a
         >
       </figcaption>
@@ -105,15 +146,13 @@ import "../styles/studio.css";
     <div>
       <p>
         Have a role that connects research, product thinking and production
-        engineering? Connect with me to discuss the team, the problem and what I
-        could help build.
+        engineering? Let’s discuss the team, the problem and what I could help
+        build.
       </p>
-    </div><div class="contact-actions">
-      <a
-        class="button primary"
-        href="https://www.linkedin.com/in/snarayanan-dev/"
-        >Discuss a role <Arrow /></a
-      ><a class="text-action" href="https://github.com/naren-srini"
+    </div>
+    <div class="contact-actions">
+      <a class="button primary" href="/connect/">Discuss a role <Arrow /></a>
+      <a class="text-action" href="https://github.com/naren-srini"
         >Explore my GitHub <Arrow /></a
       >
     </div>

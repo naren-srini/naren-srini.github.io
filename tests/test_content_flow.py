@@ -28,7 +28,7 @@ class ContentFlowTests(unittest.TestCase):
             context = browser.new_context(reduced_motion="reduce")
             page = context.new_page()
             try:
-                for path, selector in [("/work/", "main"), ("/", 'main a[href="/work/evaluation-observability/"]')]:
+                for path, selector in [("/work/", "main"), ("/", 'main a[href="/work/"]')]:
                     with self.subTest(path=path):
                         response = page.goto(BASE + path, wait_until="networkidle")
                         self.assertEqual(response.status, 200)

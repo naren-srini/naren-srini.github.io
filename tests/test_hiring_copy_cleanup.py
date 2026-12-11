@@ -49,8 +49,9 @@ class HiringCopyCleanupTests(unittest.TestCase):
             with self.subTest(javascript=enabled), self.browser.new_context(java_script_enabled=enabled, reduced_motion="reduce") as context:
                 page = context.new_page()
                 page.goto(BASE + "/", wait_until="networkidle")
-                expect(page.locator(".product-bio > p")).to_have_text(APPROVED_BIO_PARAGRAPHS)
+                expect(page.locator(".product-bio")).to_have_count(0)
                 page.get_by_role("link", name="About me", exact=True).click()
+                expect(page.locator('[data-approved-bio] > p')).to_have_text(APPROVED_BIO_PARAGRAPHS)
                 record = page.locator("details.profile-record")
                 expect(record.locator("summary")).to_have_text("Full professional profile")
                 self.assertFalse(record.evaluate("node => node.open"))
@@ -65,7 +66,8 @@ class HiringCopyCleanupTests(unittest.TestCase):
                     text = norm(education.nth(index).text_content())
                     for value in [item["institution"], item["degree"], item["dates"], item["grade"], item["description"], *item["activities"]]:
                         self.assertIn(norm(value), text)
-                expect(page.locator(".story-action[href='/research/safety-signals/']")).to_have_count(1)
+                expect(page.locator(".story-action[href='/work/']")).to_have_count(1)
+                expect(page.locator("article[data-product-contribution]")).to_have_count(0)
                 page.get_by_role("navigation", name="Main navigation", exact=True).get_by_role("link", name="Work", exact=True).click()
                 expect(page.locator("main h1")).to_have_text("Work")
                 expect(page.locator("[data-product-preview]")).to_have_count(3)

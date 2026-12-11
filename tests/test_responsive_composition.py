@@ -89,8 +89,16 @@ class ResponsiveCompositionTests(unittest.TestCase):
                     self.page.goto(BASE + "/", wait_until="load")
                     self.page.evaluate("document.fonts.ready")
                     self.assertEqual(self.page.locator("html").evaluate("e=>parseFloat(getComputedStyle(e).fontSize)"), font)
-                    actions = self.page.locator("[data-comparison-action]")
-                    expect(actions).to_have_count(2)
+                    expect(self.page.locator('[data-research-feature], [data-comparison-action]')).to_have_count(0)
+                    expect(self.page.locator('#research-feature a[href="/research/safety-signals/"]')).to_have_count(1)
+                    self.assertFalse(self.page.evaluate('document.documentElement.scrollWidth>innerWidth'))
+                    self.page.goto(BASE + '/research/safety-signals/',wait_until='networkidle')
+                    expect(self.page.locator('[data-research-explorer]')).to_have_attribute('data-initialized','true')
+                    self.page.locator('input[name="scenario"][value="boundary"]').check()
+                    self.page.locator('input[name="context"][value="high-stakes"]').check()
+                    actions = self.page.locator('[data-lab-action]')
+                    expect(actions).to_have_count(1)
+                    expect(actions).to_have_text('Safety Escalation')
                     metrics = actions.evaluate_all("""nodes=>nodes.map(e=>{
                         const r=e.getBoundingClientRect(), broken=[];
                         const walker=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
@@ -100,14 +108,18 @@ class ResponsiveCompositionTests(unittest.TestCase):
                                 if(range.getClientRects().length>1)broken.push(match[0]);
                             }
                         }
-                        return {text:e.textContent,left:r.left,right:r.right,broken};
+                        const textRange=document.createRange();textRange.selectNodeContents(e);
+                        return {text:e.textContent,left:r.left,right:r.right,textRight:textRange.getBoundingClientRect().right,broken};
                     })""")
                     self.assertFalse(any(m["broken"] for m in metrics), str(metrics))
+                    self.assertFalse(any(m['textRight'] > m['right'] + 1 for m in metrics), str(metrics))
                     if width <= 390:
-                        self.assertAlmostEqual(metrics[0]["left"], metrics[1]["left"], delta=1)
-                        self.assertFalse(self.page.locator(".research-feature__routes").is_visible())
+                        self.assertAlmostEqual(metrics[0]['left'],self.page.locator('[data-lab-reason]').bounding_box()['x'],delta=1)
+                    self.assertGreaterEqual(metrics[0]['left'],0)
+                    self.assertLessEqual(metrics[0]['right'],width)
+                    self.assertFalse(self.page.evaluate('document.documentElement.scrollWidth>innerWidth'))
 
-    def test_research_jump_arrow_keeps_size_and_first_line_alignment(self):
+    def test_research_teaser_arrow_keeps_size_and_label_alignment(self):
         session = self.context.new_cdp_session(self.page)
         session.send("Page.enable")
         for font in [16, 24, 32]:
@@ -117,12 +129,12 @@ class ResponsiveCompositionTests(unittest.TestCase):
                     self.page.set_viewport_size({"width": width, "height": 1000})
                     self.page.goto(BASE + "/", wait_until="load")
                     self.page.evaluate("document.fonts.ready")
-                    metrics = self.page.locator(".research-feature-jump > span:last-child").evaluate("""e=>{
+                    metrics = self.page.locator('#research-feature a[href="/research/"]').evaluate("""e=>{
                         const icon=e.querySelector('svg').getBoundingClientRect();
                         const node=Array.from(e.childNodes).find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
                         const range=document.createRange();range.selectNodeContents(node);
-                        const first=Array.from(range.getClientRects()).find(r=>r.width>0&&r.height>0);
-                        return {width:icon.width,height:icon.height,iconCenter:icon.y+icon.height/2,textCenter:first.y+first.height/2};
+                        const label=range.getBoundingClientRect();
+                        return {width:icon.width,height:icon.height,iconCenter:icon.y+icon.height/2,textCenter:label.y+label.height/2};
                     }""")
                     self.assertAlmostEqual(metrics["width"], 20, delta=.25, msg=str(metrics))
                     self.assertAlmostEqual(metrics["height"], 20, delta=.25, msg=str(metrics))

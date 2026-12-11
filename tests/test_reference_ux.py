@@ -188,10 +188,10 @@ class ReferenceUXTests(unittest.TestCase):
         try:
             page = context.new_page()
             page.goto(BASE + "/", wait_until="networkidle")
-            target = page.locator("main [data-research-feature]")
+            target = page.locator("main #research-feature")
             self.assertEqual(target.count(), 1)
             self.assertGreater(target.bounding_box()["y"], 1000, "The test needs initially below-fold evidence")
-            page.evaluate(EVIDENCE_PROBE, {"selector": "[data-research-feature]"})
+            page.evaluate(EVIDENCE_PROBE, {"selector": "#research-feature"})
             page.mouse.move(700, 700)
             page.mouse.wheel(0, target.bounding_box()["y"] - 180)
             page.wait_for_function("window.__referenceEvidence.done", timeout=6000)
@@ -241,7 +241,7 @@ class ReferenceUXTests(unittest.TestCase):
             page.evaluate("scrollTo({top:0,behavior:'instant'})")
             page.wait_for_function("""() => {
               const last=window.__referenceEvidence.samples.at(-1);
-              return document.querySelector('[data-research-feature]').getBoundingClientRect().top>innerHeight
+              return document.querySelector('#research-feature').getBoundingClientRect().top>innerHeight
                 && last.intersection.height===0;
             }""")
             page.evaluate("""() => {
@@ -297,11 +297,18 @@ class ReferenceUXTests(unittest.TestCase):
             page.goto(BASE + "/", wait_until="networkidle")
             work = page.locator("main #selected-work")
             self.assertEqual(work.count(), 1)
-            self.assertEqual(page.locator("main [data-delivery-journey]").count(), 1)
+            self.assertEqual(page.locator('main [data-delivery-journey]').count(), 0)
+            self.assertEqual(page.locator('#research-feature').count(),1)
+            self.assertEqual(page.locator('#how-i-work').count(),1)
             self.assertTrue(
-                work.evaluate("e => Boolean(e.compareDocumentPosition(document.querySelector('[data-delivery-journey]')) & Node.DOCUMENT_POSITION_FOLLOWING)"),
-                "Selected evidence must lead into the full delivery explanation, not follow it",
+                work.evaluate("e => Boolean(e.compareDocumentPosition(document.querySelector('#research-feature')) & Node.DOCUMENT_POSITION_FOLLOWING)"),
+                'Selected work must precede the static research teaser',
             )
+            self.assertTrue(page.locator('#research-feature').evaluate("e => Boolean(e.compareDocumentPosition(document.querySelector('#how-i-work')) & Node.DOCUMENT_POSITION_FOLLOWING)"))
+            self.assertEqual(page.locator('[data-research-explorer], [data-research-feature]').count(),0)
+            page.locator('a[href="/about/#practice"]').click()
+            self.assertEqual(page.url,BASE + '/about/#practice')
+            page.locator('details.story-process > summary').click()
             self.assertEqual(page.locator("[data-delivery-stage]").count(), 7)
         finally:
             context.close()

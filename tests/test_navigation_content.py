@@ -31,9 +31,9 @@ class NavigationContentTests(unittest.TestCase):
 
     def test_about_unifies_story_and_original_profile_without_data_loss(self):
         self.page.goto(BASE+'/about/',wait_until='networkidle')
-        expect(self.page.locator('main h1')).to_have_text('I think about the whole product.')
+        expect(self.page.locator('main h1')).to_have_text('About me')
         text=self.page.locator('main').text_content()
-        for fragment in ['The customer comes before the model.','I didn’t begin my career in Generative AI.','Master of Engineering','Small Language Models','Kannada']:
+        for fragment in ['From systems engineering to AI','Master of Engineering','Small Language Models','Kannada']:
             self.assertIn(fragment,text)
         expect(self.page.locator('[data-education]')).to_have_count(2)
         expect(self.page.locator('[data-language]')).to_have_count(7)

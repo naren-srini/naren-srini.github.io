@@ -6,7 +6,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 from module_failure import AllModuleFailure
 
-BASE = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4326").rstrip("/")
+HOME = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4326").rstrip("/")
+BASE = HOME + '/about'
 SOURCE = (Path(__file__).parents[1] / "src/data/product-practice.ts").read_text().split("export const lifecycle = [", 1)[1]
 STAGES = [dict(re.findall(r'(id|title|heading|description|output):\s*"([^"]+)"', record)) for record in SOURCE.split("  {")[1:]]
 
@@ -32,6 +33,11 @@ class DeliveryJourneyTests(unittest.TestCase):
     def tearDown(self):
         self.context.close()
 
+    def open_journey(self, page):
+        page.goto(BASE + '/', wait_until='networkidle')
+        page.locator('details.story-process > summary').click()
+        expect(page.locator('details.story-process')).to_have_attribute('open', '')
+
     def assert_complete_reading(self, page):
         chapters = page.locator("[data-delivery-stage]")
         expect(chapters).to_have_count(7)
@@ -43,21 +49,24 @@ class DeliveryJourneyTests(unittest.TestCase):
             self.assertTrue(chapter.evaluate("e=>e.checkVisibility()"))
         expect(page.locator("[data-delivery-journey] [aria-live]")).to_have_count(0)
 
-    def test_home_places_complete_continuous_delivery_after_selected_work(self):
-        self.page.goto(BASE, wait_until="networkidle")
+    def test_about_owns_complete_delivery_and_home_links_to_it(self):
+        self.page.goto(HOME, wait_until='networkidle')
+        expect(self.page.locator('[data-delivery-journey]')).to_have_count(0)
+        expect(self.page.locator('a[href="/about/#practice"]')).to_have_count(1)
+        self.page.locator('details.legacy-delivery-links > summary').click()
+        expect(self.page.locator('a[href^="/about/#delivery-"]')).to_have_count(7)
+        self.open_journey(self.page)
         expect(self.page.get_by_role("heading", name="How I deliver AI products.", exact=True)).to_be_visible()
-        order = self.page.locator("main > section").evaluate_all("items=>items.map(e=>e.className)")
-        self.assertEqual(order, ["product-intro", "product-work", "research-feature", "delivery-journey", "personal-bridge", "contact-section"])
-        expect(self.page.locator(".practice-section")).to_have_count(0)
+        expect(self.page.locator('#practice details.story-process [data-delivery-stage]')).to_have_count(7)
         expect(self.page.locator("[data-delivery-journey]").get_by_role("link", name="Explore evaluation work", exact=True)).to_have_attribute("href", "/work/evaluation-observability/")
         self.assert_complete_reading(self.page)
         self.assertEqual(self.errors, [])
 
     def test_scroll_progresses_and_reverses_without_taking_over_reading(self):
-        self.page.goto(BASE, wait_until="networkidle")
+        self.open_journey(self.page)
         root = self.page.locator("[data-delivery-journey]")
         expect(root).to_have_attribute("data-delivery-ready", "true")
-        self.page.get_by_role("link", name="View my work", exact=True).evaluate("e=>e.focus({preventScroll:true})")
+        self.page.get_by_role("link", name="Earlier engineering projects", exact=True).evaluate("e=>e.focus({preventScroll:true})")
         history = self.page.evaluate("history.length")
         for stage in STAGES + list(reversed(STAGES[:-1])):
             y = self.page.locator("#delivery-" + stage["id"]).evaluate("""e=>{
@@ -73,14 +82,14 @@ class DeliveryJourneyTests(unittest.TestCase):
             self.assertAlmostEqual(self.page.evaluate("scrollY"), y, delta=1)
             self.assertEqual(self.page.evaluate("location.hash"), "")
             self.assertEqual(self.page.evaluate("history.length"), history)
-            self.assertEqual(self.page.evaluate("document.activeElement.textContent.trim()"), "View my work")
+            self.assertEqual(self.page.evaluate("document.activeElement.textContent.trim()"), "Earlier engineering projects")
         self.assertEqual(self.errors, [])
 
     def test_mobile_guide_follows_only_its_own_scroller_in_both_motion_modes(self):
         for motion in ["no-preference", "reduce"]:
             self.page.emulate_media(reduced_motion=motion)
             self.page.set_viewport_size({"width": 390, "height": 844})
-            self.page.goto(BASE, wait_until="networkidle")
+            self.open_journey(self.page)
             root = self.page.locator("[data-delivery-journey]")
             for stage in ["handover", "discover"]:
                 y = self.page.locator("#delivery-" + stage).evaluate("""e=>{
@@ -104,7 +113,7 @@ class DeliveryJourneyTests(unittest.TestCase):
     def test_native_anchor_keyboard_and_history_keep_targets_clear(self):
         for width in [390, 1440]:
             self.page.set_viewport_size({"width": width, "height": 1000})
-            self.page.goto(BASE, wait_until="networkidle")
+            self.open_journey(self.page)
             link = self.page.get_by_role("navigation", name="Delivery stages").get_by_role("link", name="Validate", exact=True)
             link.focus()
             self.page.keyboard.press("Enter")
@@ -137,6 +146,7 @@ class DeliveryJourneyTests(unittest.TestCase):
                     failure = AllModuleFailure(page, BASE + "/") if mode == "all-module-failure" else None
                     response = page.goto(BASE + "/", wait_until="networkidle")
                     self.assertEqual(response.status, 200)
+                    page.locator('details.story-process > summary').click()
                     expect(page.locator("[data-delivery-ready]")).to_have_count(0)
                     if failure:
                         failure.assert_applied(self)
@@ -167,14 +177,14 @@ class DeliveryJourneyTests(unittest.TestCase):
 
     def test_scroll_state_does_not_depend_on_observers_or_animation_apis(self):
         self.page.add_init_script("window.IntersectionObserver=undefined;window.ResizeObserver=undefined;Element.prototype.animate=undefined;")
-        self.page.goto(BASE, wait_until="networkidle")
+        self.open_journey(self.page)
         self.page.locator("#delivery-ship").evaluate("e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-140,behavior:'instant'})")
         expect(self.page.locator("[data-delivery-journey]")).to_have_attribute("data-current-stage", "ship")
         self.assert_complete_reading(self.page)
         self.assertEqual(self.errors, [])
 
     def test_real_wheel_input_moves_and_reverses_without_cancellation(self):
-        self.page.goto(BASE, wait_until="networkidle")
+        self.open_journey(self.page)
         self.page.locator("#delivery-discover").evaluate("e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-140,behavior:'instant'})")
         self.page.evaluate("window.__wheelCancelled=[];addEventListener('wheel',e=>queueMicrotask(()=>window.__wheelCancelled.push(e.defaultPrevented)),{passive:true})")
         start = self.page.evaluate("scrollY")
@@ -198,7 +208,7 @@ class DeliveryJourneyTests(unittest.TestCase):
                             session = context.new_cdp_session(page)
                             session.send("Page.enable")
                             session.send("Page.setFontSizes", {"fontSizes": {"standard": font_size, "fixed": font_size}})
-                            page.goto(BASE, wait_until="networkidle")
+                            self.open_journey(page)
                             self.assertEqual(page.locator("html").evaluate("e=>parseFloat(getComputedStyle(e).fontSize)"), font_size)
                             self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth-innerWidth"), 1)
                             page.locator("#delivery-validate").evaluate("e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-100,behavior:'instant'})")
@@ -221,7 +231,7 @@ class DeliveryJourneyTests(unittest.TestCase):
             session = self.context.new_cdp_session(self.page)
             session.send("Page.enable")
             session.send("Page.setFontSizes", {"fontSizes": {"standard": 32, "fixed": 32}})
-            self.page.goto(BASE, wait_until="networkidle")
+            self.open_journey(self.page)
             self.page.locator('[data-delivery-link="validate"]').focus()
             self.page.keyboard.press("Enter")
             self.page.wait_for_url("**/#delivery-validate")

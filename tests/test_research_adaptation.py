@@ -105,9 +105,14 @@ class ResearchAdaptationTests(unittest.TestCase):
                     page.goto(BASE+path, wait_until='networkidle')
                     section = page.locator(selector)
                     self.assertRegex(section.inner_text(), r'(?i)\brole\b')
-                    expect(section.get_by_role('link', name='Discuss a role' if path=='/' else 'LinkedIn profile of Naren Srini', exact=True)).to_have_attribute('href','https://www.linkedin.com/in/snarayanan-dev/')
+                    action = section.get_by_role('link', name='Discuss a role' if path=='/' else 'LinkedIn profile of Naren Srini', exact=True)
+                    expect(action).to_have_attribute('href','/connect/' if path=='/' else 'https://www.linkedin.com/in/snarayanan-dev/')
                     self.assertNotIn('Available now', section.inner_text())
                     self.assertEqual(section.locator('form').count(),0)
+                    if path=='/':
+                        action.click()
+                        expect(page).to_have_url(BASE + '/connect/')
+                        expect(page.locator('.contact-page').get_by_role('link',name='LinkedIn profile of Naren Srini',exact=True)).to_have_attribute('href','https://www.linkedin.com/in/snarayanan-dev/')
         finally:
             context.close()
 

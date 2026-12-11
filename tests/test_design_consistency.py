@@ -60,7 +60,7 @@ class DesignConsistencyTests(unittest.TestCase):
             ("/", ".intro-actions .text-action", 2),
             ("/", ".project-folio .product-read", 3),
             ("/story/", ".story-action", 2),
-            ("/research/safety-signals/", ".rcase-link", 3),
+            ("/research/safety-signals/", ".rcase-link", 2),
             *[("/work/products/" + slug + "/", ".product-detail-back a", 1)
               for slug in ("advisor-underwriting", "group-benefits", "voice-bot")],
         ]

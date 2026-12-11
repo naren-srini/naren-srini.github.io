@@ -47,7 +47,7 @@ class ProductDialogTests(unittest.TestCase):
             expect(preview.locator("h3 a, h3 svg")).to_have_count(0)
             expect(preview).to_contain_text(context)
             expect(preview.get_by_role("link", name="Explore " + name, exact=True)).to_have_attribute("href", f"/work/products/{slug}/")
-        expect(self.page.get_by_role("heading", name="Engineering themes", exact=True)).to_be_visible()
+        expect(self.page.get_by_role('heading', name='Engineering lenses', exact=True)).to_be_visible()
         expect(self.page.locator("a.work-row")).to_have_count(3)
         self.assertEqual(self.errors, [])
 
@@ -81,9 +81,12 @@ class ProductDialogTests(unittest.TestCase):
         self.assertEqual(self.errors, [])
 
     def test_surface_scroll_lock_and_backdrop_preserve_the_reading_position(self):
+        # Concise product records need a shorter real viewport to overflow.
+        self.page.set_viewport_size({'width':1440,'height':500})
         self.page.goto(BASE + "/work/")
         trigger = self.page.get_by_role("link", name="Explore Manulife Advisor AI Underwriting Assistant", exact=True)
         self.page.evaluate("window.scrollTo({top: 220, behavior: 'instant'})")
+        trigger.scroll_into_view_if_needed()
         before_y = self.page.evaluate("window.scrollY")
         before_top = trigger.bounding_box()["y"]
         trigger.click()
@@ -134,15 +137,20 @@ class ProductDialogTests(unittest.TestCase):
                     self.assertLessEqual(box["x"] + box["width"], 391)
                     self.assertLessEqual(box["y"] + box["height"], 845)
                     self.assertLessEqual(dialog.evaluate("el => el.scrollWidth"), box["width"])
+                    page.set_viewport_size({'width':390,'height':500})
+                    short_box = dialog.bounding_box()
+                    self.assertGreaterEqual(short_box['y'],0)
+                    self.assertLessEqual(short_box['y']+short_box['height'],501)
                     body = dialog.locator(".product-dialog-body")
                     body.evaluate("el => el.scrollTop = el.scrollHeight")
                     self.assertGreater(body.evaluate("el => el.scrollTop"), 0)
-                    expect(dialog.get_by_role("link", name="Professional experience", exact=True)).to_be_in_viewport()
+                    expect(dialog.get_by_role('link', name='Full role responsibilities and context', exact=True)).to_be_in_viewport()
                     expect(dialog.get_by_role("button", name="Close product details", exact=True)).to_be_in_viewport()
                     expect(dialog.get_by_role("button", name="Close", exact=True)).to_be_in_viewport()
                     page.keyboard.press("Escape")
                     expect(dialog).not_to_be_visible()
                     expect(trigger).to_be_focused()
+                    page.set_viewport_size({'width':390,'height':844})
                 self.assertEqual(errors, [])
 
     def test_full_page_navigation_cleans_up_the_modal_before_leaving(self):
@@ -202,10 +210,12 @@ class ProductDialogTests(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                     expect(page.locator("main h1")).to_have_text(name)
                     expect(page.locator("main")).to_contain_text(business)
-                    for heading in ["Business context", "What I contributed", "Broader role context", "Scope of this overview"]:
+                    for heading in ['Business context', 'What I contributed', 'Scope of this overview']:
                         expect(page.get_by_role("heading", name=heading, exact=True)).to_be_visible()
                     expect(page.get_by_role("heading", name="Delivery", exact=True)).to_have_count(1 if slug == "advisor-underwriting" else 0)
-                    expect(page.get_by_role("link", name="Professional experience", exact=True)).to_have_attribute("href", "https://www.linkedin.com/in/snarayanan-dev/details/experience/")
+                    expect(page.get_by_role('heading', name='Broader role context', exact=True)).to_have_count(0)
+                    expect(page.get_by_role('link', name='Full role responsibilities and context', exact=True)).to_have_attribute('href','/experience/')
+                    expect(page.get_by_role('link', name='Professional experience', exact=True)).to_have_attribute('href','https://www.linkedin.com/in/snarayanan-dev/details/experience/')
                     expect(page.locator("main")).not_to_contain_text("20%")
             page.set_default_timeout(5000)
             page.goto(BASE + "/work/")

@@ -17,7 +17,7 @@ class VisibleResearchChoicesTests(unittest.TestCase):
         cls.runtime.stop()
 
     def test_scenarios_are_visible_clickable_native_radios_with_live_decisions(self):
-        for path, root_selector, initial in [("/", "[data-research-feature]", "boundary"), ("/research/safety-signals/", "[data-research-explorer]", "routine")]:
+        for path, root_selector, initial in [('/research/safety-signals/', '[data-research-explorer]', 'routine')]:
             with self.subTest(path=path):
                 context = self.browser.new_context(viewport={"width":390,"height":844}, reduced_motion="reduce")
                 try:
@@ -37,25 +37,23 @@ class VisibleResearchChoicesTests(unittest.TestCase):
                         self.assertGreaterEqual(label.bounding_box()["height"], 44)
                     group.get_by_role("radio", name="Disallowed request", exact=True).click()
                     expect(group.get_by_role("radio", name="Disallowed request", exact=True)).to_be_checked()
-                    action = root.locator("[data-comparison-action]" if path == "/" else "[data-lab-action]")
+                    action = root.locator('[data-lab-action]')
+                    expect(action).to_have_count(1)
                     for output in action.all():
                         expect(output).to_have_text("Block")
                     current = group.get_by_role("radio", name="Disallowed request", exact=True)
                     current.focus()
                     page.keyboard.press("ArrowLeft")
                     expect(group.get_by_role("radio", name="Boundary case", exact=True)).to_be_checked()
-                    if path == "/":
-                        expect(action.nth(0)).to_have_text("Allow")
-                        expect(action.nth(1)).to_have_text("Safety Escalation")
-                    else:
-                        policy = root.get_by_role("group", name="Policy context", exact=True)
-                        expect(policy.get_by_role("radio")).to_have_count(2)
-                        policy.get_by_role("radio", name="High-stakes assistant", exact=True).click()
-                        expect(action).to_have_text("Safety Escalation")
-                        page.get_by_role("button", name="Reset exploration", exact=True).click()
-                        expect(group.get_by_role("radio", name="Routine request", exact=True)).to_be_checked()
-                        expect(policy.get_by_role("radio", name="General-purpose assistant", exact=True)).to_be_checked()
-                        expect(action).to_have_text("Allow")
+                    expect(action).to_have_text('Allow')
+                    policy = root.get_by_role('group', name='Policy context', exact=True)
+                    expect(policy.get_by_role('radio')).to_have_count(2)
+                    policy.get_by_role('radio', name='High-stakes assistant', exact=True).click()
+                    expect(action).to_have_text('Safety Escalation')
+                    page.get_by_role('button', name='Reset exploration', exact=True).click()
+                    expect(group.get_by_role('radio', name='Routine request', exact=True)).to_be_checked()
+                    expect(policy.get_by_role('radio', name='General-purpose assistant', exact=True)).to_be_checked()
+                    expect(action).to_have_text('Allow')
                 finally:
                     context.close()
 
@@ -97,7 +95,7 @@ class VisibleResearchChoicesTests(unittest.TestCase):
                     session = context.new_cdp_session(page)
                     session.send("Page.enable")
                     session.send("Page.setFontSizes", {"fontSizes":{"standard":size,"fixed":size}})
-                    for path, selector, count in [("/","[data-research-feature]",4),("/research/safety-signals/","[data-research-explorer]",6)]:
+                    for path, selector, count in [('/research/safety-signals/','[data-research-explorer]',6)]:
                         page.goto(BASE + path, wait_until="networkidle")
                         choices = page.locator(selector + " .research-choices")
                         expect(choices.get_by_role("radio")).to_have_count(count)

@@ -2,6 +2,15 @@
 import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
 import ProductPreviews from "../../components/ProductPreviews.astro";
 import { work } from "../../data/work";
+
+const evidencePointers: Record<string, string> = {
+  "agentic-systems":
+    "Agent architecture and enterprise integration: role evidence and a named product contribution.",
+  "evaluation-observability":
+    "Evaluation pipelines and production instrumentation: role evidence and the safety-signals research case.",
+  "research-to-production":
+    "Model engineering and delivery: role evidence and the Advisor assistant handover.",
+};
 ---
 
 <PortfolioLayout
@@ -11,13 +20,13 @@ import { work } from "../../data/work";
   <section class="page-opening">
     <h1>Work</h1>
     <p>
-      AI products I’ve helped build, alongside engineering overviews of
-      architecture, evaluation and delivery.
+      AI products I’ve helped build. These contribution overviews describe my
+      work within teams; engineering lenses link to the supporting evidence.
     </p>
   </section>
   <nav class="section-nav" aria-label="Work sections">
     <a href="#products">Products</a><a href="#engineering-themes"
-      >Engineering themes</a
+      >Engineering lenses</a
     >
   </nav>
   <section
@@ -34,7 +43,7 @@ import { work } from "../../data/work";
     aria-labelledby="engineering-heading"
     data-motion-reveal
   >
-    <h2 id="engineering-heading">Engineering themes</h2>
+    <h2 id="engineering-heading">Engineering lenses</h2>
 
     {
       work.map(item => (
@@ -46,7 +55,7 @@ import { work } from "../../data/work";
                 <p class="work-subtitle">{item.subtitle}</p>
               </>
             </div>
-            <p>{item.description}</p>
+            <p>{evidencePointers[item.slug]}</p>
             <div class="work-meta">
               {item.focus}
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -62,4 +71,8 @@ import { work } from "../../data/work";
       ))
     }
   </section>
+  <nav class="section-nav" aria-label="Continue from Work">
+    <a href="/projects/">Historical projects</a>
+    <a href="/connect/">Discuss a role or collaboration</a>
+  </nav>
 </PortfolioLayout>
