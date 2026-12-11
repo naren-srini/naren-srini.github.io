@@ -41,6 +41,7 @@ class ProductHomeTests(unittest.TestCase):
         self.assertEqual(self.errors,[])
 
     def test_delivery_index_is_native_keyboard_navigation_with_complete_evidence(self):
+        self.page.emulate_media(reduced_motion='reduce')
         self.page.goto(BASE,wait_until='networkidle')
         expect(self.page.locator('[data-delivery-stage]')).to_have_count(7)
         link=self.page.get_by_role('navigation',name='Delivery stages').get_by_role('link',name='Handover',exact=True)

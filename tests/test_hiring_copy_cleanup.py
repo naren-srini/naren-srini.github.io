@@ -7,11 +7,9 @@ from playwright.sync_api import expect, sync_playwright
 
 BASE = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4326").rstrip("/")
 ROOT = Path(__file__).resolve().parents[1]
-APPROVED_BIO = (
-    "I turn complex business challenges into AI products people can trust and teams can build on. "
-    "At Manulife Applied AI Research, I combine technical direction with hands-on engineering to bring ideas from exploration into production. "
-    "I start with the problem and the people it affects, and measure success by the value a product delivers beyond launch."
-)
+APPROVED_BIO_PARAGRAPHS = json.loads(
+    (ROOT / "tests/fixtures/homepage-bio.json").read_text()
+)["paragraphs"]
 
 
 class HiringCopyCleanupTests(unittest.TestCase):
@@ -51,7 +49,7 @@ class HiringCopyCleanupTests(unittest.TestCase):
             with self.subTest(javascript=enabled), self.browser.new_context(java_script_enabled=enabled, reduced_motion="reduce") as context:
                 page = context.new_page()
                 page.goto(BASE + "/", wait_until="networkidle")
-                expect(page.locator(".product-bio")).to_have_text(APPROVED_BIO)
+                expect(page.locator(".product-bio > p")).to_have_text(APPROVED_BIO_PARAGRAPHS)
                 page.get_by_role("link", name="About me", exact=True).click()
                 record = page.locator("details.profile-record")
                 expect(record.locator("summary")).to_have_text("Full professional profile")
@@ -78,7 +76,9 @@ class HiringCopyCleanupTests(unittest.TestCase):
                     text = norm(page.locator(f'[data-role-id="{role["id"]}"]').text_content())
                     for value in [role["title"], role["company"], role["dates"], role["summary"], *role["paragraphs"], *role["bullets"], *role["skills"]]:
                         self.assertIn(norm(value), text)
-                expect(page.get_by_role("link", name="Professional experience", exact=True)).to_have_attribute("href", career[0]["links"][0]["url"])
+                note = page.locator(".experience-note")
+                expect(note.locator("a")).to_have_count(0)
+                expect(note).to_contain_text("not independent benchmarks")
 
 
 if __name__ == "__main__":

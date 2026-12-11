@@ -13,12 +13,12 @@ PRIMARY = [
     {"label": "Research", "href": "/research/"},
     {"label": "Experience", "href": "/experience/"},
     {"label": "About", "href": "/about/"},
-    {"label": "Contact", "href": "/contact/"},
+    {"label": "Connect", "href": "/connect/"},
 ]
 EXISTING_ROUTES = [
     "/", "/work/", "/research/", "/experience/", "/about/", "/projects/",
     "/community/", "/credentials/", "/story/", "/work/evaluation-observability/",
-    "/research/safety-signals/", "/search/", "/contact/", "/work/agentic-systems/",
+    "/research/safety-signals/", "/search/", "/connect/", "/work/agentic-systems/",
     "/work/research-to-production/", "/work/products/advisor-underwriting/",
     "/work/products/group-benefits/", "/work/products/voice-bot/",
 ]
@@ -67,7 +67,7 @@ class NavigationTests(unittest.TestCase):
                 search = self.page.locator(".site-header").get_by_role("link", name="Search", exact=True)
                 expect(search).to_have_attribute("href", "/search/")
                 self.assertEqual(primary.get_by_role("link", name="Search", exact=True).count(), 0)
-                expect(self.page.get_by_label("Color theme", exact=True)).to_be_visible()
+                expect(self.page.get_by_role("switch", name="Dark mode", exact=True)).to_be_visible()
                 footer = self.page.get_by_role("navigation", name="Footer navigation", exact=True)
                 self.assertEqual(links(footer), PRIMARY)
                 self.assertEqual(self.page.locator("footer a[href='/story/']").count(), 0)
@@ -259,37 +259,37 @@ class NavigationTests(unittest.TestCase):
                 expect(self.page.locator("main h1")).to_be_visible()
                 self.assertIsNone(self.page.evaluate("window.__documentMarker ?? null"), "Navigation must load a real document, not ClientRouter")
                 self.assertEqual(self.page.evaluate("window.__nativePageTransition"), reduced == "no-preference")
-                self.page.get_by_label("Color theme", exact=True).select_option("dark")
+                self.page.get_by_role("switch", name="Dark mode", exact=True).check()
                 expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
         self.assertNotIn("ClientRouter", (ROOT / "src/layouts/PortfolioLayout.astro").read_text())
         self.assertEqual(self.errors, [])
 
-    def test_contact_is_a_real_static_page_with_only_public_contact_channels(self):
-        self.visit("/contact/")
-        expect(self.page.locator("main h1")).to_have_text("Contact")
-        expect(self.page.locator("#primary-navigation [aria-current]")).to_have_text("Contact")
-        expect(self.page.get_by_role("navigation", name="Breadcrumb").locator("li")).to_have_text(["Home", "Contact"])
+    def test_connect_is_a_real_static_page_with_only_public_profile_channels(self):
+        self.visit("/connect/")
+        expect(self.page.locator("main h1")).to_have_text("Connect")
+        expect(self.page.locator("#primary-navigation [aria-current]")).to_have_text("Connect")
+        expect(self.page.get_by_role("navigation", name="Breadcrumb").locator("li")).to_have_text(["Home", "Connect"])
         main = self.page.locator("main")
         public_links = main.locator("a[href^='https:']")
         self.assertEqual(public_links.evaluate_all("els=>els.map(a=>a.getAttribute('href'))"), [
             "https://www.linkedin.com/in/snarayanan-dev/", "https://github.com/naren-srini",
         ])
         self.assertEqual(main.locator("form,input,textarea,a[href^='mailto:']").count(), 0)
-        expect(self.page.locator("link[rel='canonical']")).to_have_attribute("href", "https://naren-srini.github.io/contact/")
+        expect(self.page.locator("link[rel='canonical']")).to_have_attribute("href", "https://naren-srini.github.io/connect/")
         context = self.browser.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844})
         try:
             page = context.new_page()
             page.goto(BASE + "/", wait_until="networkidle")
-            page.locator("#primary-navigation").get_by_role("link", name="Contact", exact=True).click()
-            expect(page.locator("main h1")).to_have_text("Contact")
-            expect(page.locator("main").get_by_role("link", name="Connect", exact=True)).to_be_visible()
-            expect(page.locator("main").get_by_role("link", name="GitHub", exact=True)).to_be_visible()
+            page.locator("#primary-navigation").get_by_role("link", name="Connect", exact=True).click()
+            expect(page.locator("main h1")).to_have_text("Connect")
+            expect(page.locator("main").get_by_role("link", name="LinkedIn profile of Naren Srini", exact=True)).to_be_visible()
+            expect(page.locator("main").get_by_role("link", name="GitHub profile of Naren Srini", exact=True)).to_be_visible()
         finally:
             context.close()
         self.assertEqual(self.errors, [])
 
     def test_shared_shell_reflows_in_both_themes_with_reachable_phone_utilities(self):
-        paths = ["/", "/projects/", "/work/products/advisor-underwriting/", "/research/safety-signals/", "/about/", "/contact/"]
+        paths = ["/", "/projects/", "/work/products/advisor-underwriting/", "/research/safety-signals/", "/about/", "/connect/"]
         for theme in ["light", "dark"]:
             context = self.browser.new_context(color_scheme=theme, reduced_motion="reduce")
             page = context.new_page()
@@ -308,19 +308,19 @@ class NavigationTests(unittest.TestCase):
                             for link in header.locator("#primary-navigation a").all():
                                 expect(link).to_be_visible()
                                 self.assertGreaterEqual(link.bounding_box()["height"], 44)
-                            expect(header.get_by_label("Color theme", exact=True)).to_be_visible()
+                            expect(header.get_by_role("switch", name="Dark mode", exact=True)).to_be_visible()
                             if path != "/":
                                 breadcrumb = page.get_by_role("navigation", name="Breadcrumb")
                                 bounds = breadcrumb.bounding_box()
                                 self.assertLessEqual(bounds["x"] + bounds["width"], width)
                 page.set_viewport_size({"width": 667, "height": 320})
-                page.goto(BASE + "/contact/", wait_until="networkidle")
+                page.goto(BASE + "/connect/", wait_until="networkidle")
                 header = page.locator(".site-header")
                 header.get_by_role("button", name="Menu", exact=True).click()
-                appearance = header.get_by_label("Color theme", exact=True)
+                appearance = header.get_by_role("switch", name="Dark mode", exact=True)
                 appearance.scroll_into_view_if_needed()
                 self.assertLessEqual(appearance.bounding_box()["y"] + appearance.bounding_box()["height"], 320)
-                appearance.select_option("dark" if theme == "light" else "light")
+                appearance.set_checked(theme == "light")
                 expect(page.locator("html")).to_have_attribute("data-theme", "dark" if theme == "light" else "light")
             finally:
                 context.close()

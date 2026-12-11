@@ -30,7 +30,7 @@ class HiringContinuityTests(unittest.TestCase):
             expect(record.locator("summary")).to_have_text("Full professional profile")
             expect(page.locator(".story .story-back")).to_have_count(0)
             next_steps = page.get_by_role("navigation", name="Profile next steps", exact=True)
-            expect(next_steps.get_by_role("link", name="Discuss a role", exact=True)).to_have_attribute("href", "/contact/")
+            expect(next_steps.get_by_role("link", name="Discuss a role", exact=True)).to_have_attribute("href", "/connect/")
             expect(page.locator(".story aside")).to_have_count(0)
             expect(next_steps.get_by_role("link", name="Explore experience", exact=True)).to_have_attribute("href", "/experience/")
             self.assertGreater(next_steps.bounding_box()["y"], page.locator("#languages").bounding_box()["y"])
@@ -86,7 +86,7 @@ class HiringContinuityTests(unittest.TestCase):
             for author in publication["authors"]:
                 expect(attribution).to_contain_text(author["name"])
             self.assertIn("team", attribution.text_content())
-            expect(page.locator(".rcase-next").get_by_role("link", name="Discuss a role", exact=True)).to_have_attribute("href", "/contact/")
+            expect(page.locator(".rcase-next").get_by_role("link", name="Discuss a role", exact=True)).to_have_attribute("href", "/connect/")
             expect(page.locator(".rcase-next").get_by_role("link", name="Back to research", exact=True)).to_have_attribute("href", "/research/")
             expect(page.get_by_role("definition").filter(has_text="Submission")).to_have_count(1)
 

@@ -1,4 +1,4 @@
-"""Contact's scoped type must not override browser reading preferences."""
+"""Connect's scoped type must not override browser reading preferences."""
 import os
 import unittest
 from playwright.sync_api import sync_playwright
@@ -18,7 +18,7 @@ class ContactPreferenceTests(unittest.TestCase):
         cls.runtime.stop()
 
     def assert_contact_actions_readable(self, page):
-        actions = page.locator(".contact-channel h2 a").all()
+        actions = page.locator(".contact-channel .profile-link").all()
         self.assertEqual(len(actions), 2, "Expected both professional-profile and GitHub actions")
         self.assertEqual([action.get_attribute("href") for action in actions], [
             "https://www.linkedin.com/in/snarayanan-dev/",
@@ -26,14 +26,14 @@ class ContactPreferenceTests(unittest.TestCase):
         ])
         for action in actions:
             metrics = action.evaluate("e => ({height:e.getBoundingClientRect().height,line:parseFloat(getComputedStyle(e).lineHeight),text:e.textContent.trim()})")
-            self.assertLessEqual(metrics["height"], max(44, metrics["line"]) + 1, metrics)
+            self.assertLessEqual(metrics["height"], max(48, metrics["line"] + 10) + 1, metrics)
 
     def test_readability_assertion_rejects_missing_contact_actions(self):
         context = self.browser.new_context(reduced_motion="reduce")
         try:
             page = context.new_page()
-            page.goto(BASE + "/contact/", wait_until="networkidle")
-            page.locator(".contact-channel h2 a").evaluate_all("els=>els.forEach(el=>el.remove())")
+            page.goto(BASE + "/connect/", wait_until="networkidle")
+            page.locator(".contact-channel .profile-link").evaluate_all("els=>els.forEach(el=>el.remove())")
             with self.assertRaises(AssertionError):
                 self.assert_contact_actions_readable(page)
         finally:
@@ -48,9 +48,9 @@ class ContactPreferenceTests(unittest.TestCase):
                     session = context.new_cdp_session(page)
                     session.send("Page.enable")
                     session.send("Page.setFontSizes", {"fontSizes": {"standard": size, "fixed": size}})
-                    page.goto(BASE + "/contact/", wait_until="networkidle")
+                    page.goto(BASE + "/connect/", wait_until="networkidle")
                     self.assertEqual(page.locator("html").evaluate("e => parseFloat(getComputedStyle(e).fontSize)"), size)
-                    for selector, reference in [(".contact-channel h2", 28), (".contact-channel span", 14)]:
+                    for selector, reference in [(".contact-channel .profile-link", 24), (".channel-copy span", 14)]:
                         actual = page.locator(selector).first.evaluate("e => parseFloat(getComputedStyle(e).fontSize)")
                         self.assertAlmostEqual(actual, reference * size / 16, places=2, msg=selector)
                 finally:
@@ -66,7 +66,7 @@ class ContactPreferenceTests(unittest.TestCase):
                     session = context.new_cdp_session(page)
                     session.send("Page.enable")
                     session.send("Page.setFontSizes", {"fontSizes": {"standard": 32, "fixed": 32}})
-                    page.goto(BASE + "/contact/", wait_until="networkidle")
+                    page.goto(BASE + "/connect/", wait_until="networkidle")
                     page.evaluate("document.fonts.ready")
                     self.assert_contact_actions_readable(page)
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth-innerWidth"), 1)

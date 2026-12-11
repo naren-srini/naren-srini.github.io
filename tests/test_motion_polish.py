@@ -30,8 +30,8 @@ class MotionPolishTests(unittest.TestCase):
             page = context.new_page()
             page.add_init_script(PROBE)
             page.goto(BASE + "/", wait_until="networkidle")
-            page.locator('.footer-index a[href="/contact/"]').click()
-            page.wait_for_url("**/contact/")
+            page.locator('.footer-index a[href="/connect/"]').click()
+            page.wait_for_url("**/connect/")
             page.wait_for_function("window.__transitionProbe.finished")
             motion = page.evaluate("window.__transitionProbe")
             self.assertTrue(motion["seen"], "A real native page transition must run")
@@ -116,7 +116,7 @@ class MotionPolishTests(unittest.TestCase):
 
 
     def test_quiet_link_and_control_feedback_preserves_hit_areas_in_both_motion_modes(self):
-        cases = [("/contact/", '.footer-index a[href="/work/"]', "color"), ("/research/safety-signals/", ".research-explorer__reset", "border-color")]
+        cases = [("/connect/", '.footer-index a[href="/work/"]', "color"), ("/research/safety-signals/", ".research-explorer__reset", "border-color")]
         for preference in ["no-preference", "reduce"]:
             for path, selector, property_name in cases:
                 with self.subTest(preference=preference, selector=selector):
@@ -175,7 +175,7 @@ class MotionPolishTests(unittest.TestCase):
             page.locator('#delivery-handover').evaluate("e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-220,behavior:'instant'})")
             page.wait_for_function("window.__followCalls.some(c=>c.behavior==='smooth')")
             page.emulate_media(reduced_motion="reduce")
-            page.wait_for_timeout(120)
+            page.wait_for_function("window.__followCalls.some(c=>c.behavior==='instant'||c.behavior==='auto')")
             self.assertTrue(page.evaluate("window.__followCalls.some(c=>c.behavior==='instant'||c.behavior==='auto')"), "Changing to reduced motion must stop the in-flight navigator follow")
             position = page.locator('[data-delivery-scroller]').evaluate('s=>s.scrollLeft')
             page.wait_for_timeout(200)

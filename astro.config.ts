@@ -34,7 +34,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: page =>
-        !/\/(search|story)\/?$/.test(page) &&
+        !/\/(search|story|contact)\/?$/.test(page) &&
         (config.features?.showArchives !== false || !/\/archives\/?$/.test(page)),
     }),
     inlineTocDeprecation(),

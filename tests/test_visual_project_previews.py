@@ -84,10 +84,10 @@ class VisualProjectPreviewTests(unittest.TestCase):
                         self.page.set_viewport_size({"width": width, "height": 1000})
                         self.page.emulate_media(color_scheme=theme, reduced_motion="reduce")
                         self.page.goto(BASE + route)
-                        theme_control = self.page.get_by_role("combobox", name="Color theme", exact=True)
+                        theme_control = self.page.get_by_role("switch", name="Dark mode", exact=True)
                         if not theme_control.is_visible():
                             self.page.locator("header").get_by_role("button", name="Menu", exact=True).click()
-                        theme_control.select_option(theme)
+                        theme_control.set_checked(theme == "dark")
                         expect(self.page.locator("html")).to_have_attribute("data-theme", theme)
                         folio = self.page.locator("[data-product-previews]")
                         expect(folio.locator("[data-product-preview]")).to_have_count(3)

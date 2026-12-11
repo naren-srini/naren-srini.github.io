@@ -65,7 +65,7 @@ class ResponsiveCompositionTests(unittest.TestCase):
 
     def test_action_and_navigation_icons_stay_square_at_responsive_widths(self):
         failures = []
-        for route in ["/", "/work/", "/about/", "/research/safety-signals/", "/experience/", "/contact/"]:
+        for route in ["/", "/work/", "/about/", "/research/safety-signals/", "/experience/", "/connect/"]:
             self.page.goto(BASE + route, wait_until="load")
             icons = self.page.locator('a svg[viewBox="0 0 24 24"], button svg[viewBox="0 0 24 24"]')
             expect(icons).not_to_have_count(0)

@@ -14,7 +14,7 @@ BASE = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4325").rstrip("/")
 PUBLIC = "https://naren-srini.github.io"
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 CONTENT_PATHS = {
-    "/", "/work/", "/research/", "/experience/", "/about/", "/contact/",
+    "/", "/work/", "/research/", "/experience/", "/about/", "/connect/",
     "/projects/", "/community/", "/credentials/", "/research/safety-signals/",
     "/work/agentic-systems/", "/work/evaluation-observability/",
     "/work/research-to-production/", "/work/products/advisor-underwriting/",

@@ -4,13 +4,14 @@ This portfolio is a static website. Security maintenance covers the current sour
 
 ## Reporting a concern
 
-If private vulnerability reporting is enabled for this repository, prefer that channel. Otherwise, use the contact channel on [the portfolio's Contact page](https://naren-srini.github.io/contact/) for an initial, non-sensitive message. Do not post credentials, private employer material or exploit details in a public issue. No response-time commitment is implied by this policy.
+If private vulnerability reporting is enabled for this repository, prefer that channel. Otherwise, use the contact channel on [the portfolio's Connect page](https://naren-srini.github.io/connect/) for an initial, non-sensitive message. Do not post credentials, private employer material or exploit details in a public issue. No response-time commitment is implied by this policy.
 
 ## Dependency and release controls
 
 - Keep the declared pnpm version and generated lockfile synchronized. CI must continue using frozen installation and SHA-pinned actions.
 - Review dependency-update pull requests before merging; the weekly Dependabot configuration does not enable automatic merging.
 - Keep security overrides narrow. The KaTeX overrides are an explicit exception to two parents' declared `^0.16.0` ranges, not a SemVer-compatible patch. Math rendering, error behavior, accessibility and CSS/font compatibility must be checked before release.
+- The release-approved `css-what@7.0.0` → `8.1.0` override addresses GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff. This is an explicit exception to SVGO and css-select's declared `^7` range. Verify escaped selector round-trips, deeply nested parsing/serialization, real SVGO optimization, frozen installation and full build/browser gates before release.
 - Do not weaken escaping, math trust settings, workflow permissions or browser policy to make an update pass.
 - Before publishing, run the relevant dependency, build, type, link and regression checks through an authorized execution path. A source review or a clean advisory lookup is not runtime verification.
 

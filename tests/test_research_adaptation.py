@@ -69,12 +69,12 @@ class ResearchAdaptationTests(unittest.TestCase):
                     self.assertIsNone(page.locator('.site-header').get_attribute('data-navigation-ready'))
                     self.assertIsNone(page.locator('html').get_attribute('data-navigation-pending'))
                     nav = page.get_by_role('navigation', name='Main navigation', exact=True)
-                    for label in ['Home','Work','Research','Experience','About','Contact']:
+                    for label in ['Home','Work','Research','Experience','About','Connect']:
                         expect(nav.get_by_role('link', name=label, exact=True)).to_be_visible()
                     self.assertEqual(page.locator('.site-header').evaluate('el=>getComputedStyle(el).position'), 'static')
                     self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth-innerWidth'),1)
-                    nav.get_by_role('link', name='Contact', exact=True).click()
-                    expect(page.get_by_role('heading', name='Contact', exact=True)).to_be_visible()
+                    nav.get_by_role('link', name='Connect', exact=True).click()
+                    expect(page.get_by_role('heading', name='Connect', exact=True)).to_be_visible()
                 finally:
                     context.close()
 
@@ -82,7 +82,7 @@ class ResearchAdaptationTests(unittest.TestCase):
         context = self.browser.new_context()
         try:
             page = context.new_page()
-            for path in ['/', '/work/', '/contact/']:
+            for path in ['/', '/work/', '/connect/']:
                 with self.subTest(path=path):
                     page.goto(BASE+path, wait_until='networkidle')
                     has_math_fonts = page.evaluate("() => Array.from(document.styleSheets).some(s=>Array.from(s.cssRules).some(r=>r.cssText.includes('font-family: KaTeX_Main'))) ")
@@ -100,12 +100,12 @@ class ResearchAdaptationTests(unittest.TestCase):
         context = self.browser.new_context(viewport={'width':390,'height':844})
         try:
             page = context.new_page()
-            for path, selector in [('/', '#connect'), ('/contact/', '.contact-page')]:
+            for path, selector in [('/', '#connect'), ('/connect/', '.contact-page')]:
                 with self.subTest(path=path):
                     page.goto(BASE+path, wait_until='networkidle')
                     section = page.locator(selector)
                     self.assertRegex(section.inner_text(), r'(?i)\brole\b')
-                    expect(section.get_by_role('link', name='Discuss a role' if path=='/' else 'Connect', exact=True)).to_have_attribute('href','https://www.linkedin.com/in/snarayanan-dev/')
+                    expect(section.get_by_role('link', name='Discuss a role' if path=='/' else 'LinkedIn profile of Naren Srini', exact=True)).to_have_attribute('href','https://www.linkedin.com/in/snarayanan-dev/')
                     self.assertNotIn('Available now', section.inner_text())
                     self.assertEqual(section.locator('form').count(),0)
         finally:

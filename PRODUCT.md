@@ -1,6 +1,11 @@
 # Naren Srini — Personal Research Portfolio
 
+## Current homepage copy
+The latest request supplies a replacement homepage bio as three paragraphs, beginning “Operating at the intersection of advanced research and enterprise strategy”. Preserve that text verbatim and its paragraph boundaries directly after the thesis and before role/location. It supersedes the earlier Hybrid homepage bio only; the About page, original professional records and publication statuses remain unchanged. The new copy is user-authored narrative, not a change to any paper's acceptance status. This copy edit is a local revision; the completed publication authorization below concerned the preceding release.
+
 ## Current release authorization
+The user now explicitly authorizes publishing all latest tested updates, including the replacement three-paragraph homepage bio, Connect navigation/profile channels, theme switch and native page arrivals. The user also explicitly approved a narrowly scoped css-what security override, compatibility verification and publication only once checks pass. This supersedes the local-only status of the current bio above. Keep unrelated dependency PRs and hosting settings unchanged; preserve all release gates.
+
 The user now explicitly instructs: “publish all work performed till now”. This authorizes committing and pushing all completed, reviewed portfolio work, merging the verified release into main and publishing it through the existing GitHub Actions/Pages workflow. The scope includes the shaded research controls and site-wide design-consistency refinement. Earlier local-only/publication-held statements below are historical for this release. Do not merge unrelated dependency PRs or change GitHub settings; preserve the strict CI checks and verify the exact deployed artifact and public behavior before claiming success.
 
 The latest refinement prioritizes a hiring reviewer’s ability to assess fit: expose research scenarios as visible choices, remove redundant profile/source commentary and obvious scroll links, and correct measured responsive text/media/icon alignment across screen sizes. Publication of the preceding candidate is held while this refinement is implemented and tested; preserve the exact approved bio, original records and necessary research qualifications.
@@ -40,7 +45,7 @@ User supplied full About, Education, top skills, languages and causes plus five 
 - Credit teams; avoid unsupported claims and stale metrics.
 - Write public copy in Naren's own voice, without platform-branded source or import/export labels. Keep meaningful professional-profile, collaborator and credential links; preserve internal provenance, original recommendation wording and factual research/metric boundaries.
 - Use progressive enhancement: core content remains available without JavaScript.
-- Keep navigation conventional: Home, Work, Research, Experience, About and Contact. Work owns products and the project archive; Experience is a distinct chronological record; About consolidates the personal story and original profile. Use stable global navigation, explicit local indexes and ancestry breadcrumbs rather than ambiguous cross-page jumps. See docs/navigation-revision.md.
+- Keep navigation conventional: Home, Work, Research, Experience, About and Connect. Work owns products and the project archive; Experience is a distinct chronological record; About consolidates the personal story and original profile. Use stable global navigation, explicit local indexes and ancestry breadcrumbs rather than ambiguous cross-page jumps. See docs/navigation-revision.md.
 - Personal identity leads the homepage; employer/role/location are secondary context. Project Explore actions open user-requested Material-inspired quick views with normal detail-page fallbacks. Native page fades and smooth anchor scrolling respect reduced motion and do not intercept wheel/touch input.
 - Preserve existing source/history and live site until explicit deployment approval.
 
