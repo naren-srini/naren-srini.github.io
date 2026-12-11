@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4325").rstrip("/")
 CAPTURE = Path(os.environ.get("REVISION_EVIDENCE", str(Path(tempfile.gettempdir()) / "portfolio-connect-evidence")))
 PROBE = """window.addEventListener('pagereveal', e=>{
- window.__arrival={native:!!e.viewTransition,frames:[]};
+ const sequence=Number(sessionStorage.getItem('test-pagereveal-sequence') || 0)+1;
+ sessionStorage.setItem('test-pagereveal-sequence', String(sequence));
+ window.__arrival={native:!!e.viewTransition,frames:[],sequence};
  if (!e.viewTransition) return;
  e.viewTransition.ready.then(()=>{
   const a=document.getAnimations().find(a=>a.effect?.pseudoElement==='::view-transition-new(root)');
@@ -217,28 +219,45 @@ class RevisionBrowserTests(unittest.TestCase):
     def test_keyboard_history_hash_interruption_reduced_motion_and_no_js(self):
         self.page.add_init_script(PROBE)
         self.page.goto(BASE + "/",wait_until="load")
+        self.page.wait_for_function("window.__arrival?.sequence > 0")
+
+        def wait_for_reveal_after(sequence):
+            # URL/load readiness can precede pagereveal on a fresh document.
+            # A global sequence also rejects stale BFCache probe state.
+            self.page.wait_for_function(
+                "previous => window.__arrival?.sequence > previous", arg=sequence)
+            return self.page.evaluate("window.__arrival.sequence")
+
+        sequence = self.page.evaluate("window.__arrival.sequence")
         link = self.page.locator("#primary-navigation a[href='/work/']")
         link.focus();self.page.keyboard.press("Enter")
         expect(self.page).to_have_url(BASE + "/work/")
+        sequence = wait_for_reveal_after(sequence)
         self.assertTrue(self.page.evaluate("window.__arrival.native"))
         self.page.go_back(wait_until="load")
         expect(self.page).to_have_url(BASE + "/")
+        sequence = wait_for_reveal_after(sequence)
         self.assertTrue(self.page.evaluate("window.__arrival.native"))
         self.assertNotEqual(self.page.locator("html").get_attribute("data-home-entry"), "first")
         self.page.go_forward(wait_until="load")
         expect(self.page).to_have_url(BASE + "/work/")
+        sequence = wait_for_reveal_after(sequence)
         self.assertTrue(self.page.evaluate("window.__arrival.native"))
         self.page.evaluate("window.__arrival.hashMarker = true")
         self.page.locator(".skip-link").focus();self.page.keyboard.press("Enter")
         expect(self.page).to_have_url(BASE + "/work/#main")
         self.assertTrue(self.page.evaluate("window.__arrival.hashMarker"), "Hash navigation must not restart arrival")
+        self.assertEqual(self.page.evaluate("window.__arrival.sequence"), sequence)
         self.page.locator("#primary-navigation a[href='/research/']").click()
         expect(self.page).to_have_url(BASE + "/research/")
+        sequence = wait_for_reveal_after(sequence)
         self.page.go_back(wait_until="load")
         expect(self.page).to_have_url(BASE + "/work/#main")
+        sequence = wait_for_reveal_after(sequence)
         self.page.emulate_media(reduced_motion="reduce")
         self.page.locator("#primary-navigation a[href='/about/']").click()
         expect(self.page).to_have_url(BASE + "/about/")
+        wait_for_reveal_after(sequence)
         self.assertFalse(self.page.evaluate("window.__arrival.native"))
         self.assertEqual(self.page.evaluate("getComputedStyle(document.documentElement,'::view-transition-new(root)').animationName"),"none")
         with self.browser.new_context(java_script_enabled=False, viewport={"width":390,"height":844}) as context:
