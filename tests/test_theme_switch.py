@@ -3,6 +3,7 @@
 BASE_URL defaults to the existing source preview; no server/build is started.
 """
 import os
+import tempfile
 import subprocess
 import json
 import re
@@ -11,7 +12,7 @@ import unittest
 from playwright.sync_api import sync_playwright, expect
 
 BASE_URL = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4325").rstrip("/")
-EVIDENCE = Path(os.environ.get("THEME_EVIDENCE", "/Users/srinnar/.hermes/cache/scratch/connect-theme"))
+EVIDENCE = Path(os.environ.get("THEME_EVIDENCE", str(Path(tempfile.gettempdir()) / "portfolio-theme-evidence")))
 KEY = "naren-portfolio-theme"
 
 

@@ -1,13 +1,14 @@
 """Real browser acceptance of cross-document arrivals and Connect navigation."""
 import json
 import os
+import tempfile
 from pathlib import Path
 import unittest
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("PORTFOLIO_URL", "http://127.0.0.1:4325").rstrip("/")
-CAPTURE = Path(os.environ.get("REVISION_EVIDENCE", "/Users/srinnar/.hermes/kanban/boards/swarm/pyramids/t_04f18b22/03-dossiers"))
+CAPTURE = Path(os.environ.get("REVISION_EVIDENCE", str(Path(tempfile.gettempdir()) / "portfolio-connect-evidence")))
 PROBE = """window.addEventListener('pagereveal', e=>{
  window.__arrival={native:!!e.viewTransition,frames:[]};
  if (!e.viewTransition) return;
