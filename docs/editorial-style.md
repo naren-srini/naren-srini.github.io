@@ -18,6 +18,6 @@ Public copy must not reintroduce platform-branded source or importer labels. Mea
 
 ## Checks
 
-`tests/fixtures/editorial-invariants.json` captures protected metadata and complete original publication/recommendation records through canonical hashes. It also records paragraph/bullet shapes and protected metrics. `tests/test_editorial_quality.py` checks these invariants and focused regressions for concrete errors identified in the copy audit; it is not a comprehensive automated grammar checker.
+`QUALITY.md` owns current editorial acceptance. `tests/fixtures/approved-facts.json` derives the original public profile, career, publication/recommendation records and protected hashes from the immutable recorded source commit; the fresh source and browser tests preserve those records, the separately approved biography, product wording and rendered abstracts. The retired editorial fixture and copy-audit tests are not active gates. Automated checks do not constitute a comprehensive grammar or independent editorial review.
 
 After copyediting, rebuild and proofread the rendered routes, including disclosures, dialogs, UI helper text and metadata. Recheck links, search, enlarged text, responsive layout and browser regressions. Use an independent proofreading pass before calling the editorial work complete. Keep evidence and publication status separate.

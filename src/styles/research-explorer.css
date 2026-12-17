@@ -283,6 +283,10 @@
     /* Keep whole decision words at enlarged browser font sizes. */
     padding-inline: clamp(4px, calc(44px - 1.25rem), 20px);
   }
+  .research-explorer .research-explorer__action {
+    /* The longest decision word must fit the narrow result column at 200% text. */
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

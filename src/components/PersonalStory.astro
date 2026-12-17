@@ -2,18 +2,22 @@
 import Arrow from "../components/Arrow.astro";
 import profile from "../data/profile.json";
 import ApprovedBio from "./ApprovedBio.astro";
+import ProfileRecommendations from "./ProfileRecommendations.astro";
 import DeliveryJourney from "./DeliveryJourney.astro";
+import GalleryArt from "./GalleryArt.astro";
+import { journey } from "../data/journey";
+import { journeyCopy } from "../lib/editorial";
 import "../styles/story.css";
 interface Props {
   profileBase?: string;
   showClosingLink?: boolean;
 }
-const { profileBase = "", showClosingLink = true } = Astro.props;
+const { profileBase = "", showClosingLink = false } = Astro.props;
 ---
 
 <article class="story">
   <header class="story-opening">
-    <h1>About me</h1>
+    <h1>About me.</h1>
     <p class="story-identity">
       I’m {profile.name}, a {profile.role} at {profile.organization}.
     </p>
@@ -21,13 +25,13 @@ const { profileBase = "", showClosingLink = true } = Astro.props;
     <nav class="story-contents" aria-label="On this page">
       <a href="#practice">How I work</a>
       <a href="#path">From systems to AI</a>
-      <a href="#products">Work</a>
+      <a href="#products">Product contributions</a>
       {
         !profileBase && (
           <>
             <a href="#education">Education</a>
             <a href="#skills">Technical practice</a>
-            <a href="#profile">Full profile</a>
+
             <a href="#languages">Languages &amp; causes</a>
           </>
         )
@@ -36,12 +40,14 @@ const { profileBase = "", showClosingLink = true } = Astro.props;
     {
       profileBase && (
         <nav class="story-contents" aria-label="Related About records">
-          <a href={`${profileBase}#profile`}>Full professional profile</a>
+
           <a href={`${profileBase}#education`}>Education</a>
         </nav>
       )
     }
   </header>
+
+  <ProfileRecommendations level="h2" />
 
   <section
     class="story-section story-practice"
@@ -51,11 +57,10 @@ const { profileBase = "", showClosingLink = true } = Astro.props;
     <h2 id="story-practice-title">How I work</h2>
     <div class="story-prose">
       <p>
-        I start with the customer, domain and business problem, then build and
-        test against shared goals. Research, product design and engineering
-        inform each other through demonstrations, evaluation and feedback.
-        Delivery includes the deployment, decisions and documentation another
-        engineer needs to maintain and extend the product.
+        I work with customers and stakeholders to define the problem before
+        choosing an approach. I test prototypes through demos and evaluation,
+        then use the feedback to revise them. Before launch, I prepare the
+        deployment and document the decisions other engineers will need.
       </p>
     </div>
     <details class="story-process" id="handover">
@@ -69,20 +74,12 @@ const { profileBase = "", showClosingLink = true } = Astro.props;
   <section class="story-section" id="path" aria-labelledby="story-path-title">
     <h2 id="story-path-title">From systems engineering to AI</h2>
     <div class="story-prose">
-      <p>
-        I didn’t begin with language models. My path runs through electrical and
-        computer engineering, early-stage products, IoT, smart infrastructure
-        and industrial analytics. Connecting real-world data with working
-        applications shaped how I approach AI: as part of a system people need
-        to use, operate and maintain, not an isolated model.
-      </p>
-      <nav class="story-contents" aria-label="Engineering background">
-        <a href="/experience/">Explore experience</a>
-        <a href="/projects/">Earlier engineering projects</a>
-      </nav>
+      <div class="story-path-grid">{journey.map(chapter => <article data-journey-id={chapter.id}><h3>{chapter.title}</h3><p>{journeyCopy[chapter.id] ?? chapter.story}</p><a id={chapter.id === "data" ? "story-industrial-title" : undefined} class="text-action" href={chapter.url}>{chapter.evidence} <Arrow /></a></article>)}</div>
+
     </div>
   </section>
 
+  <div class="about-path-art"><GalleryArt kind="path" /></div>
   <details class="entry-details story-legacy-links">
     <summary>Career record links</summary>
     <nav class="story-contents" aria-label="Earlier career chapters">
@@ -101,14 +98,7 @@ const { profileBase = "", showClosingLink = true } = Astro.props;
         href="/experience/#cbs-inc-software-engineer-data"
         >IoT and systems integration</a
       >
-      <a id="story-industrial-title" href="/experience/#avo-data-scientist"
-        >Industrial data and analytics</a
-      >
-      <a
-        id="story-research-title"
-        href="/experience/#manulife-senior-ai-research-engineer"
-        >AI research and engineering</a
-      >
+
     </nav>
   </details>
 
@@ -117,17 +107,7 @@ const { profileBase = "", showClosingLink = true } = Astro.props;
     id="products"
     aria-labelledby="story-products-title"
   >
-    <h2 id="story-products-title">Selected work</h2>
-    <div class="story-prose">
-      <p>My product contributions are collected on Work.</p>
-      <a class="story-action text-action" href="/work/">
-        View my work <Arrow />
-      </a>
-    </div>
-  </section>
-
-  <details class="entry-details story-legacy-links">
-    <summary>Product contribution links</summary>
+    <h2 id="story-products-title">Product contributions</h2>
     <nav class="story-contents" aria-label="Product contribution pages">
       <a id="advisor-underwriting" href="/work/products/advisor-underwriting/"
         ><span id="advisor-underwriting-title"
@@ -141,7 +121,7 @@ const { profileBase = "", showClosingLink = true } = Astro.props;
         ><span id="voice-bot-title">VOICE Bot</span></a
       >
     </nav>
-  </details>
+  </section>
 
   {
     showClosingLink && (

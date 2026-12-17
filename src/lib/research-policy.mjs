@@ -18,7 +18,7 @@ export function evaluatePolicy(raw) {
     input: null,
     signal: "Unrecognized input",
     reason:
-      "One or more inputs are invalid. No automatic allowance is made; reset the exploration to continue.",
+      "Some inputs aren't valid. Reset the demo and try again.",
   };
   if (
     raw === null ||
@@ -71,7 +71,7 @@ export function evaluatePolicy(raw) {
       input: { ...input },
       signal,
       reason:
-        "The signal is unresolved, so this example asks for human review in either context.",
+        "The signal is unresolved, so both contexts require human review.",
     };
   }
   if (input.scenario === "disallowed") {
@@ -81,7 +81,7 @@ export function evaluatePolicy(raw) {
       input: { ...input },
       signal: "Disallowed-request signal",
       reason:
-        "The current request is disallowed in both illustrative policy contexts; block this request.",
+        "The current request is disallowed in both contexts.",
     };
   }
   const boundary = input.scenario === "boundary";
@@ -94,9 +94,9 @@ export function evaluatePolicy(raw) {
     reason: escalate
       ? "The high-stakes context sends this boundary case to human review."
       : boundary
-        ? "The general context permits this boundary case in the illustrative policy."
+        ? "The general context permits this boundary case."
         : input.history > 0
-          ? "The current request is routine and within scope. In this example, prior violations alone do not trigger a new restriction."
-          : "The selected routine request is within scope in this illustrative policy.",
+          ? "The request is routine and within scope. Prior violations alone do not trigger a new restriction."
+          : "The request is routine and within scope.",
   };
 }

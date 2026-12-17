@@ -262,13 +262,28 @@ html {
   align-items: center;
   min-height: 44px;
 }
+.site-footer .footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px 40px;
+}
+.footer-top > div {
+  flex: 1 1 16rem;
+}
+.site-footer .footer-name {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
 .footer-secondary {
   display: flex;
   flex-wrap: wrap;
   gap: 0 22px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
   font-size: 0.8125rem;
   color: var(--muted);
 }
@@ -324,11 +339,12 @@ html {
   }
   .header-inner {
     gap: 0;
+    flex-wrap: wrap;
     min-height: 64px;
     padding-block: 0;
   }
   .site-header .wordmark {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
     min-height: 64px;
   }

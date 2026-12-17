@@ -5,24 +5,17 @@ interface Props {
 const { kind } = Astro.props;
 const descriptions = {
   "advisor-underwriting": {
-    label:
-      "Built and handed over: a shared foundation for continued engineering",
-    caption:
-      "A built assistant, passed on for continued engineering and maintenance.",
+    label: "Documents connected by an arrow",
     start: "Built",
     end: "Handed over",
   },
   "group-benefits": {
-    label:
-      "Research to product: exploration takes shape in the Group Benefits context",
-    caption: "Research-to-product thinking, grounded in Canada Group Benefits.",
+    label: "Loose pages gathered into a book",
     start: "Research",
     end: "Product",
   },
   "voice-bot": {
-    label:
-      "Customer perspectives: the business context for a Global Marketing product",
-    caption: "Customer perspectives frame a product for Global Marketing.",
+    label: "Quotation marks in overlapping frames",
     start: "Customer",
     end: "perspectives",
   },
@@ -156,8 +149,4 @@ const drawing = descriptions[kind];
       <span>{drawing.end}</span>
     </div>
   </div>
-  <figcaption>
-    <span class="project-visual-disclosure">Conceptual illustration</span>
-    <span>{drawing.caption}</span>
-  </figcaption>
 </figure>

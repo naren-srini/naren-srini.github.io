@@ -1,8 +1,9 @@
 ---
 import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
-import Arrow from "../../components/Arrow.astro";
+
 import InlineMath from "../../components/InlineMath.astro";
 import ResearchExplorer from "../../components/ResearchExplorer.astro";
+import GalleryArt from "../../components/GalleryArt.astro";
 import archive from "../../data/portfolio-archive.json";
 import "../../styles/research-case.css";
 
@@ -11,20 +12,19 @@ const publication = archive.publications[0];
 
 <PortfolioLayout
   title="From safety signals to product decisions — Naren Srini"
-  description="A Responsible AI research case: separating safety detection from product-owned decisions, calibrating boundary cases, and reading the reported evidence in context."
+  description="Research on a configurable safety-policy layer for AI assistants, with the calibration method, reported boundary-case results and a separate synthetic model."
 >
   <article class="rcase" aria-labelledby="case-title">
     <header class="rcase-header">
       <h1 id="case-title">From safety signals to product decisions.</h1>
       <p class="rcase-dek">
-        A safety detector can flag a concern. It cannot decide what every
-        product should do next. This research examines the layer between those
-        two jobs.
+        This study examines a configurable policy layer that maps safety
+        signals to actions in two financial-services assistants.
       </p>
       <p class="source-note" data-research-collaboration>
-        My collaborators on this research include {
+        I co-authored this research with {
           publication.authors.map(author => author.name).join(", and ")
-        }. Reported results reflect the team's work.
+        }.
       </p>
       <dl class="rcase-facts" aria-label="Research submission details">
         <div><dt>Status</dt><dd>{publication.status}</dd></div>
@@ -37,10 +37,11 @@ const publication = archive.publications[0];
       </dl>
     </header>
 
+    <div class="rcase-concept"><GalleryArt kind="policy" /><p>A policy layer maps detected signals to product-specific actions.</p></div>
     <nav class="rcase-contents" aria-label="In this case study">
       <a href="#approach">The approach</a>
       <a href="#evidence">Method &amp; evidence</a>
-      <a href="#explore">Try the illustration</a>
+      <a href="#explore">Try the demo</a>
       <a href="#abstract">Original abstract</a>
     </nav>
 
@@ -51,12 +52,11 @@ const publication = archive.publications[0];
     >
       <div class="rcase-section-head">
         <h2 id="approach-title">
-          Detection is a signal. Action is a product decision.
+          Policy decisions
         </h2>
         <p>
-          Enterprise assistants have different scopes, escalation policies and
-          tolerances for risk. Treating every safety signal as an automatic
-          block collapses those differences into a single response.
+          Assistants can respond to the same safety signal differently,
+          depending on their scope and escalation policy.
         </p>
       </div>
       <div class="rcase-reading" id="short-version">
@@ -77,9 +77,7 @@ const publication = archive.publications[0];
           <div><dt>Terminate Session</dt><dd>End the session.</dd></div>
         </dl>
         <p>
-          This separation makes the policy itself inspectable: the decision can
-          be calibrated for a product rather than treated as an inseparable part
-          of the detector.
+          The policy can be calibrated for a product without changing the detector.
         </p>
       </div>
     </section>
@@ -90,10 +88,10 @@ const publication = archive.publications[0];
       aria-labelledby="evidence-title"
     >
       <div class="rcase-section-head">
-        <h2 id="evidence-title">Calibrate where the decision is difficult.</h2>
+        <h2 id="evidence-title">Calibration method and reported results</h2>
         <p>
           The reported quantitative result concerns Product A’s Allow/Block
-          boundary—not an unrestricted sample of all assistant traffic.
+          boundary, not a sample of all assistant traffic.
         </p>
       </div>
       <div class="rcase-reading">
@@ -102,8 +100,7 @@ const publication = archive.publications[0];
             <h3>Label the boundary cases.</h3>
             <p>
               The study uses 297 cross-functionally labeled prompts concentrated
-              near the Allow/Block boundary for Product A. This is a
-              deliberately focused policy-calibration population.
+              near the Allow/Block boundary for Product A.
             </p>
           </li>
           <li>
@@ -144,14 +141,12 @@ const publication = archive.publications[0];
           </table>
         </div>
         <p class="rcase-scope" id="results-scope">
-          <strong>Scope matters.</strong> These are reported results for Product A’s
-          boundary-case population, not general performance across products, users
-          or all prompts. The table reports the results of policy tuning, not a benchmark
-          run on this website. Cross-validation within that population is not evidence
-          of generalization to every product, risk context or future distribution.
+          Reported results apply to Product A’s boundary-case population, not general performance
+          across products or all assistant traffic. Cross-validation covers that population only;
+          this site does not rerun the evaluation.
         </p>
         <p>
-          The abstract also describes comparisons with zero-shot Llama Guard~3
+          The abstract also describes comparisons with zero-shot Llama Guard 3
           and HarmBench, alongside Product B feedback, diagnostics and load
           testing. Together, these provide complementary evidence about
           moderation, scope refusals, cross-product diagnosis and operations—not
@@ -162,23 +157,13 @@ const publication = archive.publications[0];
 
     <section class="rcase-explore" id="explore" aria-labelledby="explore-title">
       <div class="rcase-explore-head">
-        <h2 id="explore-title">From signal to decision.</h2>
-        <p>
-          Change the scenario, policy context or prior session violations to see
-          how the illustrative decision responds.
-        </p>
-        <p>
-          This is a synthetic teaching model—not the paper’s model, a real
-          safety detector, a production implementation or an employer’s policy.
-          It does not reproduce the search, prompts, thresholds or evaluation;
-          its decisions are not research results.
-        </p>
+        <h2 id="explore-title">Try a policy decision</h2>
       </div>
       <ResearchExplorer id="policy-explorer" />
     </section>
 
     <section class="rcase-source" aria-labelledby="research-title">
-      <h2 id="research-title">The research behind the case.</h2>
+      <h2 id="research-title">Paper and sources</h2>
       <p class="rcase-paper-title">{publication.title}</p>
       {
         publication.url && (
@@ -191,12 +176,10 @@ const publication = archive.publications[0];
         Methods and reported results are summarized from the original abstract.{
           " "
         }
-        <a href={publication.source}>Research record</a>.
+        <a href={publication.source}>Professional profile record</a>.
       </p>
       <p class="rcase-source-note" id="limits-title">
-        The full paper is available as an arXiv preprint. The conference work is
-        a submission, not an accepted paper. Implementation code is not linked
-        here.
+        This preprint is a conference submission, not an accepted paper.
       </p>
       <details class="rcase-abstract" id="abstract">
         <summary>Read the original abstract</summary>
@@ -212,13 +195,6 @@ const publication = archive.publications[0];
       </details>
     </section>
 
-    <nav class="rcase-next" aria-label="Research navigation">
-      <a class="rcase-link text-action" href="/research/"
-        >Back to research <Arrow /></a
-      >
-      <a class="rcase-link text-action" href="/connect/"
-        >Discuss a role <Arrow /></a
-      >
-    </nav>
+
   </article>
 </PortfolioLayout>

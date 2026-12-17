@@ -1,7 +1,13 @@
 ---
-import { biography } from "../data/biography";
+import { biography } from "../lib/editorial";
 ---
 
 <div class="story-bio story-prose" data-approved-bio>
   {biography.map(paragraph => <p>{paragraph}</p>)}
 </div>
+
+<style>
+  .story-bio {
+    max-width: min(60ch, 36rem);
+  }
+</style>

@@ -127,7 +127,7 @@ form?.addEventListener("submit", async event => {
   const query = input.value.trim();
   results.replaceChildren();
   if (!query) {
-    status.textContent = "Enter a topic to begin.";
+    status.textContent = "Enter a topic, skill or project to begin.";
     return;
   }
   status.textContent = "Searching…";
@@ -145,11 +145,14 @@ form?.addEventListener("submit", async event => {
   }
   const count = results.children.length;
   if (count) {
-    status.textContent = `${count} ${count === 1 ? "result" : "results"}.${fullText ? "" : " Showing local profile matches."}`;
+    status.textContent = `${count} ${count === 1 ? "result" : "results"}.${fullText ? "" : " Full-text search is unavailable; showing summary matches."}`;
   } else {
     const recovery = document.createElement("a");
     recovery.href = "/work/";
     recovery.textContent = "browse selected work";
-    status.replaceChildren("No matches. Try another term or ", recovery, ".");
+    const message = fullText
+      ? "No matches. Try another term or "
+      : "No summary matches. Full-text search is unavailable; try another term or ";
+    status.replaceChildren(message, recovery, ".");
   }
 });

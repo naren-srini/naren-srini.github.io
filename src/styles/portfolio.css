@@ -1,13 +1,13 @@
 @layer portfolio {
   :root {
-    --ground: #f8fafc;
+    --ground: #f9fbff;
     --surface: #fff;
-    --ink: #142235;
-    --muted: #536579;
-    --rule: #c8d3e2;
-    --accent: #1757dc;
+    --ink: #122b54;
+    --muted: #4b6181;
+    --rule: #bdcde3;
+    --accent: #174cd4;
     --accent-ink: #fff;
-    --soft: #e9f0fd;
+    --soft: #eaf0fc;
     --feature-ground: #1757dc;
     --feature-ink: #fff;
     --feature-muted: #e0e9ff;
@@ -30,12 +30,12 @@
     color-scheme: light;
   }
   :root[data-theme="dark"] {
-    --ground: #10151d;
-    --surface: #192331;
-    --ink: #eef3fa;
+    --ground: #101b31;
+    --surface: #172743;
+    --ink: #f2f6ff;
     --muted: #a8b7cc;
     --rule: #354357;
-    --accent: #91b6ff;
+    --accent: #b4caff;
     --accent-ink: #101d35;
     --soft: #1d2c43;
     --feature-ground: #123d94;
@@ -44,12 +44,12 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
-      --ground: #10151d;
-      --surface: #192331;
-      --ink: #eef3fa;
+      --ground: #101b31;
+      --surface: #172743;
+      --ink: #f2f6ff;
       --muted: #a8b7cc;
       --rule: #354357;
-      --accent: #91b6ff;
+      --accent: #b4caff;
       --accent-ink: #101d35;
       --soft: #1d2c43;
       --feature-ground: #123d94;
@@ -278,23 +278,28 @@
     gap: 14px 28px;
     margin-top: 30px;
   }
-  .button {
+  .button,
+  .text-action,
+  .arrow-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 22px;
+    gap: 14px;
     min-height: var(--control-height);
     padding: var(--control-padding-block) var(--control-padding-inline);
-    border: 1px solid var(--accent);
+    border: 1px solid var(--rule);
     border-radius: var(--radius-control);
     font-size: var(--control-label-size);
     font-weight: var(--control-label-weight);
     line-height: var(--control-label-leading);
     text-decoration: none;
+    color: var(--ink);
+    background: transparent;
   }
   .button.primary {
     color: var(--accent-ink);
     background: var(--accent);
+    border-color: var(--accent);
   }
   .button.primary:hover {
     color: var(--accent-ink);
@@ -307,22 +312,12 @@
     height: 20px;
     flex: none;
   }
-  .text-action,
-  .arrow-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    min-height: var(--control-target);
-    color: var(--ink);
-    font-size: var(--control-label-size);
-    font-weight: var(--control-label-weight);
-    line-height: var(--control-label-leading);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
+  .button:not(.primary):hover,
   .text-action:hover,
   .arrow-link:hover {
-    text-decoration: underline;
+    background: var(--soft);
+    border-color: var(--accent);
+    text-decoration: none;
   }
   .section-heading {
     display: flex;
@@ -636,7 +631,18 @@
     justify-content: center;
   }
   .page-opening {
-    padding-block: 64px 40px;
+    padding-block: 48px 36px;
+  }
+  @media (min-width: 56.25em) {
+    .page-opening:has(> p) {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: 20px 60px;
+    }
+    .page-opening > h1 { grid-column: 1; grid-row: 1 / span 3; }
+    .page-opening > p { grid-column: 2; }
+    .page-opening:has(> p) > p:first-of-type { margin-top: 8px; }
   }
   .page-opening h1 {
     font-size: clamp(2.75rem, 6vw, 4.5rem);
@@ -675,6 +681,7 @@
   .work-meta svg {
     display: block;
     width: 22px;
+    height: 22px;
     margin: 24px 0 0 auto;
   }
   .work-row:hover h3 {

@@ -1,6 +1,18 @@
 @layer portfolio {
+  .studio-opening {
+    padding-block: 40px 28px;
+  }
   .product-intro {
-    padding-block: 56px 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(28px, 4vw, 60px);
+    align-items: start;
+    padding: 0;
+    min-width: 0;
+  }
+  @media (max-width: 56.25em) {
+    .studio-opening { padding-block: 28px; }
+    .product-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   }
   .identity-line {
     display: block;
@@ -24,7 +36,7 @@
     color: var(--accent);
   }
   .product-thesis {
-    font: 500 clamp(1.875rem, 3vw, 2.5rem)/1.14 var(--display);
+    font: 500 clamp(1.5rem, 2.2vw, 1.75rem)/1.14 var(--display);
     letter-spacing: -0.035em;
     margin-top: 24px;
   }
@@ -41,14 +53,7 @@
   .product-bio > p + p {
     margin-block-start: 1.25rem;
   }
-  .product-intro-copy {
-    max-width: 67ch;
-    margin-top: 20px;
-    font-size: 1.0625rem;
-    line-height: 1.8;
-    margin-bottom: 36px;
-    color: var(--muted);
-  }
+
   .intro-actions {
     display: flex;
     align-items: center;
@@ -62,9 +67,7 @@
     flex-wrap: wrap;
     gap: 10px 24px;
   }
-  .secondary-actions .text-action {
-    min-height: 44px;
-  }
+
   .product-work {
     padding-block: 32px 18px;
     border-top: 1px solid var(--rule);
@@ -79,46 +82,7 @@
   .product-work .section-heading > p {
     font-size: 1rem;
   }
-  .product-work .product-index p:not(.product-context) {
-    font-size: 1rem;
-  }
-  .product-index {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-  }
-  .product-index article {
-    display: flex;
-    flex-direction: column;
-    padding-block: 4px 26px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .product-index h3 {
-    font-size: 1.4375rem;
-    line-height: 1.25;
-    max-width: 24ch;
-  }
-  .product-index h3 a {
-    text-decoration: none;
-  }
-  .product-index h3 svg {
-    width: 20px;
-    margin-left: 8px;
-    vertical-align: middle;
-    transform: rotate(-40deg);
-  }
-  .product-index h3 a:hover {
-    text-decoration: underline;
-  }
-  .product-index p {
-    font-size: 0.875rem;
-    margin-top: 16px;
-  }
-  .product-index .product-context {
-    color: var(--muted);
-    font-size: 0.8125rem;
-    margin-top: 14px;
-  }
+
 
   .lifecycle-section {
     margin-top: 42px;
@@ -262,9 +226,15 @@
     grid-template-columns: 1fr 1fr;
     gap: 70px;
     padding: 42px 36px;
-    background: var(--soft);
-    border: 1px solid var(--rule);
-    border-radius: 6px;
+    --ground: #122b54;
+    --surface: #122b54;
+    --ink: #f2f6ff;
+    --muted: #d4e1fb;
+    --accent: #b4caff;
+    --accent-ink: #122b54;
+    --rule: #7795c3;
+    color: var(--ink);
+    background: var(--ground);
   }
   .research-letter h2 {
     font-size: clamp(2.125rem, 4vw, 3rem);
@@ -350,12 +320,7 @@
     .identity-line {
       gap: 28px;
     }
-    .product-index {
-      gap: 24px;
-    }
-    .product-index h3 {
-      font-size: 1.3125rem;
-    }
+
     .lifecycle-controls {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -383,21 +348,16 @@
     .product-intro {
       display: flex;
       flex-direction: column;
-      padding-block: 20px 32px;
+      padding: 0;
     }
-    /* Keep bio and role adjacent in reading order; surface actions before the quiet role line. */
-    .product-intro .role-line {
-      order: 1;
-    }
+
     .identity-line {
       display: block;
     }
     .product-thesis {
       margin-top: 20px;
     }
-    .product-intro-copy {
-      margin-bottom: 28px;
-    }
+
     .intro-actions {
       margin-top: 18px;
       gap: 10px 24px;
@@ -405,20 +365,7 @@
     .product-work {
       padding-top: 28px;
     }
-    .product-index {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    .product-index article {
-      padding-bottom: 22px;
-    }
-    .product-index h3 {
-      font-size: 1.5rem;
-      max-width: 28ch;
-    }
-    .product-index p {
-      margin-top: 12px;
-    }
+
 
     .lifecycle-section {
       margin-top: 26px;

@@ -1,0 +1,20 @@
+---
+import type { products as productRecords } from "../data/product-practice";
+import ProductDetails from "./ProductDetails.astro";
+import "../styles/product-dialog.css";
+interface Props { products: readonly (typeof productRecords)[number][]; idPrefix: string; }
+const { products, idPrefix } = Astro.props;
+---
+{products.map(product => (
+  <dialog class="product-dialog" id={`${idPrefix}-${product.anchor}-dialog`} aria-labelledby={`${idPrefix}-${product.anchor}-title`} data-product-dialog data-pagefind-ignore>
+    <header class="product-dialog-header">
+      <div><h2 id={`${idPrefix}-${product.anchor}-title`}>{product.name}</h2><p>{product.context}</p></div>
+      <button type="button" class="product-dialog-close" data-product-close aria-label="Close product details" autofocus>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+      </button>
+    </header>
+    <div class="product-dialog-body" tabindex="0" role="region" aria-label={`${product.name} details`}><ProductDetails product={product} variant="dialog" /></div>
+    <footer class="product-dialog-footer"><a href={`/work/products/${product.anchor}/`}>Open full page</a><button type="button" class="product-dialog-done button primary" data-product-close>Close</button></footer>
+  </dialog>
+))}
+<script>import "../scripts/product-dialog";</script>

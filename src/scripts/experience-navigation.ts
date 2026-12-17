@@ -18,6 +18,26 @@ if (root && index && scroller) {
   let pointerWithin = false;
   let pauseUntil = 0;
 
+  function measureIndex() {
+    if (!root || !index || !scroller) return;
+    // Measure the candidate layout, not the previous fallback, on every resize.
+    root.removeAttribute('data-experience-sticky');
+    const fontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const headerInset = header && getComputedStyle(header).position === 'sticky'
+      ? header.getBoundingClientRect().height : 0;
+    const horizontal = scroller.scrollWidth > scroller.clientWidth + 1;
+    const firstHeight = links[0]?.getBoundingClientRect().height ?? 0;
+    // A horizontal strip needs a complete row and three reading lines below it.
+    // A vertical rail must additionally contain at least two complete records.
+    const fits = horizontal
+      ? scroller.scrollHeight <= scroller.clientHeight + 1 &&
+        innerHeight - headerInset - index.getBoundingClientRect().height >= 6 * fontSize
+      : scroller.clientHeight >= 2 * firstHeight;
+    root.dataset.experienceSticky = String(fits);
+    root.style.setProperty('--career-index-height', `${index.getBoundingClientRect().height}px`);
+    schedule();
+  }
+
   function follow(link: HTMLAnchorElement) {
     if (
       !index ||
@@ -51,8 +71,11 @@ if (root && index && scroller) {
       header && getComputedStyle(header).position === "sticky"
         ? header.getBoundingClientRect().bottom
         : 0;
-    const readingLine =
-      headerBottom + Math.min((innerHeight - headerBottom) * 0.2, 160);
+    const stacked = getComputedStyle(root!.querySelector('.experience-layout')!).display !== 'grid';
+    const occlusion = stacked && getComputedStyle(index!).position === 'sticky'
+      ? Math.max(headerBottom, index!.getBoundingClientRect().bottom)
+      : headerBottom;
+    const readingLine = occlusion + Math.min((innerHeight - occlusion) * 0.2, 160);
     let next = 0;
     roles.forEach((role, position) => {
       if (role && role.getBoundingClientRect().top <= readingLine)
@@ -110,11 +133,14 @@ if (root && index && scroller) {
     if (reducedMotion.matches) stopFollow();
   });
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule, { passive: true });
+  window.addEventListener("resize", measureIndex, { passive: true });
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureIndex).observe(index);
+  else window.addEventListener('resize', measureIndex, { passive: true });
   root.addEventListener("toggle", schedule, true);
-  document.fonts?.ready.then(schedule);
+  document.fonts?.ready.then(measureIndex);
   // Deliberately no IntersectionObserver dependency: native scrolling and the
   // same lightweight read-line check also work in older/limited browsers.
+  measureIndex();
   update();
   index.dataset.experienceReady = "true";
 }

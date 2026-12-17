@@ -1,0 +1,97 @@
+---
+import Arrow from "./Arrow.astro";
+import archive from "../data/portfolio-archive.json";
+
+interface Props {
+  level?: "h2" | "h3";
+  showHeading?: boolean;
+}
+const { level = "h3", showHeading = true } = Astro.props;
+const Heading = level;
+const excerpts = [
+  {
+    id: "remi-ojo-jr-mba-mmai",
+    quote: "Naren demonstrated exceptional proficiency in Python development, analytics, large language models (LLMs), and database management.",
+  },
+  {
+    id: "andrew-freeman",
+    quote: "Furthermore, his willingness to share knowledge and collaborate with others greatly contributed to our team's success.",
+  },
+];
+const featured = excerpts.map(item => {
+  const record = archive.recommendations.find(record => record.id === item.id);
+  if (!record || !record.paragraphs.some(paragraph => paragraph.includes(item.quote))) {
+    throw new Error(`Recommendation excerpt does not match the source: ${item.id}`);
+  }
+  return { ...record, quote: item.quote };
+});
+---
+
+<section class="profile-recommendations" aria-labelledby="profile-recommendations-title" data-featured-recommendations>
+  {showHeading && <Heading id="profile-recommendations-title">Recommendations</Heading>}
+  {featured.map(item => (
+    <figure data-recommendation-excerpt={item.id}>
+      <blockquote><p>{item.quote}</p></blockquote>
+      <figcaption>
+        <strong>{item.name}</strong>
+        <span>{item.date}</span>
+        <p>{item.relationship}</p>
+      </figcaption>
+    </figure>
+  ))}
+  <a class="text-action" href="/community/#recommendations">Read all recommendations <Arrow /></a>
+</section>
+
+<style>
+  .profile-recommendations {
+    max-width: min(60ch, 36rem);
+    margin-block: 36px 0;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+  }
+  .profile-recommendations :is(h2, h3) {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  .profile-recommendations figure {
+    margin: 0;
+    padding-block: 24px;
+  }
+  .profile-recommendations figure + figure {
+    border-top: 1px solid var(--rule);
+  }
+  .profile-recommendations blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.1875rem;
+    line-height: 1.7;
+  }
+  .profile-recommendations blockquote p {
+    margin: 0;
+  }
+  .profile-recommendations figcaption {
+    margin-top: 16px;
+    color: var(--muted);
+    font-family: var(--body);
+    font-size: .9375rem;
+    line-height: 1.65;
+  }
+  .profile-recommendations figcaption strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .profile-recommendations figcaption p {
+    margin: 4px 0 0;
+  }
+  @media (max-width: 700px) {
+    .profile-recommendations blockquote {
+      font-size: 1.0625rem;
+    }
+  }
+</style>

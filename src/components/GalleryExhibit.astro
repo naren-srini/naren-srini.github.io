@@ -1,0 +1,21 @@
+---
+import type { products } from "../data/product-practice";
+import { productCopy } from "../lib/editorial";
+import GalleryArt from "./GalleryArt.astro";
+
+interface Props { product: (typeof products)[number]; index?: number; idPrefix?: string; quickView?: boolean; }
+const {product,index=0,idPrefix="work",quickView=false}=Astro.props;
+const kinds=["advisor","benefits","voice"] as const;
+---
+<article class:list={["gallery-exhibit",`exhibit-${product.anchor}`]} data-product-preview data-project={product.anchor}>
+  <div class="exhibit-visual"><GalleryArt kind={kinds[index]} /></div>
+  <div class="exhibit-copy">
+    <h3><a href={`/work/products/${product.anchor}/`}>{product.name}</a></h3>
+    <p class="product-context">{product.context}</p>
+    <p class="project-contribution">{productCopy[product.anchor]?.summary ?? product.contribution}</p>
+    <div class="exhibit-actions">
+
+      {quickView && <button type="button" hidden class="text-action quick-view" data-product-open={`${idPrefix}-${product.anchor}-dialog`} aria-label={`Quick view: ${product.name}`}>Quick view</button>}
+    </div>
+  </div>
+</article>

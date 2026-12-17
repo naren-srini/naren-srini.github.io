@@ -269,7 +269,7 @@
     font-size: 0.875rem;
   }
   .rcase-source-note a {
-    white-space: nowrap;
+    white-space: normal;
   }
   .rcase-abstract {
     margin-top: 30px;

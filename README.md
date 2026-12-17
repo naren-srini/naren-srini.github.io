@@ -1,96 +1,67 @@
-# Naren Srini — Research, design & AI product engineering
+# Naren Srini — Research Gallery
 
-A static Astro portfolio built around Naren’s engineering practice: customer and domain discovery, exploratory research, product/UX design, engineering, evaluation, production and a maintainable handover. AstroPaper provides the publishing foundation; the active layouts and visual identity are custom.
+Static Astro portfolio with native navigation, original SVG/CSS graphics, self-hosted fonts, progressive enhancement and Pagefind search. AstroPaper supplies the publishing foundation; the gallery identity and content architecture are custom.
 
-## Review the three connected pages
+## Pages
 
-- `/` — personal introduction, named Manulife product contributions, an interactive product lifecycle, technical practice and research entrance.
-- `/about/` — canonical personal journey and full profile; `/story/` remains a compatible reading path through physical products, digital interfaces, smart infrastructure, industrial data and applied AI.
-- `/research/safety-signals/` — a Responsible AI case study with reported evaluation scope, full supplied abstract, math rendering and an illustrative policy explorer.
+- `/`: the research-to-production thesis, automatic graphics, approved biography, career highlights and a qualified research invitation. Product exhibits belong to Work, not Home.
+- `/work/`: three selected product contributions, native quick views and ordinary full-page links.
+- `/research/` and `/research/safety-signals/`: original publication records and an explicitly illustrative policy explorer.
+- `/experience/`, `/about/`, `/connect/`: the full chronology, approved biography/education/delivery practice, and the supplied LinkedIn/GitHub channels.
+- Projects, Community and Credentials retain public archive records. Search provides indexed discovery and a static browsing directory. Contact redirects to Connect; Story remains an About-canonical legacy reading route.
 
-The full experience, research, projects, community, credentials and original biography remain available. No original source detail has been replaced by the curated entrances.
+## Development
 
-## Development and production preview
-
-Use a Node version meeting `package.json`’s engines requirement, plus pnpm. Keep `pnpm-lock.yaml`.
+Use Node meeting `package.json`'s engines requirement and the declared pnpm version. Retain the lockfile and font license notices.
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev --host 127.0.0.1 --port 4324
 ```
 
-For the production version, including full-text search:
+For a production preview with search:
 
 ```sh
 pnpm build
 pnpm preview --host 127.0.0.1 --port 4325
 ```
 
-The preview is local, not the live GitHub Pages site. Astro may warn that the reserved posts/pages collections contain no Markdown files; this is intentional while original manuscripts have not been supplied.
+An empty reserved posts/pages collection produces expected Astro content-loader notices. The preview is local, not the live Pages site. If the default corporate registry requires credentials, use a command-scoped public-registry override rather than changing global configuration.
 
-If a corporate default registry requires credentials, use a command-scoped override for this personal project rather than changing global configuration:
+## Facts and disclosure
+
+`src/data/profile.json`, `experience.json`, `portfolio-archive.json` and `product-practice.ts` own supplied facts. `src/lib/editorial.ts` owns the user-approved biography. Preserve the original publication statuses and abstracts, attribution, source URLs and “Group Benefits Knowedgebot”. The AAAI entry is a submission, not an accepted paper; Advisor work is a team contribution. Do not assign role-wide tools/results to individual products or invent confidential architecture, customer data, a résumé, personal email or availability claims. See `CONTENT_PROVENANCE.md` and `PRODUCT.md`.
+
+## Fresh QA
+
+`QUALITY.md` is the only current acceptance contract. Previous tests, check scripts, outstanding-failure ledgers, QA receipts and the old workflow were archived outside the repository. Their passing totals and outstanding counts are not current evidence.
+
+With an isolated Python environment containing Playwright 1.65.3 and Chrome installed:
 
 ```sh
-pnpm install --registry=https://registry.npmjs.org
+PORTFOLIO_PYTHON="$HOME/.hermes/tools/frontend-playwright/bin/python" pnpm quality
 ```
 
-## Content and evidence
+The runner performs lint, standalone TypeScript, Astro/Pagefind build, fresh Node security/policy tests, every generated internal link/asset/fragment, the complete fresh Python suite and dependency audit. It uses an owned Python loopback server for the real `dist/` files and 404 document, and stops only that server; an existing Astro preview is untouched. No test skip, missing count or mid-run source mutation is accepted. Reports, per-test outcomes, screenshots and selected traces go to ignored `artifacts/` and are uploaded by CI.
 
-- `src/data/experience.json` — the full supplied LinkedIn Experience, with 13 roles, original metrics, dates and overlapping positions.
-- `src/data/profile.json` — supplied biography, background, education, skills, languages, credentials, courses and recognition.
-- `src/data/portfolio-archive.json` — approved publication abstracts/status, projects, community roles and verbatim visible recommendations.
-- `src/data/product-practice.ts` — the user’s named Manulife products and full-lifecycle practice. Preserve the exact supplied product spelling until content review.
-- `src/content/work/` — public work narratives with role-specific outcomes and source links.
-- `docs/content-evidence.md` — the source-to-copy mapping and limits for the new narrative.
-- `docs/portfolio-direction.md` — research on the aspirational reference and the adaptation strategy; subsequent user-supplied contribution details are recorded in PRODUCT.md and the evidence map.
-
-Keep role-wide results and tools attached to the role that reported them; do not infer product-specific architecture or results. The Responsible AI entry remains a **Submission**, not an accepted paper. Its reported metrics concern Product A’s boundary-prompt population, not every product or prompt.
-
-The explorer is an authored educational illustration: no live model, private thresholds, real customer prompts, backend, interaction requests or saved scenario data. Its rules do not reproduce the submission’s implementation or evaluation. The appearance preference alone is stored locally when storage is available.
-
-No résumé, portrait, public email, internal diagram, private dataset or standalone technical manuscript has been fabricated. The recommendation marked Off and private credential identifiers are omitted. See `CONTENT_PROVENANCE.md`.
-
-## Implementation
-
-- `src/layouts/PortfolioLayout.astro` — shared metadata, navigation, system-aware appearance and footer.
-- `src/styles/portfolio.css` — shared semantic palette, typography, controls and responsive layout.
-- `src/styles/studio.css`, `story.css`, `research-case.css` — the three connected surfaces.
-- `src/scripts/product-lifecycle.ts` — progressive-enhancement lifecycle selection, keyboard-operable with readable no-JavaScript content.
-- `src/components/ResearchExplorer.astro`, `src/lib/research-policy.mjs` — educational policy UI and deterministic validated rules.
-- `src/scripts/portfolio-search.ts` — Pagefind production search with local profile fallback, including the new story and products.
-- `src/scripts/portfolio-theme.ts` — System/Light/Dark with explicit override and storage-failure handling.
-
-Markdown/MDX, code highlighting and KaTeX are configured. Renderer fixtures stay in tests, not published demo articles.
-
-## Verification
-
-Browser tests use fresh Chrome contexts, not the user’s browser profile. With the existing isolated Hermes runtime and the production preview running:
+For focused checks against an existing production preview:
 
 ```sh
-PORTFOLIO_URL=http://127.0.0.1:4325 "$HOME/.hermes/tools/frontend-playwright/bin/python" -m unittest discover -s tests -p 'test_*.py' -v
 node --test tests/*.test.mjs
-python scripts/check_internal_links.py
-pnpm lint
+python3 scripts/validate_site.py
+PORTFOLIO_URL=http://127.0.0.1:4325 "$HOME/.hermes/tools/frontend-playwright/bin/python" -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-Coverage includes the three-page reading path, product anchors, all supplied archive details, research status/results, all four illustrative policy actions, keyboard controls, reset, no-JavaScript reading, search/fallback, appearance persistence/storage failure, reduced motion and responsive layouts. It is not a physical-device test or comprehensive accessibility audit.
+Browser tests use isolated contexts, never the user's profile. Coverage is automated behavior, responsive geometry and solid-background text contrast, not a physical-device, screen-reader or comprehensive WCAG audit. Negative mutations prove key validators reject broken states.
 
-To capture review evidence after a build:
+## Release approval and CI
 
 ```sh
-PORTFOLIO_URL=http://127.0.0.1:4325 "$HOME/.hermes/tools/frontend-playwright/bin/python" scripts/capture_refresh.py
+python3 scripts/review_gate.py
 ```
 
-Captures and measurements are development artifacts under `.impeccable/review/`, not website content.
+This separate gate intentionally fails until a trusted maintainer supplies `.release-review.json` following an independent whole-candidate source, editorial, visual and test-quality review. See `QUALITY.md` for the approval schema and limitations. Approval is bound to the current source fingerprint; missing, narrow, stale or blocked reviews cannot authorize release. Never create a fake approval to turn the gate green.
 
-`public/social.png` is original browser-rendered typography from `scripts/render_social.py`, not generated photography. Its authored-origin provenance is embedded. If regenerating it, re-embed that origin with the available Impeccable asset tool before shipping. The active Figtree and JetBrains Mono fonts are self-hosted; retain their package license notices.
+`.github/workflows/portfolio.yml` runs the fresh automated gates on PRs and main. Pages deployment is main-only and depends on **both** automated acceptance and independent review. The workflow is JSON syntax, which is valid YAML and can be parsed exactly with the standard library. Actions are SHA-pinned; builds use Node 26.14.0 and pnpm 12.15.0. A local pass does not establish remote CI success, publication or live correctness.
 
-## Publication boundary
-
-The user authorized publishing `redesign/zero-to-one` and opening a pull request into `main` for review. Approval to merge, change Pages settings or deploy is separate; the PR is not auto-merged.
-
-`.github/workflows/portfolio.yml` validates pull requests with locked dependency installation, lint, Node regression tests, the complete Astro/Pagefind build and generated-link checks. Artifact upload and deployment are restricted to `main` push/manual runs, never PRs. Actions are pinned to verified commit SHAs; Node 26.14.0 and pnpm 12.15.0 match the tested environment.
-
-Before merging the publishing PR, set **Settings → Pages → Build and deployment → Source → GitHub Actions**. The previously observed setting is legacy publishing from `main` at `/`, which does not build Astro. No Pages setting was changed while preparing the PR. After the approved merge, the workflow builds `dist` and deploys it to https://naren-srini.github.io/. A manual main-branch run is also available. This is a username site: do not add a project-site base path. The earlier `deployment/github-pages.yml` remains an inactive reference, not a second active workflow.
-
-Original source history and the upstream template remain archived outside the shipped pages. AstroPaper’s MIT license remains in LICENSE, and the original portfolio license remains under `archive/legacy-site/`.
+This QA reset does not itself commit, push, deploy or change hosting settings. Retain AstroPaper's MIT LICENSE and the original license under `archive/legacy-site/`.

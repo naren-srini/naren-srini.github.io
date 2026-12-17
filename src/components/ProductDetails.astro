@@ -1,66 +1,26 @@
 ---
 import type { products } from "../data/product-practice";
+import { productCopy } from "../lib/editorial";
+import GalleryArt from "./GalleryArt.astro";
 import "../styles/product-dialog.css";
-
-interface Props {
-  product: (typeof products)[number];
-  variant?: "page" | "dialog";
-}
-const { product, variant = "page" } = Astro.props;
-const Heading = variant === "page" ? "h2" : "h3";
-const sections = [
-  ["Business context", product.details.businessContext],
-  ["What I contributed", product.details.contribution],
-  ["Delivery", product.details.delivery],
-
-  // Keep the source record unchanged; the removed role block is now a link.
-  [
-    "Scope of this overview",
-    product.details.sourceBoundary.replace(
-      "The role responsibilities above are not product-specific claims. ",
-      ""
-    ),
-  ],
-].filter(([, body]) => body);
+interface Props {product:(typeof products)[number];variant?:"page"|"dialog";}
+const {product,variant="page"}=Astro.props;
+const Heading=variant==="page"?"h2":"h3";
+const kind=product.anchor==="advisor-underwriting"?"advisor":product.anchor==="group-benefits"?"benefits":"voice";
+const sections=[
+ ["What I contributed",productCopy[product.anchor]?.contribution ?? product.details.contribution],
+ ["Business context",product.details.businessContext],
+ ["Delivery",product.details.delivery],
+ ["Details not shared",product.details.sourceBoundary.replace("The role responsibilities above are not product-specific claims. ","")],
+].filter(([,body])=>body);
 ---
-
-<article
-  class:list={[
-    "product-details",
-    { "product-details-page": variant === "page" },
-  ]}
->
-  {
-    variant === "page" && (
-      <header class="page-opening product-detail-opening">
-        <h1>{product.name}</h1>
-        <p>{product.context}</p>
-        <p class="product-detail-status">{product.status}</p>
-      </header>
-    )
-  }
-  <div class="product-detail-sections">
-    {
-      sections.map(([title, body]) => (
-        <section>
-          <Heading>{title}</Heading>
-          <p>{body}</p>
-        </section>
-      ))
-    }
-    <div class="product-detail-sources">
-      <ul>
-        <li>
-          <a href="/experience/">Full role responsibilities and context</a>
-        </li>
-        {
-          product.details.sources.map(source => (
-            <li>
-              <a href={source.url}>{source.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </div>
+<article class:list={["product-details",{"product-details-page":variant==="page"}]}>
+ {variant==="page"&&<>
+  <header class="page-opening product-detail-opening"><h1>{product.name}</h1><p>{product.context}</p><p>{productCopy[product.anchor]?.summary ?? product.contribution}</p><p class="source-note">{product.status}</p></header>
+  <div class="product-detail-art"><GalleryArt kind={kind} /></div>
+ </>}
+ <div class="product-detail-sections">
+  {sections.map(([title,body])=><section><Heading>{title}</Heading><p>{body}</p></section>)}
+  <div class="product-detail-sources"><Heading>Related experience</Heading><ul>{variant==="dialog"&&<li><a href="/experience/">Full role responsibilities and context</a></li>}{product.details.sources.map(source=><li><a href={source.url}>{source.label}</a></li>)}</ul></div>
+ </div>
 </article>

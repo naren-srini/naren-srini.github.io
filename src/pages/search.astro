@@ -1,12 +1,13 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 ---
-<PortfolioLayout searchable={false} noindex={true} title="Search — Naren Srini" description="Search public work summaries on agentic systems, evaluation, observability and research-to-production engineering.">
-  <section class="page-opening"><h1>Search</h1><p>Search research, experience, projects and the full professional profile. Try “HarmBench”, “observability” or “microgrid”.</p></section>
-  <form id="work-search" class="search-form" role="search"><label for="search-query">Search public work</label><div><input id="search-query" name="q" type="search" maxlength="200" autocomplete="off" placeholder="What are you interested in?" /><button type="submit" class="button primary">Search</button></div></form>
-  <p id="search-status" class="search-status" role="status" aria-live="polite">Enter a topic to begin.</p>
+<PortfolioLayout searchable={false} noindex={true} title="Search — Naren Srini" description="Search Naren Srini’s product contributions, research, career history, engineering projects, skills, credentials and community work.">
+  <section class="page-opening"><h1>Search</h1><p>Search the portfolio by topic, such as “observability” or “microgrid”.</p></section>
+  <form id="work-search" class="search-form" role="search"><label for="search-query">Search the portfolio</label><div><input id="search-query" name="q" type="search" maxlength="200" autocomplete="off" placeholder="Try observability or microgrid" /><button type="submit" class="button primary">Search</button></div></form>
+  <p id="search-status" class="search-status" role="status" aria-live="polite">Enter a topic, skill or project to begin.</p>
   <ul id="search-results" class="search-results"></ul>
-  <noscript><p class="search-status">Search needs JavaScript. You can still <a href="/work/">browse all selected work</a>.</p></noscript>
+  <noscript><p class="search-status">Enable JavaScript to search, or browse the sections below.</p></noscript>
+  <section class="section search-directory"><div class="section-heading"><h2>Browse by section</h2></div><nav class="section-nav" aria-label="Browse by section"><a href="/work/">Product contributions</a><a href="/research/">Research &amp; publications</a><a href="/experience/">Career record</a><a href="/projects/">Project archive</a><a href="/community/">Community &amp; recommendations</a><a href="/credentials/">Learning &amp; credentials</a></nav></section>
   <script>import "../scripts/portfolio-search";</script>
 </PortfolioLayout>
 <style>

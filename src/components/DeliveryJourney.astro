@@ -1,5 +1,6 @@
 ---
 import { lifecycle } from "../data/product-practice";
+import { lifecycleCopy } from "../lib/editorial";
 import Arrow from "./Arrow.astro";
 import "../styles/delivery-journey.css";
 const reading = {
@@ -16,6 +17,7 @@ const reading = {
     label: "Read about my product-building approach",
   },
 };
+const stages = lifecycle.map(step => ({ ...step, ...lifecycleCopy[step.id] }));
 ---
 
 <section
@@ -44,7 +46,7 @@ const reading = {
       <div class="delivery-guide__scroller" data-delivery-scroller>
         <ol>
           {
-            lifecycle.map((step, index) => (
+            stages.map((step, index) => (
               <li>
                 <a href={`#delivery-${step.id}`} data-delivery-link={step.id}>
                   <span class="delivery-guide__number" aria-hidden="true">
@@ -76,8 +78,9 @@ const reading = {
     </nav>
     <div class="delivery-chapters">
       {
-        lifecycle.map((step, index) => {
-          const link = reading[step.id as keyof typeof reading];
+        stages.map((step, index) => {
+          const link = step.id === "handover" && Astro.url.pathname === "/about/"
+            ? undefined : reading[step.id as keyof typeof reading];
           return (
             <article
               class="delivery-chapter"
@@ -93,12 +96,12 @@ const reading = {
                 <p class="delivery-chapter__description">{step.description}</p>
                 <p class="delivery-chapter__output">
                   <>
-                    <strong>What this creates</strong>
+                    <strong>Deliverable</strong>
                     <span>{step.output}</span>
                   </>
                 </p>
                 {link && (
-                  <a class="delivery-chapter__reading" href={link.href}>
+                  <a id={step.id === "research" ? "story-research-title" : undefined} class="delivery-chapter__reading" href={link.href}>
                     {link.label}
                     <Arrow />
                   </a>

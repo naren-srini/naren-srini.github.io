@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "approved": true,
+  "candidate_sha256": "0319856036e43b12b1d8983cce7f09abdcbd32f5610091c77ab7f454b358476c",
+  "reviewer": "Independent source/test-quality reviewer sa-0-1b25e72d (gpt-6.1-sol); Independent editorial reviewer sa-1-ddc66385 (gpt-6.1-sol); Independent visual/interaction reviewer sa-2-21f0f14a (gpt-6.1-sol)",
+  "reviewed": ["source", "editorial", "visual", "test-quality"],
+  "open_blockers": [],
+  "review_basis": "Three independent whole-candidate scope reviews; clean-checkout full quality pass, source hashes and staged diff independently verified. Trusted-maintainer attestation; not cryptographic reviewer authentication.",
+  "limits": [
+    "No comprehensive WCAG, physical-device or cross-browser certification.",
+    "GitHub CI and live deployment are verified after this source approval."
+  ]
+}

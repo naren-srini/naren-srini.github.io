@@ -1,0 +1,265 @@
+/* Home is a continuous personal introduction; full records remain optional. */
+.home-start svg {
+  transform: rotate(90deg);
+}
+
+
+.home-overview {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
+  gap: clamp(32px, 5vw, 80px);
+  padding-block: 74px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.home-section-lead h2 {
+  margin: 0 0 24px;
+  max-width: 12ch;
+}
+
+.home-section-lead > p {
+  max-width: 30ch;
+  margin: 0 0 24px;
+  font-size: 1.125rem;
+}
+
+.home-section-lead .home-origin {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.65;
+}
+
+.home-about-copy,
+.home-career {
+  min-width: 0;
+}
+
+.home-about .story-bio {
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+.home-about .story-bio p {
+  margin: 0 0 20px;
+  max-width: 72ch;
+}
+
+.home-about-copy > .text-action {
+  margin-top: 8px;
+}
+
+.home-experience {
+  border-bottom: 0;
+}
+
+.home-recommendations {
+  align-items: start;
+}
+
+.home-recommendations .home-section-lead h2 {
+  max-width: none;
+  font-size: clamp(1.75rem, 2.4vw, 2.5rem);
+}
+
+.home-recommendations .profile-recommendations {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.home-career-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-career-list > li {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, .75fr) minmax(0, 2fr);
+  gap: 16px 24px;
+  padding-block: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.home-role-date {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-role-copy {
+  min-width: 0;
+}
+
+.home-role-copy h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.home-role-copy h3 a {
+  text-decoration: none;
+}
+
+.home-role-copy h3 a:hover {
+  text-decoration: underline;
+}
+
+.home-role-company {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.home-role-summary {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.home-career-note {
+  margin: 8px 0 12px;
+}
+
+.home-research {
+  margin-top: 0;
+}
+
+.home-research .home-research-question {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  line-height: 1.55;
+  max-width: 28ch;
+}
+
+.home-research .gallery-art svg {
+  max-height: 180px;
+}
+
+.home-research-record {
+  padding-top: 8px;
+}
+
+.home-connect {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px 64px;
+  align-items: center;
+  padding-block: 18px 32px;
+}
+
+.home-connect h2 {
+  margin: 0 0 20px;
+}
+
+.home-connect p {
+  max-width: 56ch;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.home-connect-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+@media (min-width: 1000px) and (min-height: 641px) {
+  .home-experience > .home-section-lead {
+    position: sticky;
+    top: calc(var(--site-header-height) + 32px);
+    align-self: start;
+  }
+}
+
+@media (max-width: 1000px) {
+  .home-recommendations {
+    grid-template-columns: 1fr;
+  }
+
+  .home-overview {
+    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+    gap: 32px;
+  }
+
+  .home-career-list > li {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .home-connect {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 700px) {
+  .home-overview {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 48px;
+  }
+
+  .home-section-lead h2 {
+    max-width: none;
+    margin-bottom: 18px;
+  }
+
+  .home-section-lead > p {
+    max-width: 46ch;
+    margin-bottom: 12px;
+  }
+
+  .home-section-lead .home-origin {
+    font-size: 1.2rem;
+  }
+
+  .home-about .story-bio {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  .home-career-list > li {
+    padding-block: 24px;
+  }
+
+  .home-research-record {
+    padding-top: 0;
+  }
+
+  .home-connect {
+    grid-template-columns: 1fr;
+    padding-block: 0 24px;
+    gap: 24px;
+  }
+
+  .home-connect p {
+    font-size: 1.0625rem;
+  }
+
+  .home-connect-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+  }
+}
+
+@media print {
+  .home-overview,
+  .home-connect {
+    display: block;
+    padding-block: 24px;
+  }
+
+  .home-experience > .home-section-lead {
+    position: static;
+  }
+
+  .home-career-list > li {
+    break-inside: avoid;
+  }
+}

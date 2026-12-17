@@ -6,6 +6,8 @@ allowBuilds:
 
 # Narrow remediation for the locked advisory versions; do not upgrade unrelated consumers.
 overrides:
+  # Patch the locked semver version without upgrading unrelated consumers.
+  semver@7.8.5: 7.8.6
   cross-spawn@7.0.6: 7.1.1
   fflate@0.7.3: 0.7.5
   fast-xml-parser@5.12.0: 5.12.1

@@ -1,4 +1,4 @@
-# Content evidence for the three-page prototype
+# Content evidence (initial prototype and later release)
 
 ## Source hierarchy
 - src/data/experience.json: structured transcription of the user's previously supplied LinkedIn Experience; preserve all 13 roles and source links. Role-wide metrics remain role-wide.
@@ -17,8 +17,8 @@
 - Systems integration and exploratory analysis: CBS Inc./@Assist, 2021–2022, overlapping roles preserved; architecture, client/stakeholder demonstrations, IoT/computer vision/time-series data, React/TypeScript and data infrastructure.
 - Customer/UX/business perspective: Business Setup Worldwide, 2018–2019; client meetings, web-content strategy, architecture, CRM, user web-experience analysis, process design and training.
 - Early product thinking: Forge Innovation & Ventures, 2017–2018; technically feasible products/use cases, entrepreneurs, Android/IoT, hardware lab. Manufacturing, quality and supply-chain exposure: Best Engineers, 2017.
-- Responsible AI case: first publication abstract; Submission to AAAI 2027 Innovative Applications of AI; Product A boundary-prompt population, 297 prompts, 178 configurations, deterministic cyclic coordinate ascent, five-fold validation; macro-F1 0.4150→0.8920 and accuracy 0.6498→0.8923 as reported. No public PDF or code link supplied. The abstract does not define the author's individual share; do not invent a sole-authorship or lead-researcher claim.
+- Responsible AI case: first publication abstract; Submission to AAAI 2027 Innovative Applications of AI; Product A boundary-prompt population, 297 prompts, 178 configurations, deterministic cyclic coordinate ascent, five-fold validation; macro-F1 0.4150→0.8920 and accuracy 0.6498→0.8923 as reported. The approved archive now includes the arXiv preprint link https://arxiv.org/abs/2612.08332; this does not establish acceptance or supply a separate PDF or code link. The abstract does not define the author's individual share; do not invent a sole-authorship or lead-researcher claim.
 - Interactive explorer: synthetic authored educational rules, not a reproduction, real model, employer policy or benchmark computation.
 
 ## Publication scope
-Local reviewable prototype authorized. No new public deployment or push. No new internal traces, proprietary diagrams, prompts, customer data, portrait, resume, contact email, standalone research manuscripts or metrics. Sources remain available through existing archive links.
+The initial authorization was for a local reviewable prototype only, with no public deployment or push; that prototype-only restriction is historical. The user later explicitly authorized resolving blockers, tests, independent review and publication, subject to fresh automated gates and a new whole-candidate, source-bound independent approval. Earlier approval cannot authorize changed source. No new internal traces, proprietary diagrams, prompts, customer data, portrait, resume, contact email, standalone research manuscripts or metrics are authorized. Sources remain available through existing archive links.

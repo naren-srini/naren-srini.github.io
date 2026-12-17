@@ -1,0 +1,21 @@
+---
+import type { products } from "../data/product-practice";
+import Arrow from "./Arrow.astro";
+interface Props {
+  product: (typeof products)[number];
+  headingLevel?: "h2" | "h3";
+  featured?: boolean;
+  idPrefix: string;
+}
+const { product, headingLevel = "h3", featured = false, idPrefix } = Astro.props;
+const Heading = headingLevel;
+---
+<article class:list={["product-record", { "product-record--featured": featured }]} data-product-preview data-project={product.anchor}>
+  <div class="project-copy">
+    <Heading>{product.name}</Heading>
+    <p class="product-context">{product.context}</p>
+    <p class="project-contribution">{product.contribution}</p>
+
+    <a class="product-read text-action" data-product-open={`${idPrefix}-${product.anchor}-dialog`} href={`/work/products/${product.anchor}/`} aria-label={`Explore ${product.name}`}>Explore <Arrow /></a>
+  </div>
+</article>

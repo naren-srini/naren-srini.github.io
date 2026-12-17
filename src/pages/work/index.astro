@@ -1,78 +1,14 @@
 ---
 import PortfolioLayout from "../../layouts/PortfolioLayout.astro";
 import ProductPreviews from "../../components/ProductPreviews.astro";
+import Arrow from "../../components/Arrow.astro";
 import { work } from "../../data/work";
-
-const evidencePointers: Record<string, string> = {
-  "agentic-systems":
-    "Agent architecture and enterprise integration: role evidence and a named product contribution.",
-  "evaluation-observability":
-    "Evaluation pipelines and production instrumentation: role evidence and the safety-signals research case.",
-  "research-to-production":
-    "Model engineering and delivery: role evidence and the Advisor assistant handover.",
-};
+const evidencePointers:Record<string,string>={"agentic-systems":"Agent architecture, tool use and integration with enterprise services.","evaluation-observability":"Grounding and reasoning evaluations, production instrumentation and safety-policy research.","research-to-production":"Model development, deployment and operational support in industrial analytics and insurance."};
 ---
+<PortfolioLayout title="Work — Naren Srini" description="AI products, system architecture, evaluation and production engineering by Naren Srini, plus earlier projects in embedded systems and IoT.">
+ <section class="page-opening"><h1>AI engineering.</h1><p>Products I’ve helped build at Manulife, alongside architecture, evaluation and production engineering across my roles.</p></section>
+ <section class="work-products" id="products" aria-labelledby="products-heading"><h2 id="products-heading">Product contributions</h2><ProductPreviews idPrefix="work" /><p class="source-note work-boundary">These are team contributions. Internal implementation details aren't shared here.</p></section>
+ <section class="work-engineering" id="engineering-themes" aria-labelledby="engineering-heading"><h2 id="engineering-heading">Engineering work.</h2><p class="engineering-intro">Architecture, evaluation and delivery across my roles.</p>{work.map(item=><a class="work-row" href={`/work/${item.slug}/`}><div><h3>{item.title}</h3></div><p>{evidencePointers[item.slug]}</p><div class="work-meta"><Arrow /></div></a>)}</section>
+ <section class="gallery-contact"><div><h2>Earlier engineering projects.</h2><p>Academic and early projects in embedded systems, renewable energy and IoT.</p></div><a class="button primary" href="/projects/">View the project archive <Arrow /></a></section>
 
-<PortfolioLayout
-  title="Work — Naren Srini"
-  description="Named AI products and engineering overviews from Naren Srini’s research-to-product practice."
->
-  <section class="page-opening">
-    <h1>Work</h1>
-    <p>
-      AI products I’ve helped build. These contribution overviews describe my
-      work within teams; engineering lenses link to the supporting evidence.
-    </p>
-  </section>
-  <nav class="section-nav" aria-label="Work sections">
-    <a href="#products">Products</a><a href="#engineering-themes"
-      >Engineering lenses</a
-    >
-  </nav>
-  <section
-    class="work-products"
-    id="products"
-    aria-labelledby="products-heading"
-  >
-    <h2 id="products-heading" data-motion-reveal>Products</h2>
-    <ProductPreviews idPrefix="work" />
-  </section>
-  <section
-    class="work-engineering"
-    id="engineering-themes"
-    aria-labelledby="engineering-heading"
-    data-motion-reveal
-  >
-    <h2 id="engineering-heading">Engineering lenses</h2>
-
-    {
-      work.map(item => (
-        <a class="work-row" href={`/work/${item.slug}/`}>
-          <>
-            <div>
-              <>
-                <h3>{item.title}</h3>
-                <p class="work-subtitle">{item.subtitle}</p>
-              </>
-            </div>
-            <p>{evidencePointers[item.slug]}</p>
-            <div class="work-meta">
-              {item.focus}
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M5 12h14m-6-6 6 6-6 6"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                />
-              </svg>
-            </div>
-          </>
-        </a>
-      ))
-    }
-  </section>
-  <nav class="section-nav" aria-label="Continue from Work">
-    <a href="/projects/">Historical projects</a>
-    <a href="/connect/">Discuss a role or collaboration</a>
-  </nav>
 </PortfolioLayout>

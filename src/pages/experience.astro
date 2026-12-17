@@ -1,6 +1,7 @@
 ---
 import PortfolioLayout from "../layouts/PortfolioLayout.astro";
 import experience from "../data/experience.json";
+import { roleSummaries } from "../lib/editorial";
 import "../styles/experience.css";
 
 // These appointments share the supplied 2021–2022 period; the index is a
@@ -22,10 +23,10 @@ const overlappingRoles = new Set([
       <h1 data-pagefind-meta="title">Experience</h1>
       <p>My career spans real-time industrial systems and enterprise AI.</p>
     </section>
+    <nav class="section-nav" aria-label="Related evidence"><a href="/about/#practice">My working practice</a></nav>
     <p class="experience-note">
-      Some roles overlap in time; this is a reading order, not a duration chart.
-      Figures are reported outcomes for the roles and measurement contexts
-      shown, not independent benchmarks.
+      Some roles overlap. Reported figures apply to the roles and measurement
+      contexts shown.
     </p>
     <div class="experience-layout">
       <nav
@@ -93,7 +94,7 @@ const overlappingRoles = new Set([
                     </p>
                   )}
                 </header>
-                <p class="entry-intro">{role.summary}</p>
+                <p class="entry-intro">{roleSummaries[role.id] ?? role.summary}</p>
                 <details class="entry-details" open={index < 3}>
                   <summary>Role details and contributions</summary>
                   <div class="detail-body">

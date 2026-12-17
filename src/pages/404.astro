@@ -6,17 +6,15 @@ import PortfolioLayout from "../layouts/PortfolioLayout.astro";
   title="Page not found — Naren Srini"
   searchable={false}
   noindex={true}
+  canonicalPath="/404.html"
 >
   <section class="page-opening">
-    <h1>Page not found</h1><a class="arrow-link" href="/work/"
-      >Return to selected work <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        aria-hidden="true"
-        ><path
-          d="M4 12h16m-6-6 6 6-6 6"
-          stroke="currentColor"
-          stroke-width="1.5"></path></svg
-      ></a>
+    <h1>Page not found</h1>
+    <p>This page doesn’t exist. Check the address or use the links below.</p>
+    <nav class="intro-actions" aria-label="Page recovery">
+      <a class="text-action" href="/research/">Research</a>
+      <a class="text-action" href="/work/">Return to selected work</a>
+      <a class="text-action" href="/search/">Search</a>
+    </nav>
   </section>
 </PortfolioLayout>

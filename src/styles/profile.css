@@ -25,7 +25,7 @@
   }
   .career-context {
     color: var(--muted);
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
   .career-context p {
     margin-bottom: 10px;
@@ -86,7 +86,7 @@
     flex-wrap: wrap;
     gap: 8px 18px;
     margin-block: 22px 10px;
-    font-size: 0.8125rem;
+    font-size: 1rem;
     color: var(--muted);
   }
   .skill-list span {
@@ -103,7 +103,7 @@
   }
   .project-context {
     color: var(--muted);
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
   .project-context p {
     margin-bottom: 12px;
@@ -132,7 +132,7 @@
     flex-wrap: wrap;
     gap: 8px 22px;
     color: var(--muted);
-    font-size: 0.8125rem;
+    font-size: 1rem;
     margin-top: 20px;
   }
   .publication-status {
@@ -168,7 +168,7 @@
   }
   .recommendation-author p {
     margin-top: 12px;
-    font-size: 0.8125rem;
+    font-size: 1rem;
     color: var(--muted);
   }
   .recommendation-entry blockquote {
@@ -181,7 +181,7 @@
     margin-bottom: 22px;
   }
   .recommendation-source {
-    font-size: 0.8125rem;
+    font-size: 1rem;
   }
   .education-entry {
     display: grid;
@@ -310,21 +310,7 @@
   .lab-context p + p {
     margin-top: 16px;
   }
-  .lab-bridge {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 26px;
-    margin-block: 12px 32px;
-    padding: 24px;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    background: var(--soft);
-  }
-  .lab-bridge p {
-    max-width: 55ch;
-    font-size: 0.9375rem;
-  }
+
   @media (max-width: 800px) {
     .career-entry,
     .project-entry,
@@ -386,10 +372,6 @@
     .publication-entry h2 {
       font-size: 1.75rem;
     }
-    .lab-bridge {
-      align-items: start;
-      flex-direction: column;
-      padding: 22px;
-    }
+
   }
 }

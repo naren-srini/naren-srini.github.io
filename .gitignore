@@ -13,6 +13,9 @@ dist/
 # generated types
 .astro/
 
+# Fresh QA evidence is generated, not website source.
+artifacts/
+
 # dependencies
 node_modules/
 

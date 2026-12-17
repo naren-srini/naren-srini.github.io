@@ -57,7 +57,7 @@ function initializeProductDialogs() {
       root.dataset.dialogsReady = "true";
 
       root
-        .querySelectorAll<HTMLAnchorElement>("[data-product-open]")
+        .querySelectorAll<HTMLElement>("[data-product-open]")
         .forEach(trigger => {
           const dialog = document.getElementById(
             trigger.dataset.productOpen ?? ""
@@ -96,7 +96,7 @@ function initializeProductDialogs() {
               event.shiftKey ||
               event.altKey ||
               trigger.hasAttribute("download") ||
-              (trigger.target && trigger.target !== "_self")
+              (trigger.getAttribute("target") && trigger.getAttribute("target") !== "_self")
             )
               return;
             if (dialog.open) return;
@@ -110,7 +110,15 @@ function initializeProductDialogs() {
             } catch {
               releaseScroll();
               releaseScroll = undefined;
-              // Leave the real link alone if the enhancement cannot open.
+              // Recover through the sole primary link if a native button cannot
+              // open the modal. Existing anchor triggers keep their own default.
+              if (trigger instanceof HTMLButtonElement) {
+                const primary = trigger
+                  .closest("[data-product-preview]")
+                  ?.querySelector<HTMLAnchorElement>("h3 a[href]");
+                if (primary) primary.click();
+                else trigger.hidden = true;
+              }
             }
           });
           dialog
@@ -170,6 +178,8 @@ function initializeProductDialogs() {
               first?.focus();
             }
           });
+          // Expose an optional control only after its real modal is fully wired.
+          trigger.hidden = false;
         });
     });
 }

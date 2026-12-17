@@ -2,6 +2,7 @@
 import PortfolioLayout from "../../../layouts/PortfolioLayout.astro";
 import ProductDetails from "../../../components/ProductDetails.astro";
 import { products } from "../../../data/product-practice";
+import { productCopy } from "../../../lib/editorial";
 
 export function getStaticPaths() {
   return products.map(product => ({
@@ -14,10 +15,11 @@ const { product } = Astro.props;
 
 <PortfolioLayout
   title={`${product.name} — Naren Srini`}
-  description={product.contribution}
+  description={productCopy[product.anchor]?.summary ?? product.contribution}
 >
   <ProductDetails product={product} />
-  <p class="product-detail-back">
-    <a class="text-action" href="/work/">Back to Work</a>
-  </p>
+  <nav class="product-detail-next" aria-label="Continue exploring contributions">
+
+    {products.filter(item => item.anchor !== product.anchor).map(item => <a class="text-action" href={`/work/products/${item.anchor}/`}>{item.name}</a>)}
+  </nav>
 </PortfolioLayout>

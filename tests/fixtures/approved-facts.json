@@ -1,0 +1,1253 @@
+{
+  "source_commit": "84175acd2f402c922bf2773f63f4456a928dcfb7",
+  "product_practice_sha256": "5029af2843d093cb3c8ad0629725b2f959bfd6ff96e86c0a1ce45d624bd68aa0",
+  "profile": {
+    "name": "Naren Srini",
+    "fullName": "Narayanan (Naren) Srinivasan",
+    "pronouns": "He/Him",
+    "role": "Senior AI Research Engineer",
+    "organization": "Manulife Applied AI Research",
+    "location": "Greater Toronto Area, Canada",
+    "source": "https://www.linkedin.com/in/snarayanan-dev/",
+    "about": [
+      "I didn’t begin my career in Generative AI. I started by engineering systems in early-stage, high-uncertainty environments. I solved new business problems, developed innovations in emerging ecosystems and experimental settings, and built product strategies from a blank slate.",
+      "I’m currently a Senior AI Research Engineer in Applied AI Research, where I contribute to the technical direction and delivery of next-generation AI systems, from early-stage research and prototyping through pilots, production, and scaled deployment across business units.",
+      "My work focuses on translating advances in AI into practical, production-ready systems that improve operational efficiency, reliability, and decision-making at enterprise scale."
+    ],
+    "focus": [
+      "Design and implement agentic AI systems that combine reasoning, memory, and tool integration to solve complex operational problems.",
+      "Lead the exploration and adoption of Small Language Models (SLMs), define evaluation approaches, measure real-world impact, and shape implementation roadmaps for efficient AI systems.",
+      "Contribute as a subject matter expert in Responsible AI, supporting the development of systems that meet reliability, safety, and governance expectations.",
+      "Work across the full lifecycle: align with stakeholders, build prototypes, validate solutions through pilots, and deliver scalable systems into production.",
+      "Participate in research initiatives to publish papers, and volunteer and mentor at technology and AI events."
+    ],
+    "background": [
+      "Early in my career, I worked on digital products, smart infrastructure, and industrial analytics. I built systems that processed real-time data and supported operational decision-making. That experience shaped how I approach AI today: as end-to-end systems that need to work reliably in production, rather than as isolated models.",
+      "For 5+ years, I’ve worked in data-intensive environments, including insurance and large-scale industrial systems, delivering solutions that improve operational efficiency, strengthen system reliability, and contribute to meaningful cost savings.",
+      "My systems-oriented approach draws on a background in electrical, electronics, and computer engineering and strong software engineering fundamentals. I’m particularly interested in designing AI systems that scale efficiently while remaining reliable, observable, and aligned with real-world constraints.",
+      "I continue to explore Generative AI, scientific research, and machine learning operations. I enjoy working with passionate teams that share a drive to build, solve problems, and grow."
+    ],
+    "topSkills": [
+      "Generative AI",
+      "Machine Learning",
+      "Data Analytics",
+      "Data Engineering",
+      "Python (Programming Language)"
+    ],
+    "education": [
+      {
+        "institution": "University of Windsor",
+        "degree": "Master of Engineering - M.Eng, Electrical and Computer Engineering",
+        "dates": "2019–2020",
+        "grade": "3.7",
+        "description": "I specialized in Computer Engineering.",
+        "activities": []
+      },
+      {
+        "institution": "Anna University Chennai",
+        "degree": "Bachelor of Engineering (B.Eng), Electrical and Electronics Engineering",
+        "dates": "2014–2018",
+        "grade": "First Class",
+        "description": "I completed my undergraduate studies in Electrical and Electronics Engineering.",
+        "activities": [
+          "President EEE Students Association",
+          "Department Second Rank Holder",
+          "Rotaract Club of Info",
+          "Info Studio (Photography)"
+        ]
+      }
+    ],
+    "languages": [
+      {
+        "name": "English",
+        "proficiency": "Full professional proficiency"
+      },
+      {
+        "name": "Tamil",
+        "proficiency": "Native or bilingual proficiency"
+      },
+      {
+        "name": "French",
+        "proficiency": "Limited working proficiency"
+      },
+      {
+        "name": "Kannada",
+        "proficiency": "Native or bilingual proficiency"
+      },
+      {
+        "name": "Hindi",
+        "proficiency": "Limited working proficiency"
+      },
+      {
+        "name": "Malayalam",
+        "proficiency": "Elementary proficiency"
+      },
+      {
+        "name": "Chinese",
+        "proficiency": "Elementary proficiency"
+      }
+    ],
+    "causes": [
+      "Education",
+      "Science and Technology"
+    ],
+    "courses": [
+      {
+        "title": "Computational Intelligence",
+        "code": "ELEC 8330"
+      },
+      {
+        "title": "Computational Methods & Modelling for Engineering",
+        "code": "GENG 8030"
+      },
+      {
+        "title": "Computer Programming",
+        "code": "GE6151"
+      },
+      {
+        "title": "Digital Logic Circuits",
+        "code": "EE6301"
+      },
+      {
+        "title": "Embedded Systems",
+        "code": "EE6602"
+      },
+      {
+        "title": "Engineering Physics -1 & 2",
+        "code": "PH6151, PH6251"
+      },
+      {
+        "title": "Engineering Project Management",
+        "code": "GENG 8020"
+      },
+      {
+        "title": "Information Transmission Systems",
+        "code": "ELEC 8900"
+      },
+      {
+        "title": "Microcontroller based System Design",
+        "code": "EE6008"
+      },
+      {
+        "title": "Microprocessors and Microcontrollers",
+        "code": "EE6502"
+      },
+      {
+        "title": "Object Oriented Programming",
+        "code": "CS6456"
+      },
+      {
+        "title": "Power Electronics",
+        "code": "EE6503"
+      },
+      {
+        "title": "Power Electronics for Renewable Energy Systems",
+        "code": "EE6009"
+      },
+      {
+        "title": "Solid State Drives",
+        "code": "EE6601"
+      },
+      {
+        "title": "Wireless Communication Systems",
+        "code": "ELEC 8630"
+      }
+    ],
+    "awards": [
+      {
+        "title": "Walmart Shining Star of the Month",
+        "organization": "Walmart Canada",
+        "date": "Sep 2020",
+        "description": "I was recognized by the Shining Star Program for exceptional job performance, making a difference, and demonstrating its four basic beliefs: (1) Respect for Individual, (2) Service for Customers, (3) Striving for Excellence, and (4) Act with Integrity. I received the award for September 2020 at Walmart Store 3164 in Leamington, Ontario."
+      }
+    ],
+    "certifications": [
+      {
+        "title": "Arabic for Beginners: Arabic Alphabet and Phonology",
+        "issuer": "Khalifa University",
+        "issued": "Dec 2025",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "LangChain for LLM Application Development",
+        "issuer": "DeepLearning.AI",
+        "issued": "Jan 2025",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Multi AI Agent Systems with crewAI",
+        "issuer": "DeepLearning.AI",
+        "issued": "Jan 2025",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Large Language Models with Semantic Search",
+        "issuer": "DeepLearning.AI",
+        "issued": "Jan 2025",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Passenger Boat/Charter Boat Operator",
+        "issuer": "CanadaBoatSafety.com",
+        "issued": "Oct 2022",
+        "expires": "Oct 2035",
+        "status": "Expires Oct 2035",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Private Security Agent (Security Guard)",
+        "issuer": "Solicitor General | Solliciteur général",
+        "issued": "Jan 2023",
+        "expires": "Jan 2025",
+        "status": "Expired",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Software Architecture: From Developer to Architect",
+        "issuer": "LinkedIn",
+        "issued": "Apr 2022",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Situational Awareness (SOC)",
+        "issuer": "Allied Universal",
+        "issued": "Mar 2022",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Ready Response",
+        "issuer": "Allied Universal",
+        "issued": "Mar 2022",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Exceptional Customer Care",
+        "issuer": "Allied Universal",
+        "issued": "Feb 2022",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Working Together: The Ontario Human Rights Code and the Accessibility for Ontarians with Disabilities Act",
+        "issuer": "Ontario Human Rights Commission",
+        "issued": "Dec 2021",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Agile Software Development: Clean Coding Practices",
+        "issuer": "LinkedIn",
+        "issued": "Mar 2021",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": "https://www.linkedin.com/learning/certificates/b1d638ed43ba5a3e31aabef15d354963348187d6015a78f63efea736b18ce692?trk=public_profile_see-credential",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Introduction to Serverless Development",
+        "issuer": "Amazon Web Services (AWS)",
+        "issued": "Mar 2021",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": "https://www.aws.training/Transcript/CompletionCertificateHtml?transcriptid=r-bwONpXvEaytk9qhqUojA2&trk=public_profile_see-credential",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Worker Health and Safety Awareness",
+        "issuer": "Ontario Ministry of Labour, Training and Skills Development",
+        "issued": "Feb 2021",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "AWS Lambda Foundations",
+        "issuer": "Amazon Web Services (AWS)",
+        "issued": "Oct 2020",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": "https://www.aws.training/Transcript/CompletionCertificateHtml?transcriptid=tD55gFP9hEO5MyVhgpx5hw2&trk=public_profile_see-credential",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Chinese for Beginners",
+        "issuer": "Peking University",
+        "issued": "Jul 2020",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": "https://coursera.org/share/68e5c9b1af95a351d524a3f407a18de2?trk=public_profile_see-credential",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Strategic Planning Foundations",
+        "issuer": "LinkedIn",
+        "issued": "Jul 2020",
+        "expires": null,
+        "status": "Completion recorded",
+        "url": "https://www.linkedin.com/learning/certificates/3e0a82f40af72a8b8b28736c089ebcf24d2c761fd09fbbfea2eac877c4ec8490?trk=public_profile_see-credential",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "IELTS - General (Band 7.5/ CEFR C1)",
+        "issuer": "British Council",
+        "issued": "Jul 2021",
+        "expires": "Jul 2023",
+        "status": "Expired",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "Opioid Poisoning Awareness Certificate",
+        "issuer": "Canadian Red Cross",
+        "issued": "Feb 2022",
+        "expires": "Feb 2023",
+        "status": "Expired",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "title": "IELTS - Academic (Band 8 / CEFR C1)",
+        "issuer": "British Council",
+        "issued": "Oct 2018",
+        "expires": "Oct 2020",
+        "status": "Expired",
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      }
+    ]
+  },
+  "profile_sha256": "1bff6e04f9ed5743ac01cb5c088400a2658c164cd820e04e82acfe178bf52673",
+  "experience": [
+    {
+      "id": "manulife-senior-ai-research-engineer",
+      "title": "Senior AI Research Engineer",
+      "company": "Manulife",
+      "dates": "Apr 2026 - Present · 9 mos",
+      "location": "Toronto, Ontario, Canada · Hybrid",
+      "employmentType": "Permanent Full-time",
+      "summary": "Architect reasoning-centric agents and bring foundation-model research into reliable, observable production services.",
+      "paragraphs": [
+        "Partner with stakeholders to identify high-impact opportunities, translate technical possibilities into business value, and build roadmaps with measurable outcomes. Set technical direction for adopting transformer models, autonomous agents, and multimodal systems by evaluating readiness, ROI, and ethical considerations."
+      ],
+      "bullets": [
+        "Architect agentic systems for open-ended business problems, integrating tools, memory, planning, and guardrails for reliable outcomes.",
+        "Convert applied-AI prototypes into robust services with attention to scalability, reliability, observability, and operational excellence.",
+        "Perform foundation-model engineering across the full lifecycle: fine-tuning, distillation into efficient Small Language Models (SLMs), quantization and optimization for edge and cloud deployment, and real-world performance measurement.",
+        "Design production-grade GenAI observability using MLflow 3+ and OTEL (OpenTelemetry), covering multi-turn conversations, multi-agent traces, logs, metrics, and experiments.",
+        "Design custom evaluation pipelines in MLflow using libraries such as DeepEval to assess performance.",
+        "Explore state-of-the-art techniques, contribute to open source, and publish technical content to strengthen the organization's technical brand and accelerate internal adoption."
+      ],
+      "skills": [
+        "LangGraph",
+        "Microsoft Azure",
+        "Agentic Systems",
+        "Foundation Models",
+        "Small Language Models (SLMs)",
+        "Fine-tuning",
+        "Model Distillation",
+        "Quantization",
+        "Multimodal Systems",
+        "MLflow 3+",
+        "OpenTelemetry",
+        "DeepEval",
+        "GenAI Observability",
+        "Evaluation Pipelines"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "manulife-ai-engineer",
+      "title": "AI Engineer",
+      "company": "Manulife",
+      "dates": "Sep 2024 - Apr 2026 · 1 yr 8 mos",
+      "location": "Toronto, Ontario, Canada · Hybrid",
+      "employmentType": "Permanent Full-time",
+      "summary": "Developed scalable generative AI products for insurance, combining agentic systems, MLOps, and advanced analytics.",
+      "paragraphs": [
+        "Worked within the Global Customer Advanced Analytics and AI team, collaborating across North America and Asia on Group Benefits, Individual Insurance, Life Insurance, and other insurance applications. Used advanced AI and data-driven insights to improve operational efficiency and support innovation."
+      ],
+      "bullets": [
+        "Designed and deployed production-grade agentic AI systems using multi-step reasoning, long-term memory, and RAG pipelines, improving automation accuracy by 20%.",
+        "Built and integrated AI agents with enterprise CRM, financial planning tools, onboarding systems, and data platforms, reducing manual operational effort by over 10%.",
+        "Developed end-to-end evaluation and benchmarking pipelines covering grounding accuracy, reasoning robustness, tool-use correctness, and success/failure classification.",
+        "Improved agent reliability and factual accuracy by more than 30% through continuous monitoring, error analysis, and iterative model and prompt optimization.",
+        "Partnered with product, engineering, actuarial, and customer experience teams to translate business requirements into scalable GenAI solutions aligned with insurance operations.",
+        "Provided technical guidance on agent architecture, evaluation frameworks, and RAG design patterns to increase team delivery efficiency.",
+        "Built internal tools and shared utilities for agent orchestration, retrieval quality testing, and prompt evaluation, improving experimentation speed and engineering reliability."
+      ],
+      "skills": [
+        "LangGraph",
+        "Microsoft Azure",
+        "Generative AI Engineering",
+        "MLOps",
+        "Advanced Analytics",
+        "Agentic AI",
+        "Retrieval-Augmented Generation (RAG)",
+        "Long-term Memory",
+        "Agent Evaluation",
+        "Benchmarking",
+        "Prompt Optimization",
+        "Agent Orchestration"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "avo-data-scientist",
+      "title": "Data Scientist",
+      "company": "AVO - Autonomous Vehicle Organization",
+      "dates": "Aug 2022 - Aug 2024 · 2 yrs 1 mo",
+      "location": "Toronto, Ontario, Canada · Hybrid",
+      "employmentType": "Permanent Full-time",
+      "summary": "Built executive-facing LLM applications, predictive-maintenance models, and real-time analytics pipelines for deep shaft mining operations worldwide.",
+      "paragraphs": [],
+      "bullets": [
+        "Engineered an efficient RAG system for an LLM-based chatbot used by C-suite executives, improving answer quality and accuracy to above 92% for complex questions.",
+        "Performed chatbot user segmentation, profiling, sentiment analysis, failure analysis, and alerting. Improved the chatbot’s reasoning capabilities and response relevance using similarity search algorithms and the Qdrant vector database.",
+        "Developed modular applications for custom analytics, classification, and forecasting using Python, Pandas, PySpark, SQL, and Python-based ML libraries, increasing analytics delivery speed by 80%.",
+        "Analyzed historical sensor data with time series techniques and used XGBoost and Prophet to predict equipment health, prevent costly downtime, and save the client over $2 million in operational costs.",
+        "Led the development and optimization of data models for mission-critical data pipelines, data engineering applications, and analytics pipelines, as well as a comprehensive migration from SQL 5 to SQL 8.",
+        "Led the development of time series models to forecast delays and resource constraints, reducing project timelines by 10%.",
+        "Used Monte Carlo simulations to model project scenarios and assess risks associated with unplanned events.",
+        "Designed and implemented scalable, real-time data and analytics pipelines to enhance deep shaft mining operations worldwide.",
+        "Authored SQL queries using subqueries, window functions, complex joins, and recursive CTEs to support dashboards.",
+        "Applied advanced prompt engineering, including CoT (Chain of Thought) and prompt chaining with LangChain, to generate contextually relevant responses and improve conversational fluency."
+      ],
+      "skills": [
+        "Query Optimization",
+        "Kubernetes",
+        "Python",
+        "Pandas",
+        "PySpark",
+        "SQL",
+        "SQL 5",
+        "SQL 8",
+        "XGBoost",
+        "Prophet",
+        "Qdrant",
+        "LangChain",
+        "Retrieval-Augmented Generation (RAG)",
+        "LLM Chatbots",
+        "Similarity Search",
+        "Sentiment Analysis",
+        "Time Series Analysis",
+        "Predictive Maintenance",
+        "Monte Carlo Simulation",
+        "Data Modeling",
+        "Data Pipelines",
+        "Prompt Engineering",
+        "Chain of Thought",
+        "Recursive CTEs",
+        "Window Functions"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "cbs-inc-software-engineer-data",
+      "title": "Software Engineer Data",
+      "company": "CBS Inc.",
+      "dates": "Aug 2021 - Jul 2022 · 1 yr",
+      "location": "Edmonton, Alberta, Canada · Remote",
+      "employmentType": "Permanent Full-time",
+      "summary": "Designed software architecture, data infrastructure, and integrations for a Smart City Software platform supporting security management and monitoring.",
+      "paragraphs": [
+        "Served as an internal subject matter expert in AI and data science, demonstrating solutions to clients, stakeholders, and product managers. Collaborated with technology partners and international clients to integrate emerging technologies, systems, and software into customized technical solutions."
+      ],
+      "bullets": [
+        "Designed software architecture and data infrastructure, integrated systems, and developed key platform systems for managing, monitoring, and enhancing security operations.",
+        "Researched, tested, and deployed AI-based solutions and applications, integrating subsystems to solve engineering challenges.",
+        "Transformed data science prototypes into working systems by building data pipelines and infrastructure for ingestion, investigation, and transformation; applied preprocessing, cleansing, and feature engineering.",
+        "Integrated computer vision metadata, datasets, APIs, data acquisition from single-board computers, and IoT sensor data.",
+        "Conducted descriptive, exploratory, and predictive analysis using NumPy, Pandas, Matplotlib, and Flux Data Scripting and Query Language for ETL.",
+        "Performed statistical analysis and modeling, used appropriate datasets and modeling techniques to improve test results, and selected data representations to support data-driven decisions.",
+        "Coordinated end-to-end engineering architecture work and presented solutions for IoT, Clean Tech, Electric Vehicles, Smart Grid, Renewable Energy, and Smart Cities projects."
+      ],
+      "skills": [
+        "Query Optimization",
+        "RabbitMQ",
+        "Python",
+        "Typescript",
+        "JavaScript",
+        "C++",
+        "SQL",
+        "Influx DB",
+        "Flux Query",
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "OpenCV",
+        "React",
+        "Bolt",
+        "Charts",
+        "ECharts",
+        "MQTT.js",
+        "Node",
+        "Express",
+        "Prisma",
+        "Kafka",
+        "Node-Red",
+        "Postman",
+        "Docker",
+        "ETL",
+        "Feature Engineering",
+        "Computer Vision",
+        "IoT",
+        "Statistical Modeling",
+        "Systems Integration"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "cbs-inc-web-developer",
+      "title": "Web Developer",
+      "company": "CBS Inc.",
+      "dates": "May 2021 - Aug 2021 · 4 mos",
+      "location": "Edmonton, Alberta, Canada",
+      "employmentType": "Permanent Full-time",
+      "summary": "Developed and tested web applications, dashboards, and enterprise Slack applications for project and workflow management.",
+      "paragraphs": [],
+      "bullets": [
+        "Developed and tested web applications for project and task management, data dashboards, Slack integration, and workflow management.",
+        "Created interactive enterprise-level Slack applications for project management.",
+        "Built applications using Typescript and JavaScript (ES6+); React, Bolt.js, Chart js, and e charts js; Node, Next, and Express; and Material UI and React Bootstrap. Used Postman, Docker, and VS Code."
+      ],
+      "skills": [
+        "Query Optimization",
+        "React.js",
+        "Typescript",
+        "JavaScript (ES6+)",
+        "React",
+        "Bolt.js",
+        "Chart js",
+        "e charts js",
+        "Node",
+        "Next",
+        "Express",
+        "Material UI",
+        "React Bootstrap",
+        "Postman",
+        "Docker",
+        "VS Code",
+        "Slack Applications"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "cbs-japan-software-engineer",
+      "title": "Software Engineer",
+      "company": "CBS Japan",
+      "dates": "May 2021 - Jul 2022 · 1 yr 3 mos",
+      "location": "Tokyo, Tokyo, Japan · Remote",
+      "employmentType": "Permanent Full-time",
+      "summary": "Worked as a Software Engineer at CBS Japan. Skills included data manipulation and Python.",
+      "paragraphs": [],
+      "bullets": [],
+      "skills": [
+        "Data Manipulation",
+        "Python (Programming Language)"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "assist-software-engineer",
+      "title": "Software Engineer",
+      "company": "@Assist",
+      "dates": "May 2021 - Jul 2022 · 1 yr 3 mos",
+      "location": "Canada",
+      "employmentType": "Permanent Full-time",
+      "summary": "Worked as a project architect and developer on a Smart City Software platform for managing, monitoring, and enhancing security operations.",
+      "paragraphs": [],
+      "bullets": [
+        "Designed software architecture, integrated systems, and built core components of the Smart City Software platform.",
+        "Coordinated end-to-end engineering architecture work and presented solutions for Internet of Things (IoT), sustainable technology, Electric Vehicles (EV), Smart Grid, Renewable Energy Tech, Distributed Generation, and Smart Cities projects.",
+        "Researched, tested, and deployed AI-based solutions and applications, integrating subsystems to solve engineering challenges.",
+        "Worked with computer vision, machine learning, time series analysis, and data analytics; used Python, Typescript, JavaScript (ES6+), NumPy, and Pandas.",
+        "Used InfluxDB and Prisma ORM; React, Bolt.js, Chart js, Apache ECharts.js, MQTT.js, Material UI, and React Bootstrap; Node and Express; and Kafka, Node-Red, Postman, Docker, and VS Code."
+      ],
+      "skills": [
+        "Data Manipulation",
+        "Python (Programming Language)",
+        "Computer Vision",
+        "Machine Learning",
+        "Time Series Analysis",
+        "Data Analytics",
+        "Typescript",
+        "JavaScript (ES6+)",
+        "InfluxDB",
+        "Prisma ORM",
+        "React",
+        "Bolt.js",
+        "Chart js",
+        "Apache ECharts.js",
+        "MQTT.js",
+        "Material UI",
+        "NumPy",
+        "Pandas",
+        "Node",
+        "Express",
+        "React Bootstrap",
+        "Kafka",
+        "Node-Red",
+        "Postman",
+        "Docker",
+        "VS Code",
+        "Systems Integration",
+        "IoT"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "walmart-omni-customer-fulfillment-associate",
+      "title": "OMNI/Customer Fulfillment Associate",
+      "company": "Walmart Canada",
+      "dates": "Mar 2021 - May 2021 · 3 mos",
+      "location": "Toronto, Ontario, Canada",
+      "employmentType": "Permanent Part-time",
+      "summary": "Worked in Walmart e-Commerce (Omni Channel Retail Operations).",
+      "paragraphs": [],
+      "bullets": [],
+      "skills": [],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "walmart-customer-value-associate",
+      "title": "Customer Value Associate",
+      "company": "Walmart Canada",
+      "dates": "Sep 2020 - Mar 2021 · 7 mos",
+      "location": "Leamington, Ontario, Canada",
+      "employmentType": "Permanent Part-time",
+      "summary": "Supported the in-store customer experience through merchandising.",
+      "paragraphs": [],
+      "bullets": [
+        "Received the Walmart Shining Star of the Month award and was named best employee of the month for September 2020 at Walmart Store 3164 in Leamington, Ontario."
+      ],
+      "skills": [],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "walmart-fulfillment-associate",
+      "title": "Fulfillment Associate",
+      "company": "Walmart Canada",
+      "dates": "Oct 2019 - Sep 2020 · 1 yr",
+      "location": "Leamington, Ontario, Canada",
+      "employmentType": "Permanent Part-time",
+      "summary": "Worked in Walmart Logistics (Shipping & Receiving).",
+      "paragraphs": [],
+      "bullets": [],
+      "skills": [],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "business-setup-worldwide-frontend-web-developer",
+      "title": "Frontend Web Developer",
+      "company": "Business Setup Worldwide",
+      "dates": "Jun 2018 - Jun 2019 · 1 yr 1 mo",
+      "location": "Bangalore Urban, Karnataka, India",
+      "employmentType": "Permanent Full-time",
+      "summary": "Developed Drupal 8 web architecture and content operations, combining frontend development with SEO, digital marketing, and business-incorporation content.",
+      "paragraphs": [
+        "Worked closely with the senior web developer on web architecture design, development, and configuration, and managed the Drupal 8 Content Management System (CMS). Participated in client-facing meetings to develop web content strategies aimed at increasing traffic.",
+        "Worked with digital marketing platforms for business setup, legal, visa, and financial solutions for entrepreneurs and businesses. Developed knowledge of business setup, company incorporation, visas, and foreign investment in the UAE, Bahrain, Qatar, Singapore, and China."
+      ],
+      "bullets": [
+        "Optimized web pages, reviewed code, proposed improvements, and identified and resolved issues in web architecture and CRM business logic.",
+        "Created and published web content and supported SEO efforts.",
+        "Created internal infrastructure for content workflows, task management, content development, SEO, and data management.",
+        "Trained new team members on the business ecosystem, investment and visa structures in GCC countries, web content creation, and SEO copywriting.",
+        "Worked on SEO for Google and Yandex, Google AdWords, PPC campaigns, email marketing campaigns, social media strategy, content creation and management, lead generation, international business incorporation, competitor analysis, web user experience analysis, and website structuring.",
+        "Used JavaScript, Node.js, Drupal, HTML5, CSS3, GitHub, Trello, JIRA, and Adobe Illustrator.",
+        "Authored blog posts on business incorporation, visas, and investment that were published by Business Setup Worldwide, including 'A Guide to Obtaining Restaurant License in Dubai', 'How to Register your Trademark in Singapore 2019', and 'Nominee Director Services in Qatar 2019'."
+      ],
+      "skills": [
+        "Business Requirements",
+        "Web Development",
+        "JavaScript",
+        "Node.js",
+        "Drupal 8",
+        "HTML5",
+        "CSS3",
+        "GitHub",
+        "Trello",
+        "JIRA",
+        "Adobe Illustrator",
+        "CMS",
+        "SEO",
+        "SEO Copywriting",
+        "Google",
+        "Yandex",
+        "Google AdWords",
+        "PPC Campaigns",
+        "Email Marketing",
+        "Social Media Strategy",
+        "Content Creation",
+        "Content Management",
+        "Lead Generation",
+        "International Business Incorporation",
+        "Competitor Analysis",
+        "User Web Experience Analysis",
+        "Website Structuring"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "forge-technical-intern-iot",
+      "title": "Technical Intern (IoT)",
+      "company": "Forge Innovation & Ventures",
+      "dates": "Nov 2017 - Mar 2018 · 5 mos",
+      "location": "Coimbatore, Tamil Nadu, India",
+      "employmentType": "Internship",
+      "summary": "Guided teams of student technology entrepreneurs toward technically feasible products and supported Android, IoT, and hardware innovation programs.",
+      "paragraphs": [],
+      "bullets": [
+        "Guided teams of student technology entrepreneurs in turning innovative ideas into technically feasible products or services with business potential grounded in practical use cases.",
+        "Provided ongoing support to participants in innovation programs, training, and hackathons conducted by FORGE Accelerator.",
+        "Collaborated with entrepreneurs to develop full-stack Android and IoT applications.",
+        "Managed daily technical activities supporting students, professionals, and startups using Hardware Junction equipment, tools, and facilities, including connected devices, robotics, microprocessors, and sensor equipment.",
+        "Kept lab equipment and tools operational and ensured their safe, appropriate use."
+      ],
+      "skills": [
+        "Business Requirements",
+        "Git",
+        "IoT",
+        "Android",
+        "Full-stack Development",
+        "Connected Devices",
+        "Robotics",
+        "Microprocessors",
+        "Sensors",
+        "Hardware Lab Operations"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    },
+    {
+      "id": "best-engineers-technical-trainee-electrical",
+      "title": "Technical Trainee Electrical",
+      "company": "Best Engineers Pumps Pvt Ltd",
+      "dates": "Oct 2017 - Nov 2017 · 2 mos",
+      "location": "Coimbatore North, Tamil Nadu, India",
+      "employmentType": "Apprenticeship",
+      "summary": "Trained under the plant’s Electrical Engineer - Supervisor in pump and motor manufacturing, the basics of electrical and mechanical design, and production operations.",
+      "paragraphs": [],
+      "bullets": [
+        "Trained in the manufacture of SWJ, SUB, centrifugal, and mono-bloc pumps and motors.",
+        "Developed basic electrical and mechanical design skills for SWJ and submersible pumps.",
+        "Gained broad knowledge of supply chains for pump spares, warehouse and inventory management, manufacturing and assembly lines, material coating and painting, production-line product testing, quality analysis, and packaging.",
+        "Visited foundries to learn about cast iron manufacturing, iron molding, motor shafts, stator stamping, and manufacturing processes for motor and pump spares."
+      ],
+      "skills": [
+        "Business Requirements",
+        "Electrical Engineering",
+        "Mechanical Design",
+        "Pump Manufacturing",
+        "Motor Manufacturing",
+        "SWJ Pumps",
+        "Submersible Pumps",
+        "Centrifugal Pumps",
+        "Mono-bloc Pumps",
+        "Supply Chain Management",
+        "Warehouse Management",
+        "Inventory Management",
+        "Assembly Lines",
+        "Material Coating",
+        "Product Testing",
+        "Quality Analysis",
+        "Packaging",
+        "Foundry Processes"
+      ],
+      "links": [
+        {
+          "label": "Professional experience",
+          "url": "https://www.linkedin.com/in/snarayanan-dev/details/experience/"
+        }
+      ]
+    }
+  ],
+  "experience_sha256": "dff7da2640cc07ad7ad476afadd2c9dc587c74738ff0b56632f876daf7b1442d",
+  "portfolio-archive": {
+    "publications": [
+      {
+        "id": "from-safety-signals-to-enterprise-actions-a-deployed-responsible-ai-policy-decision-layer-and-guardrail-calibration-method",
+        "title": "From Safety Signals to Enterprise Actions: A Deployed Responsible AI Policy-Decision Layer and Guardrail Calibration Method",
+        "venue": "AAAI 2027 Innovative Applications of AI",
+        "date": "Sep 18, 2026",
+        "status": "Submission",
+        "summary": "A deployed policy-decision layer turns AI safety signals into product-specific actions. Boundary-case calibration raised macro-F1 from 0.415 to 0.892, supported by evidence from two financial-services assistants.",
+        "paragraphs": [
+          "Abstract: AI service providers supply safety and security signals, but enterprise agentic applications must decide how those signals translate into actions consistent with each product's scope, escalation policy, and risk tolerance. We present a Responsible AI policy-decision layer deployed in two financial-services assistants. The layer separates detection from decisioning, evaluates safety signals against configurable severity thresholds, aggregates prior session violations, and maps them to four product-owned actions: Allow, Safety Escalation, Block, and Terminate Session. We calibrate Product A's policy using 297 cross-functionally labeled prompts concentrated near the Allow/Block boundary and a deterministic cyclic coordinate ascent search that evaluates 178 unique configurations. Compared with the deployed pre-tuning policy, the selected configuration improves macro-F1 from $0.4150$ to $0.8920$ and accuracy from $0.6498$ to $0.8923$. Five-fold cross-validation and paired testing support the stability of this improvement within the Product A boundary-prompt population. Comparisons with zero-shot Llama Guard~3 and HarmBench, together with Product B feedback, diagnostics, and load testing, provide complementary evidence about moderation behavior, scope refusals, cross-product diagnosis, and operational performance. These results show how a configurable decision layer and product-specific boundary cases can turn heterogeneous safety signals into calibrated, auditable enterprise actions."
+        ],
+        "authors": [
+          {
+            "name": "Shariyar Murtaza, Ph.D.",
+            "url": "https://ca.linkedin.com/in/shariyar-murtaza-ph-d-562722a?trk=public_profile_publication_contributor-image"
+          },
+          {
+            "name": "Eugene Wen",
+            "url": "https://ca.linkedin.com/in/eugene-wen-182ab75a?trk=public_profile_publication_contributor-image"
+          }
+        ],
+        "url": "https://arxiv.org/abs/2612.08332",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "hybrid-renewable-energy-based-micro-grid",
+        "title": "Hybrid Renewable Energy based Micro Grid",
+        "venue": "International Research Journal of Engineering and Technology (IRJET)",
+        "date": "Apr 1, 2018",
+        "status": "Published",
+        "summary": "Renewable-energy microgrid architecture integrating distributed generation, controllable power electronics, communication, and storage, with control-strategy analysis and hardware and simulation results.",
+        "paragraphs": [
+          "Abstract: During the past decade the use of fossil fuels have amplified the effects on the global warming, natural disasters have cause havoc to entire electric griddisconnecting them from the critical loads such as hospitals, military bases, etc. Micro grid system is a concept that integrates the Distributed Energy Resources (DER) to form an independent electric infrastructure. In general micro grid contains DER in various conventional forms such as diesel generators in particular.",
+          "Our design of micro grid incorporates renewable energy resources which delivers a cleaner energy generation. This presents the significance of the deployment of hybrid renewable energy based micro grid as a promising aspect in the future of power systems. With this intention the micro grid architecture is designed consisting of high penetration of distributed generators linked to the grid through controllable power electronic based devices, along with the inclusion of communication techniques, electrical energy storage systems.",
+          "This paper carries out coordinated analysis of micro grid control strategies, algorithms, and methods of utilization of Renewable Energy Resources (RES). Finally, the hardware and simulation results under various operations carried out on distributed energy generated state of charge of Distributed Energy Storage and basic power management functions.",
+          "Key Words: Micro grid, DER, Power management, Energy"
+        ],
+        "authors": [],
+        "url": "https://irjet.net/archives/V5/i4/IRJET-V5I4407.pdf",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "hybrid-renewable-energy-controller-for-micro-grid-applications",
+        "title": "Hybrid Renewable Energy Controller for Micro Grid Applications",
+        "venue": "IJSRD - International Journal for Scientific Research & Development| Vol. 6, Issue 01, 2018; ISSN (Online): 2321-0613",
+        "date": "Mar 10, 2018",
+        "status": "Published",
+        "summary": "Analysis of microgrid control strategies, algorithms, and efficient use of distributed storage and photovoltaic generation, with simulations of generated energy, storage state of charge, and power management.",
+        "paragraphs": [
+          "This paper presents the significance of the deployment of micro grid as a promising aspect in the future of the power systems. During the past decade the use of fossil fuels have multiplied the effects on the global warming. Micro grid is a concept that integrates the Distributed Energy Resources (DER) to form an electric infrastructure that incorporates various renewable energy resources which delivers a cleaner energy generation. It usually consists of multiple distributed sources which are interfaced to the AC grid, such high penetration of distributed generators linked to the grid through controllable power electronic based devices, along with the inclusion of communication techniques, electrical energy storage systems. This enhances the scope of micro grids in electric infrastructure. This paper carries out coordinated analysis of micro grid control strategies, algorithms, and methods of efficient utilization of Renewable Energy Resources (RES) such as Distributed Energy Storage (DES), Photo-voltaic (PV) Generation and loads. Finally, the simulation results under various operations carried out on distributed energy generated, state of charge of Distributed Energy Storage, and basic power management functions."
+        ],
+        "authors": [],
+        "url": "http://ijsrd.com/Article.php?manuscript=IJSRDV6I10704",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      }
+    ],
+    "projects": [
+      {
+        "id": "cyberphysical-security-iot-a-survey-of-the-internet-protocol-suite-for-internet-of-things-security",
+        "title": "Cyberphysical Security (IoT): A Survey of the Internet Protocol Suite for Internet of Things Security",
+        "dates": "Oct 2020 – Dec 2020",
+        "association": "University of Windsor",
+        "summary": "I surveyed Internet of Things Security (IoT Sec), focusing on the Internet Protocol Suite in cyberphysical systems.",
+        "paragraphs": [
+          "I conducted a detailed survey of Internet of Things Security (IoT Sec), focusing on the Internet Protocol Suite in cyberphysical systems.",
+          "Keywords: Internet of Things (IoT), Cyber Physical Systems (CPS), IETF, Network security, Software security, Security Standards, Wireless Security, Authentication and Communication Security, Access Control, Key Management, Threat modeling, Firmware, Cryptography, E.U. Agency for Network and Information Security (ENISA), Cryptographic Standards for IoT."
+        ],
+        "contributors": [],
+        "url": "https://github.com/naren-srini/naren9997/blob/main/Cyberphysical%20System%20Security%20105192312.pdf",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "design-of-adaptive-channel-equalizer",
+        "title": "Design of Adaptive Channel Equalizer",
+        "dates": "Aug 2020 – Dec 2020",
+        "association": "University of Windsor",
+        "summary": "I studied the design of an adaptive channel equalizer with training and blind modes to reduce inter-symbol interference, addressing multipath fading and Additive White Gaussian Noise (AWGN).",
+        "paragraphs": [
+          "I focused on designing an equalizer with two operating modes: training and blind. I first examined equalizers and their role in communication systems.",
+          "An equalizer removes distortion introduced when a signal passes through a communication channel [1]. In a multipath fading and scattering environment, the receiver receives delayed, constantly changing versions of the original signal. When these delayed versions overlap with the original signal, they cause inter-symbol interference.",
+          "In digital communication, inter-symbol interference makes it difficult for a receiver to reconstruct the original signal. Equalization aims to reduce this interference, support rapid recovery of transmitted signals or symbols, and improve receiver performance. I also considered signal delays and preprocessing, including Additive White Gaussian Noise (AWGN), with corresponding coefficients incorporated into the system to address noise before suppressing inter-symbol interference."
+        ],
+        "contributors": [],
+        "url": "https://github.com/naren-srini/naren9997/blob/main/Final%20Project%20Report%20105192312.pdf",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "integration-of-5g-vanet-vehicular-ad-hoc-networks",
+        "title": "Integration of 5G VANET (Vehicular Ad-hoc Networks)",
+        "dates": "Aug 2020 – Dec 2020",
+        "association": "University of Windsor",
+        "summary": "I surveyed how 5G could integrate with existing VANET standards to support faster handovers and improve security and safety, covering V2V, V2I, ProSe, mobile edge computing, network slicing, and traffic management.",
+        "paragraphs": [
+          "Network-based security was becoming essential in the automotive industry as manufacturers faced pressure to make ordinary vehicles more intelligent. Vehicular Ad Hoc Networks (VANETs) were a preferred approach to designing an Intelligent Transport System (ITS). Advances in wireless communication had increased interest in VANET development. VANETs supported vehicle-to-vehicle (V2V) and vehicle-to-infrastructure (V2I) communication using wireless technologies such as IEEE 802.11p [1]. Existing VANET standards limited manufacturers' ability to realize the networks' full potential. I surveyed how integrating 5G could support faster handovers and improve security and safety while remaining compatible with existing VANETs.",
+          "Keywords: Ad hoc networks, VANET, Intelligent Transportation System, 5G Networks, 5G Proximity Service (ProSe), Mobile Edge Computing (MEC), Network Slicing, Massive Machine Type Communication, 5G and IoT Gateways, Traffic Management, Vehicle to Cloud (V2C), Vehicle to Infrastructure (V2I), Security Attacks in VANET, Applications of VANET."
+        ],
+        "contributors": [],
+        "url": "https://github.com/naren-srini/naren9997/blob/main/FINAL%20Integration%20of%205G%20VANET-A%20Survey.pdf",
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "dynamic-wireless-charging-of-electric-vehicles-ev",
+        "title": "Dynamic Wireless Charging of Electric Vehicles (EV)",
+        "dates": "May 2020 – Sep 2020",
+        "association": "University of Windsor",
+        "summary": "The project examined wireless charging technology standards and the design of an approach to charging electric vehicles (EV) in motion.",
+        "paragraphs": [
+          "The project examined wireless charging technology standards and the design of an approach to charging electric vehicles (EV) in motion.",
+          "Project Brief:\nAdvances in battery technology and control systems had accelerated the development of electric vehicles (EV), supporting efforts to reduce carbon emissions and reliance on fossil fuels. Compared with conventional Internal Combustion (IC) engines, sophisticated electric powertrains offered higher energy conversion efficiency, strong performance, and a platform for integrating future technologies.",
+          "Despite improvements in battery systems and wider EV adoption, onboard battery capacity remained a source of range anxiety. The project focused on designing integrated wireless charging pads embedded in road networks to transfer power to vehicles in motion. The proposed approach was intended to extend vehicle range, recharge battery packs while driving, and reduce charging time. It also aimed to support EV mobility solutions, fleet electrification, and bi-directional charging that could contribute to Vehicle to Grid (V2G) adoption."
+        ],
+        "contributors": [
+          "Abhishek Lakshminarayanan",
+          "Balaji Nallasura Venkatasubramani",
+          "Saravana Kumar KS"
+        ],
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "mitigating-harmful-algae-bloom-in-the-great-lakes",
+        "title": "Mitigating Harmful Algae Bloom in the Great Lakes",
+        "dates": "Sep 2019 – Dec 2019",
+        "association": "University of Windsor",
+        "summary": "I contributed to a multi-stage Windsor-Essex proposal to mitigate harmful algae blooms through farm water management that prevents nutrient-rich runoff and custom pipe-based water aeration systems.",
+        "paragraphs": [
+          "The Great Lakes sustain a population of nearly 56 million people in and around their shores and provide resources to the surrounding region. Lakes such as Lake Erie, Lake Ontario, and Lake Michigan support residents' quality of life and regional businesses. Lake Erie's watershed is home to nearly 12 million people, with the lake supporting community life and economic opportunities.",
+          "Rapid industrialization around the lakeshores had damaged Lake Erie's diverse ecosystem and contributed to pollution, including harmful algae blooms (HAB). Increasing runoff, sewage, and industrial effluents entering the lake had also harmed communities in the region.",
+          "I contributed to a multi-stage proposal to control eutrophication and reduce its harmful effects in the Windsor-Essex region.\nFirst, we proposed effective farm water management to prevent nutrient-rich runoff from entering lakes and river streams.\nSecond, we proposed custom-built pipe-based systems to aerate water. This approach could benefit stagnant water bodies, where aeration can discourage harmful algae formation.",
+          "Water shortages can cause irreversible environmental and social harm, including drought, famine, disease, poverty, and loss of flora and fauna. Our proposal emphasized understanding and protecting vulnerable freshwater resources. We viewed engineering solutions to eutrophication as one way to reduce the effects of climate change over the long term."
+        ],
+        "contributors": [
+          "Jasmeet Kaur Dhindsa",
+          "Rachit Verma",
+          "Hardi Patel"
+        ],
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "hybrid-renewable-energy-sources-based-controller-for-microgrid-applications",
+        "title": "Hybrid Renewable Energy Sources based Controller for Microgrid Applications",
+        "dates": "Jan 2018 – Mar 2018",
+        "association": "Forge Innovation & Ventures",
+        "summary": "I designed a prototype hybrid renewable energy microgrid integrating distributed generation and storage, solar panels, DC-to-AC conversion, LabVIEW control simulation, and solar micro-inverter power electronics.",
+        "paragraphs": [
+          "I designed a prototype hybrid renewable energy microgrid with a distributed renewable energy source and distributed energy storage. The project explored how to integrate renewable energy systems into the main power system. A solar panel represented the renewable energy source, and an inverter circuit converted DC energy to AC for loads. The prototype was intended to support microgrid development and identify integration challenges.",
+          "I designed control strategies and a microgrid architecture for hybrid renewable energy systems, with the goals of cleaner generation and greater efficiency, reliability, and responsiveness.",
+          "1. I simulated the control architecture using LabVIEW.\n2. I designed the architecture using a Solar Micro Inverter and power electronics interfaces."
+        ],
+        "contributors": [],
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "one-point-student-verification-by-mobile-application-for-aicte-government-of-india",
+        "title": "One Point Student Verification by Mobile Application for AICTE Government of India",
+        "dates": "Jan 2017 – Apr 2017",
+        "association": "Anna University",
+        "summary": "I worked on a portable solution for verifying and validating AICTE student documents, connecting government and cloud servers to an Android application using MySQL and Java.",
+        "paragraphs": [
+          "I worked on a portable solution to verify and validate AICTE student documents by connecting data from a government server to a cloud server and delivering the required information through an Android application.\nPlatform: MySQL, Android Operating System, Java."
+        ],
+        "contributors": [
+          "Sanjay Sakthivel",
+          "Vighnesh V.R"
+        ],
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "automatic-forest-fire-detection-system-using-labview",
+        "title": "Automatic Forest fire detection system using LabVIEW",
+        "dates": "Feb 2017 – Mar 2017",
+        "association": "Anna University",
+        "summary": "I worked on a LabVIEW forest-fire detection and wireless alerting system using flame sensors, a myRIO FGPA board with Wi-Fi, and laptop-based monitoring.",
+        "paragraphs": [
+          "I worked on an automatic forest-fire detection and alarm system using LabVIEW. The hardware included flame sensors, a myRIO FGPA board with Wi-Fi, and a laptop for monitoring. The independent monitoring system was designed to send wireless alerts to a control center during forest fires."
+        ],
+        "contributors": [
+          "Benedict Joy",
+          "Dhamodharan S"
+        ],
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "vehicle-safety-system-using-arduino-mini",
+        "title": "Vehicle Safety System using Arduino Mini",
+        "dates": "Dec 2016 – Jan 2017",
+        "association": "Anna University",
+        "summary": "I designed a two-wheeler safety system using Arduino BLE Mini, accelerometer and gyroscope inputs, and a Bluetooth-connected Emergency First Responder application.",
+        "paragraphs": [
+          "I designed a two-wheeler vehicle safety system using Arduino BLE Mini. An accelerometer and gyroscope sensed the vehicle's acceleration and gyro-position relative to a position set by the algorithm. The Arduino Mini was programmed to read these input (i/p) values and respond according to the algorithm. An Emergency First Responder application was designed to receive the information via Bluetooth."
+        ],
+        "contributors": [],
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "automatic-density-based-traffic-signal-system",
+        "title": "Automatic Density based Traffic Signal system",
+        "dates": "Mar 2016 – Apr 2016",
+        "association": "Anna University",
+        "summary": "I worked on traffic-density detection and signal control using an ATmega8 micro-controller and IR sensors as an alternative to timer-based traffic signals.",
+        "paragraphs": [
+          "I worked on an automatic traffic-density detection and signal-control system using an ATmega8 micro-controller and IR sensors. The goal was to operate traffic lights more efficiently than existing timer-based systems."
+        ],
+        "contributors": [],
+        "url": null,
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      }
+    ],
+    "volunteering": [
+      {
+        "id": "ai4good-lab-technology-mentor",
+        "title": "Technology Mentor",
+        "organization": "AI4Good Lab",
+        "dates": "May 2025 - Jul 2025 · 3 mos",
+        "cause": "Education",
+        "paragraphs": [
+          "I mentored women and gender-diverse undergraduate students during an intensive AI prototyping sprint in the ninth cohort of the AI4Good Lab.",
+          "- I offered technical guidance and helped the team choose appropriate machine learning models, debug code, and optimize algorithms using tools such as Python and PyTorch.",
+          "- I helped scope the capstone project, keeping ideas realistic for a three-week development sprint and aligned with AI-for-good principles.",
+          "- I shared industry insights to support the next generation of diverse AI talent."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "github-beta-tester-ai-product",
+        "title": "Beta Tester - AI Product",
+        "organization": "GitHub",
+        "dates": "Jan 2021 - Dec 2021 · 1 yr",
+        "cause": "Science and Technology",
+        "paragraphs": [
+          "I volunteered as an AI beta tester for GitHub Copilot Code during its technical preview in 2021, gaining early access to the generative AI code completion tool. This gave me experience with generative AI before broader developments such as the launch of ChatGPT. My contributions included:",
+          "- I discussed ideas and shared knowledge with fellow beta testers to help identify and formulate new features.\n- I explored and identified new use cases for generative AI in code completion to improve the tool's applicability and effectiveness.\n- I participated in a closed-source preview project to understand the development process and provide input.\n- I provided feedback through Pull Requests and emails to help improve GitHub Copilot and its user experience.",
+          "The experience deepened my interest in AI-driven development tools and expanded my expertise in generative AI."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "city-of-toronto-digital-citizen-advisor",
+        "title": "Digital Citizen Advisor",
+        "organization": "City of Toronto",
+        "dates": "Feb 2021 - Jan 2022 · 1 yr",
+        "cause": "Science and Technology",
+        "paragraphs": [
+          "I volunteered with the City of Toronto to help develop new and updated digital services used by millions of residents. I participated in surveys, focus groups, interactive online consultations, and individual interviews."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "mozilla-common-voice-contributor",
+        "title": "Common Voice Contributor",
+        "organization": "Mozilla",
+        "dates": "Apr 2021 - Dec 2021 · 9 mos",
+        "cause": "Science and Technology",
+        "paragraphs": [
+          "A voice can be as distinctive as a fingerprint. This variety is both a strength and a challenge for virtual assistants.",
+          "I contributed by donating my voice to help Mozilla build an open-source voice database that anyone could use to create apps for devices and the web.",
+          "I read aloud in English and Indian languages to help machines learn how people speak. I also reviewed other contributors' work to improve its quality.",
+          "The Common Voice Project offers a platform where anyone can donate their voice to an open-source data bank. Creators can use it to make VR assistants sound less robotic and more natural. It can also help smart machines learn how people speak."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "rotaract-international-service-director",
+        "title": "International Service Director",
+        "organization": "Rotaract",
+        "dates": "Jul 2016 - Jul 2017 · 1 yr 1 mo",
+        "cause": "Civil Rights and Social Action",
+        "paragraphs": [
+          "At the Rotaract Club of Info (District 3201), I managed relationships with other Rotaract clubs and organized events to promote understanding of international cultures and maintain friendly relations between clubs.",
+          "I also helped members learn about international opportunities and supported efforts to meet community needs and improve quality of life."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      },
+      {
+        "id": "eee-students-association-president",
+        "title": "President",
+        "organization": "EEE Students Association",
+        "dates": "Jul 2017 - Jun 2018 · 1 yr",
+        "cause": "Science and Technology",
+        "paragraphs": [
+          "I organized workshops, seminars, and guest lectures to raise the visibility of student members. I also served as a liaison between institutional management and students, worked with industry professionals, and developed a range of skills."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/"
+      }
+    ],
+    "recommendations": [
+      {
+        "id": "remi-ojo-jr-mba-mmai",
+        "name": "Remi Ojo Jr., MBA, MMAI",
+        "headline": "Analytics & AI Leader | Pharma · Fintech · Gaming | Team Canada Athlete | 2x Family Feud Canada",
+        "date": "June 17, 2024",
+        "relationship": "Remi Ojo was senior to Narayanan but didn’t manage Narayanan directly",
+        "paragraphs": [
+          "I had the pleasure of working with Naren at AVO, where we collaborated on several data science projects. Naren demonstrated exceptional proficiency in Python development, analytics, large language models (LLMs), and database management.",
+          "His expertise in Python was evident through the efficient and robust code he developed, which significantly contributed to our project’s success. He has a deep understanding of analytics and was instrumental in deriving meaningful insights from complex data sets. His work with large language models was particularly impressive, showcasing his ability to stay at the forefront of technological advancements in our field. Additionally, Naren made significant contributions to our work on Retrieval-Augmented Generation (RAG) and semantic search, enhancing our capabilities in natural language understanding and information retrieval.",
+          "Beyond his technical skills, Naren exhibited strong problem-solving abilities and a keen attention to detail. He was always willing to go the extra mile to ensure our projects were completed to the highest standard. His collaborative spirit and excellent communication skills made him a valuable team player who could seamlessly integrate with different teams and stakeholders.",
+          "I highly recommend Naren for any role that requires a combination of technical expertise and a collaborative mindset. He is a talented and dedicated professional who would be an asset to any organization."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/",
+        "url": "https://ca.linkedin.com/in/remiojojr?trk=public_profile_recommendations"
+      },
+      {
+        "id": "andrew-freeman",
+        "name": "Andrew Freeman",
+        "headline": "PhD Student at University of Alberta",
+        "date": "February 27, 2024",
+        "relationship": "Andrew worked with Narayanan on the same team",
+        "paragraphs": [
+          "It was a pleasure collaborating with Narayanan during our time at CBS. What struck me most about him was his genuine thirst for knowledge and his commitment to making a positive impact on the world through his work.",
+          "Narayanan's dedication to learning and his desire to contribute meaningfully to societal betterment are commendable. His enthusiasm for addressing challenges head-on is not only inspiring but also indicative of his strong drive and determination.",
+          "I was particularly impressed by Narayanan's proficiency in data science and analytics. His ability to derive actionable insights from complex datasets showcased both his expertise and his analytical prowess. Furthermore, his willingness to share knowledge and collaborate with others greatly contributed to our team's success.",
+          "Beyond his technical abilities, Narayanan's vibrant personality and genuine pride in his work make him a joy to work alongside. His positive attitude and strong work ethic undoubtedly make him a valuable addition to any team.",
+          "In summary, I have full confidence in Narayanan's capabilities and believe he would excel in any role he undertakes. His combination of passion, expertise, and collaborative spirit make him an outstanding candidate, and I wholeheartedly recommend him for any future endeavors."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/",
+        "url": "https://ca.linkedin.com/in/afreemanio?trk=public_profile_recommendations"
+      },
+      {
+        "id": "christoffer-cabello",
+        "name": "Christoffer Cabello",
+        "headline": "Full-stack Developer",
+        "date": "May 25, 2022",
+        "relationship": "Christoffer worked with Narayanan on the same team",
+        "paragraphs": [
+          "Narayanan has worked alongside me for many projects as a Software engineer, and the best word I can describe his work is diligent. He has a wealth of knowledge and nuanced experience to give to any team, being a self motivated and proactive team player. Throughout his work, he has been able to adapt and learn new concepts and be able to match others with professional excellence in many areas, while providing his own creative input.",
+          "It's been a pleasure to work with Narayanan, as he has proven, time and time again, to put the time and effort to excel at any task presented, and deeply cared for the success of any project he leads or undertakes with a team. Any team would be lucky to have Narayanan, and I wish him the best of luck in his endeavours."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/",
+        "url": null
+      },
+      {
+        "id": "tharun-muthuswamy-veluswamy-m-eng",
+        "name": "Tharun Muthuswamy Veluswamy, M.Eng",
+        "headline": "Manufacturing Engineer at Skyjack Inc.",
+        "date": "March 13, 2021",
+        "relationship": "Tharun worked with Narayanan on the same team",
+        "paragraphs": [
+          "I’ve done projects with Narayanan and found him truly motivated and passionate in completing his work. He does every job in a way to be perfect and a genuine team player who wishes to take up leadership and manage. He his always inspired by latest technologies and would learn everything in detail to acquire in-depth knowledge about latest softwares to keep him updated.",
+          "I’ve also seen him working hard to thrive excellence at his work. I would highly recommend him for any organization as he’s an quick learner as well as an excellent team player. I wish him good luck with his future endeavours."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/",
+        "url": null
+      },
+      {
+        "id": "abhi-govindan",
+        "name": "Abhi Govindan",
+        "headline": "Powertrain Design Release Engineer | Simultaneous Engineer | Driveline and axles | EV Battery Pack | Lean Specialist | Resident Engineer | Reliability Engineer",
+        "date": "July 5, 2020",
+        "relationship": "Abhi and Narayanan studied together",
+        "paragraphs": [
+          "In the time that I have known and worked with Narayanan, he has exhibited the highest level of committment to his profession. Naren is not only highly innovative and dedicated, but continuously gives back to the community through advocay and volunteerism. When I think of words to describe Naren --experienced, knowledgeable, and respected problem solver come to mind. Any individual or organization would benefit tremendously from his knowledge, work and dedication!"
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/",
+        "url": null
+      },
+      {
+        "id": "arnab-sarkar",
+        "name": "Arnab Sarkar",
+        "headline": "Head of Digital Marketing",
+        "date": "June 20, 2019",
+        "relationship": "Arnab managed Narayanan directly",
+        "paragraphs": [
+          "I would personally like to appreciate all the hard work and diligent effort that Narayanan have put in the projects. It was his persistent hard work and research that has given us fruitful results.  He has been an asset to the team. I wish Narayanan all the very best in his future endeavours."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/",
+        "url": null
+      },
+      {
+        "id": "nitin-revankar",
+        "name": "Nitin Revankar",
+        "headline": "Growth & Digital Transformation Strategist (15+ Years)| SEO-led Demand Generation | SaaS, Consulting & Business Growth",
+        "date": "May 28, 2019",
+        "relationship": "Nitin managed Narayanan directly",
+        "paragraphs": [
+          "Narayanan is a focused, calm and committed worker who would make a great addition to any team. When he joined our company as an intern he quickly established himself as an invaluable member of staff, helping to drive our client’s projects forward through coming up with creative and innovative ideas in meetings."
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/",
+        "url": null
+      },
+      {
+        "id": "madhav-joshi",
+        "name": "Madhav Joshi",
+        "headline": "Product @ ServiceNow | ET 30 Under 30 | Gold Medallist",
+        "date": "May 27, 2019",
+        "relationship": "Madhav managed Narayanan directly",
+        "paragraphs": [
+          "Narayanan and I have worked together for 6 months. His logical thought process and straightforward outlook are what impressed me at first. Eventually, he turned out to be one of the most productive assets to our team.\nNarayanan is a quick learner and a team player; but more than that, he has a knack of going above and beyond the call of duty. Having seen his scope of work evolve, in both technical and managerial capacities, in this brief duration is something I've learnt a great deal from myself. His overall fondness for knowledge and acute interest in events happening around the world lend him a perspective and wisdom I've rarely encountered in my professional journey. I'm certain his future organizations shall cherish his company as much as we'll miss it!"
+        ],
+        "source": "https://www.linkedin.com/in/snarayanan-dev/",
+        "url": null
+      }
+    ]
+  },
+  "portfolio-archive_sha256": "8c0bd3d0ff0989deb84c4048ba78519ff03505b590a7e5be8c9952a55344f761"
+}

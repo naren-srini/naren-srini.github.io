@@ -4,8 +4,8 @@ import "@fontsource-variable/jetbrains-mono";
 import "../styles/portfolio.css";
 import "../styles/profile.css";
 import "../styles/navigation.css";
-import "../styles/motion.css";
-import SmoothScroll from "../components/SmoothScroll.astro";
+import "../styles/research-gallery.css";
+import "../styles/native-feedback.css";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { getNavigation, primaryNavigation } from "../data/navigation";
 interface Props {
@@ -16,8 +16,8 @@ interface Props {
   canonicalPath?: string;
 }
 const {
-  title = "Naren Srini — Systems from zero to one",
-  description = "The personal engineering journey of Naren Srini: physical systems, industrial data, agentic AI and Responsible AI research.",
+  title = "Naren Srini — AI research and engineering",
+  description = "Naren Srini's work in AI research and engineering, with experience in industrial data and physical systems.",
   searchable = true,
   noindex = false,
   canonicalPath,
@@ -28,6 +28,16 @@ const canonical = new URL(
 );
 const active = Astro.url.pathname;
 const navigation = getNavigation(active, title);
+// Render once so supplemental navigation cannot repeat the page's own links.
+const pageContent = await Astro.slots.render("default");
+const contentHrefs = new Set([...pageContent.matchAll(/<a\b[^>]*\bhref=(["'])(.*?)\1/g)].map(match => match[2]));
+const occupiedHrefs = new Set([...primaryNavigation.map(link => link.href), navigation.canonicalPath, ...contentHrefs]);
+const relatedLinks = navigation.sectionLinks.filter(link => !occupiedHrefs.has(link.href));
+const footerLinks = [
+  { href: "/projects/", label: "Project archive" },
+  { href: "/community/", label: "Community" },
+  { href: "/credentials/", label: "Learning & credentials" },
+].filter(link => !occupiedHrefs.has(link.href) && !relatedLinks.some(related => related.href === link.href));
 ---
 
 <!doctype html>
@@ -70,37 +80,6 @@ const navigation = getNavigation(active, title);
             : preference;
       })();
     </script>
-    {active === "/" && (
-      <script is:inline>
-        (() => {
-          const root = document.documentElement;
-          try {
-            const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-            const navigation = performance.getEntriesByType("navigation")[0];
-            const key = "naren-portfolio-home-seen:v1";
-            if (!motion.matches || location.hash || navigation?.type === "back_forward") return;
-            if (sessionStorage.getItem(key)) return;
-            // If storage is unavailable, keep the fully readable default.
-            sessionStorage.setItem(key, "true");
-            root.dataset.homeEntry = "first";
-            const settle = () => delete root.dataset.homeEntry;
-            document.addEventListener("focusin", settle, { once: true });
-            window.addEventListener("pageshow", event => {
-              if (event.persisted) settle();
-            });
-            // Do not compose a cold entrance behind a native incoming snapshot.
-            window.addEventListener("pagereveal", event => {
-              if (event.viewTransition) settle();
-            }, { once: true });
-            motion.addEventListener("change", () => {
-              if (!motion.matches) settle();
-            });
-          } catch {
-            delete root.dataset.homeEntry;
-          }
-        })();
-      </script>
-    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -143,7 +122,7 @@ const navigation = getNavigation(active, title);
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" data-pagefind-ignore>
       <div class="header-inner wrap">
-        <a class="wordmark" href="/" aria-label="Naren Srini">
+        <a class="wordmark" href="/" aria-label="Naren Srini" aria-current={navigation.canonicalPath === "/" ? "page" : undefined}>
           <span class="brand-mark" aria-hidden="true">ns</span><span
             >Naren Srini</span
           >
@@ -179,7 +158,7 @@ const navigation = getNavigation(active, title);
           >
             <ul>
               {
-                primaryNavigation.map(link => (
+                primaryNavigation.filter(link => link.href !== "/").map(link => (
                   <li>
                     <a
                       href={link.href}
@@ -245,28 +224,15 @@ const navigation = getNavigation(active, title);
       data-pagefind-ignore={!searchable ? true : undefined}
     >
       {
-        navigation.breadcrumbs.length > 0 && (
+        relatedLinks.length > 0 && (
           <div class="page-context" data-pagefind-ignore>
-            <nav class="breadcrumbs" aria-label="Breadcrumb">
-              <ol>
-                {navigation.breadcrumbs.map((crumb, index) => (
-                  <li>
-                    {index === navigation.breadcrumbs.length - 1 ? (
-                      <span aria-current="page">{crumb.label}</span>
-                    ) : (
-                      <a href={crumb.href}>{crumb.label}</a>
-                    )}
-                  </li>
-                ))}
-              </ol>
-            </nav>
             {navigation.section && (
               <nav
                 class="context-navigation"
                 aria-label={`${navigation.section} navigation`}
               >
                 <ul>
-                  {navigation.sectionLinks.map(link => (
+                  {relatedLinks.map(link => (
                     <li>
                       <a
                         href={link.href}
@@ -286,46 +252,24 @@ const navigation = getNavigation(active, title);
           </div>
         )
       }
-      <slot />
+      <Fragment set:html={pageContent} />
     </main>
     <script>
       import "../scripts/portfolio-theme";
       import "../scripts/site-navigation";
-      import "../scripts/evidence-arrivals";
+      import "../scripts/research-gallery";
     </script>
-    <SmoothScroll />
+
     <footer class="site-footer wrap" data-pagefind-ignore>
       <div class="footer-top">
         <div>
-          <a class="footer-name" href="/">Naren Srini.</a><p>
-            Researcher. Engineer. Systems builder.
+          <p class="footer-name">Naren Srini.</p><p>
+            AI research and engineering.
           </p>
         </div>
-        <div class="footer-navigation">
-          <nav class="footer-index" aria-label="Footer navigation">
-            <ul>
-              {
-                primaryNavigation.map(link => (
-                  <li>
-                    <a href={link.href} data-astro-prefetch="hover">{link.label}</a>
-                  </li>
-                ))
-              }
-            </ul>
-          </nav>
-          <nav class="footer-secondary" aria-label="Work and about archives">
-            <a href="/projects/">Project archive</a>
-            <a href="/community/">Community</a>
-            <a href="/credentials/">Learning & credentials</a>
-          </nav>
-        </div>
-        <div class="footer-links">
-          <a href="https://github.com/naren-srini">GitHub</a>
-          <a
-            href="https://www.linkedin.com/in/snarayanan-dev/"
-            aria-label="LinkedIn profile of Naren Srini">LinkedIn</a
-          >
-        </div>
+        {footerLinks.length > 0 && <nav class="footer-secondary" aria-label="Work and about archives">
+          {footerLinks.map(link => <a href={link.href}>{link.label}</a>)}
+        </nav>}
       </div>
       <div class="footer-note">
         <span>Greater Toronto Area, Canada</span>
